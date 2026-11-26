@@ -186,6 +186,13 @@ async function ensureDbInitialized() {
                 allowNull: true,
               }).catch(() => {});
             }
+            if (!ordDesc.orderType) {
+              await qi.addColumn('orders', 'orderType', {
+                type: sequelize.Sequelize.STRING(50),
+                allowNull: false,
+                defaultValue: 'GENERAL_PRINT',
+              }).catch(() => {});
+            }
             if (!ordDesc.subtotal) {
               await qi.addColumn('orders', 'subtotal', {
                 type: sequelize.Sequelize.DECIMAL(12, 2),
@@ -274,6 +281,12 @@ async function ensureDbInitialized() {
 
           const stockDesc = await qi.describeTable('stock_items').catch(() => null);
           if (stockDesc) {
+            if (!stockDesc.sellingPrice) {
+              await qi.addColumn('stock_items', 'sellingPrice', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: true,
+              }).catch(() => {});
+            }
             if (!stockDesc.width) {
               await qi.addColumn('stock_items', 'width', {
                 type: sequelize.Sequelize.DECIMAL(10, 2),
@@ -343,6 +356,38 @@ async function ensureDbInitialized() {
                 type: sequelize.Sequelize.STRING(50),
                 allowNull: false,
                 defaultValue: 'GENERAL',
+              }).catch(() => {});
+            }
+            if (!jobsDesc.customerMessage) {
+              await qi.addColumn('quick_print_jobs', 'customerMessage', {
+                type: sequelize.Sequelize.TEXT,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.totalAmount) {
+              await qi.addColumn('quick_print_jobs', 'totalAmount', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: false,
+                defaultValue: 0.00,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.isPaid) {
+              await qi.addColumn('quick_print_jobs', 'isPaid', {
+                type: sequelize.Sequelize.BOOLEAN,
+                allowNull: false,
+                defaultValue: false,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.printedAt) {
+              await qi.addColumn('quick_print_jobs', 'printedAt', {
+                type: sequelize.Sequelize.DATE,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.completedAt) {
+              await qi.addColumn('quick_print_jobs', 'completedAt', {
+                type: sequelize.Sequelize.DATE,
+                allowNull: true,
               }).catch(() => {});
             }
             try {
