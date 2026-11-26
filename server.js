@@ -412,19 +412,32 @@ async function ensureDbInitialized() {
           // Non-fatal
         }
 
-        // 5. Seed default admin if no ADMIN user exists
-        const adminExists = await User.findOne({ where: { role: 'ADMIN' } }).catch(() => null);
-        if (!adminExists) {
-          await User.create({
-            username: 'admin',
-            email: 'admin@nirmana.lk',
-            password: 'Password123!',
-            fullName: 'Nirmana Shop Manager',
-            role: 'ADMIN',
-            phone: '0771234567',
-            isActive: true,
-          });
-          console.log('✓ Initialized default admin user (admin / Password123!).');
+        // 5. Ensure default admin user (username: 'admin' / Password123!) exists and is active
+        try {
+          let defaultAdmin = await User.findOne({ where: { username: 'admin' } }).catch(() => null);
+          if (!defaultAdmin) {
+            await User.create({
+              username: 'admin',
+              email: 'admin@nirmana.lk',
+              password: 'Password123!',
+              fullName: 'Nirmana Shop Manager',
+              role: 'ADMIN',
+              phone: '0771234567',
+              isActive: true,
+            });
+            console.log('✓ Initialized default admin user (admin / Password123!).');
+          } else {
+            defaultAdmin.isActive = true;
+            defaultAdmin.role = 'ADMIN';
+            const passValid = await defaultAdmin.verifyPassword('Password123!').catch(() => false);
+            if (!passValid) {
+              defaultAdmin.password = 'Password123!';
+              await defaultAdmin.save();
+              console.log('✓ Synchronized default admin password to Password123!');
+            }
+          }
+        } catch (adminErr) {
+          console.warn('Non-fatal: Error ensuring default admin:', adminErr.message);
         }
 
         // 6. Ensure frequently sold printing inventory items (A4/A3 B&W, Color, Sticker) exist in database
