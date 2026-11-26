@@ -46,10 +46,6 @@ const Customer = sequelize.define('Customer', {
   userId: {
     type: DataTypes.INTEGER,
     allowNull: true,
-    references: {
-      model: 'users',
-      key: 'id',
-    },
   },
   isActive: {
     type: DataTypes.BOOLEAN,

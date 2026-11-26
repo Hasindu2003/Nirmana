@@ -52,9 +52,9 @@ User.hasMany(PosSale, { foreignKey: 'cashierId', as: 'posSales' });
 PosSale.belongsTo(User, { foreignKey: 'cashierId', as: 'cashier' });
 
 // Customer <-> User (Customer Portal Login Account)
-Customer.belongsTo(User, { foreignKey: 'userId', as: 'userAccount' });
-User.hasOne(Customer, { foreignKey: 'userId', as: 'customerProfile' });
-User.belongsTo(Customer, { foreignKey: 'customerId', as: 'linkedCustomer' });
+Customer.belongsTo(User, { foreignKey: 'userId', as: 'userAccount', constraints: false });
+User.hasOne(Customer, { foreignKey: 'userId', as: 'customerProfile', constraints: false });
+User.belongsTo(Customer, { foreignKey: 'customerId', as: 'linkedCustomer', constraints: false });
 
 // Payments <-> Order, Customer, User
 Order.hasMany(Payment, { foreignKey: 'orderId', as: 'payments' });

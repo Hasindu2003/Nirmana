@@ -49,10 +49,6 @@ const User = sequelize.define('User', {
   customerId: {
     type: DataTypes.INTEGER,
     allowNull: true,
-    references: {
-      model: 'customers',
-      key: 'id',
-    },
   },
   phone: {
     type: DataTypes.STRING(20),

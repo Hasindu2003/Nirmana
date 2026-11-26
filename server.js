@@ -154,76 +154,197 @@ let dbInitError = null;
 
 async function ensureDbInitialized() {
   if (isDbInitialized) return true;
-  if (dbInitError) return false;
   if (!initPromise) {
     initPromise = (async () => {
       try {
         await sequelize.authenticate();
-        const { User } = require('./src/models');
-        const adminAlreadyExists = await User.findOne({ where: { role: 'ADMIN' } }).catch(() => null);
+        const qi = sequelize.getQueryInterface();
 
-        if (!adminAlreadyExists) {
-          await sequelize.sync();
-        }
-
-        // Run non-destructive column checks only on initial setup or local sqlite
-        if (!adminAlreadyExists || config.db.dialect === 'sqlite') {
-        // Ensure new Google Drive columns exist in quick_print_files
+        // 1. Safe pre-sync column migrations: ensures all columns exist even if tables were created in earlier schema versions
         try {
-          const qi = sequelize.getQueryInterface();
-          const tableDesc = await qi.describeTable('quick_print_files').catch(() => null);
-          if (tableDesc) {
-            if (!tableDesc.driveFileId) {
-              await qi.addColumn('quick_print_files', 'driveFileId', {
-                type: sequelize.Sequelize.STRING(255),
-                allowNull: true,
-              });
-            }
-            if (!tableDesc.driveViewLink) {
-              await qi.addColumn('quick_print_files', 'driveViewLink', {
-                type: sequelize.Sequelize.TEXT,
-                allowNull: true,
-              });
-            }
-            if (!tableDesc.driveDownloadLink) {
-              await qi.addColumn('quick_print_files', 'driveDownloadLink', {
-                type: sequelize.Sequelize.TEXT,
-                allowNull: true,
-              });
-            }
-            if (!tableDesc.storageProvider) {
-              await qi.addColumn('quick_print_files', 'storageProvider', {
-                type: sequelize.Sequelize.STRING(50),
-                allowNull: false,
-                defaultValue: 'LOCAL',
-              });
-            }
-            if (!tableDesc.paperSize) {
-              await qi.addColumn('quick_print_files', 'paperSize', {
-                type: sequelize.Sequelize.STRING(50),
-                allowNull: true,
-                defaultValue: 'A4',
-              });
-            }
-            if (!tableDesc.colorMode) {
-              await qi.addColumn('quick_print_files', 'colorMode', {
-                type: sequelize.Sequelize.STRING(20),
-                allowNull: true,
-                defaultValue: 'BW',
-              });
-            }
-            if (!tableDesc.copies) {
-              await qi.addColumn('quick_print_files', 'copies', {
+          const userDesc = await qi.describeTable('users').catch(() => null);
+          if (userDesc && !userDesc.customerId) {
+            await qi.addColumn('users', 'customerId', {
+              type: sequelize.Sequelize.INTEGER,
+              allowNull: true,
+            }).catch(() => {});
+          }
+
+          const custDesc = await qi.describeTable('customers').catch(() => null);
+          if (custDesc && !custDesc.userId) {
+            await qi.addColumn('customers', 'userId', {
+              type: sequelize.Sequelize.INTEGER,
+              allowNull: true,
+            }).catch(() => {});
+          }
+
+          const ordDesc = await qi.describeTable('orders').catch(() => null);
+          if (ordDesc) {
+            if (!ordDesc.customerId) {
+              await qi.addColumn('orders', 'customerId', {
                 type: sequelize.Sequelize.INTEGER,
                 allowNull: true,
-                defaultValue: 1,
-              });
+              }).catch(() => {});
+            }
+            if (!ordDesc.subtotal) {
+              await qi.addColumn('orders', 'subtotal', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: false,
+                defaultValue: 0.00,
+              }).catch(() => {});
+            }
+            if (!ordDesc.discount) {
+              await qi.addColumn('orders', 'discount', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: false,
+                defaultValue: 0.00,
+              }).catch(() => {});
+            }
+            if (!ordDesc.discountType) {
+              await qi.addColumn('orders', 'discountType', {
+                type: sequelize.Sequelize.STRING(20),
+                allowNull: false,
+                defaultValue: 'FIXED',
+              }).catch(() => {});
+            }
+            if (!ordDesc.stockItemId) {
+              await qi.addColumn('orders', 'stockItemId', {
+                type: sequelize.Sequelize.INTEGER,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.stockDeducted) {
+              await qi.addColumn('orders', 'stockDeducted', {
+                type: sequelize.Sequelize.BOOLEAN,
+                allowNull: false,
+                defaultValue: false,
+              }).catch(() => {});
+            }
+            if (!ordDesc.stockDeductedQty) {
+              await qi.addColumn('orders', 'stockDeductedQty', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: false,
+                defaultValue: 0.00,
+              }).catch(() => {});
+            }
+            if (!ordDesc.wastageQty) {
+              await qi.addColumn('orders', 'wastageQty', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: false,
+                defaultValue: 0.00,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipUrl) {
+              await qi.addColumn('orders', 'paymentSlipUrl', {
+                type: sequelize.Sequelize.STRING(500),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipStatus) {
+              await qi.addColumn('orders', 'paymentSlipStatus', {
+                type: sequelize.Sequelize.STRING(50),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipUploadedAt) {
+              await qi.addColumn('orders', 'paymentSlipUploadedAt', {
+                type: sequelize.Sequelize.DATE,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipAmount) {
+              await qi.addColumn('orders', 'paymentSlipAmount', {
+                type: sequelize.Sequelize.DECIMAL(12, 2),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipRef) {
+              await qi.addColumn('orders', 'paymentSlipRef', {
+                type: sequelize.Sequelize.STRING(100),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!ordDesc.paymentSlipNotes) {
+              await qi.addColumn('orders', 'paymentSlipNotes', {
+                type: sequelize.Sequelize.TEXT,
+                allowNull: true,
+              }).catch(() => {});
             }
           }
 
-          // Ensure quick_print_jobs table supports MIXED colorMode and longer paperSize
+          const stockDesc = await qi.describeTable('stock_items').catch(() => null);
+          if (stockDesc) {
+            if (!stockDesc.width) {
+              await qi.addColumn('stock_items', 'width', {
+                type: sequelize.Sequelize.DECIMAL(10, 2),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!stockDesc.length) {
+              await qi.addColumn('stock_items', 'length', {
+                type: sequelize.Sequelize.DECIMAL(10, 2),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!stockDesc.dimensionUnit) {
+              await qi.addColumn('stock_items', 'dimensionUnit', {
+                type: sequelize.Sequelize.STRING(20),
+                allowNull: false,
+                defaultValue: 'inches',
+              }).catch(() => {});
+            }
+            if (!stockDesc.sizeLabel) {
+              await qi.addColumn('stock_items', 'sizeLabel', {
+                type: sequelize.Sequelize.STRING(50),
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!stockDesc.imageUrl) {
+              await qi.addColumn('stock_items', 'imageUrl', {
+                type: sequelize.Sequelize.STRING(500),
+                allowNull: true,
+              }).catch(() => {});
+            }
+          }
+
+          const prodDesc = await qi.describeTable('products').catch(() => null);
+          if (prodDesc && !prodDesc.imageUrl) {
+            await qi.addColumn('products', 'imageUrl', {
+              type: sequelize.Sequelize.STRING(500),
+              allowNull: true,
+            }).catch(() => {});
+          }
+
+          const txDesc = await qi.describeTable('stock_transactions').catch(() => null);
+          if (txDesc && !txDesc.category) {
+            await qi.addColumn('stock_transactions', 'category', {
+              type: sequelize.Sequelize.STRING(50),
+              allowNull: false,
+              defaultValue: 'GENERAL',
+            }).catch(() => {});
+          }
+
           const jobsDesc = await qi.describeTable('quick_print_jobs').catch(() => null);
           if (jobsDesc) {
+            if (!jobsDesc.customerId) {
+              await qi.addColumn('quick_print_jobs', 'customerId', {
+                type: sequelize.Sequelize.INTEGER,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.orderId) {
+              await qi.addColumn('quick_print_jobs', 'orderId', {
+                type: sequelize.Sequelize.INTEGER,
+                allowNull: true,
+              }).catch(() => {});
+            }
+            if (!jobsDesc.orderType) {
+              await qi.addColumn('quick_print_jobs', 'orderType', {
+                type: sequelize.Sequelize.STRING(50),
+                allowNull: false,
+                defaultValue: 'GENERAL',
+              }).catch(() => {});
+            }
             try {
               const currentDialect = sequelize && typeof sequelize.getDialect === 'function' ? sequelize.getDialect() : 'sqlite';
               if (jobsDesc.colorMode && jobsDesc.colorMode.type && jobsDesc.colorMode.type.includes('ENUM')) {
@@ -240,188 +361,43 @@ async function ensureDbInitialized() {
                   await sequelize.query('ALTER TABLE "quick_print_jobs" ALTER COLUMN "paperSize" TYPE VARCHAR(100)').catch(() => {});
                 }
               }
-            } catch (jobColErr) {
-              // Ignore if already adjusted
-            }
+            } catch (jobColErr) {}
           }
 
-          // Ensure payments table exists
-          const { Payment } = require('./src/models');
-          if (Payment && typeof Payment.sync === 'function') {
-            await Payment.sync().catch(() => {});
+          const fileDesc = await qi.describeTable('quick_print_files').catch(() => null);
+          if (fileDesc) {
+            if (!fileDesc.driveFileId) await qi.addColumn('quick_print_files', 'driveFileId', { type: sequelize.Sequelize.STRING(255), allowNull: true }).catch(() => {});
+            if (!fileDesc.driveViewLink) await qi.addColumn('quick_print_files', 'driveViewLink', { type: sequelize.Sequelize.TEXT, allowNull: true }).catch(() => {});
+            if (!fileDesc.driveDownloadLink) await qi.addColumn('quick_print_files', 'driveDownloadLink', { type: sequelize.Sequelize.TEXT, allowNull: true }).catch(() => {});
+            if (!fileDesc.storageProvider) await qi.addColumn('quick_print_files', 'storageProvider', { type: sequelize.Sequelize.STRING(50), allowNull: false, defaultValue: 'LOCAL' }).catch(() => {});
+            if (!fileDesc.paperSize) await qi.addColumn('quick_print_files', 'paperSize', { type: sequelize.Sequelize.STRING(50), allowNull: true, defaultValue: 'A4' }).catch(() => {});
+            if (!fileDesc.colorMode) await qi.addColumn('quick_print_files', 'colorMode', { type: sequelize.Sequelize.STRING(20), allowNull: true, defaultValue: 'BW' }).catch(() => {});
+            if (!fileDesc.copies) await qi.addColumn('quick_print_files', 'copies', { type: sequelize.Sequelize.INTEGER, allowNull: true, defaultValue: 1 }).catch(() => {});
           }
 
-          // Ensure stock_transactions table has category column
-          const txDesc = await qi.describeTable('stock_transactions').catch(() => null);
-          if (txDesc && !txDesc.category) {
-            await qi.addColumn('stock_transactions', 'category', {
-              type: sequelize.Sequelize.STRING(50),
-              allowNull: false,
-              defaultValue: 'GENERAL',
-            });
-          }
-
-          // Ensure orders table has subtotal, discount, discountType
-          const ordDesc = await qi.describeTable('orders').catch(() => null);
-          if (ordDesc) {
-            if (!ordDesc.subtotal) {
-              await qi.addColumn('orders', 'subtotal', {
-                type: sequelize.Sequelize.DECIMAL(12, 2),
-                allowNull: false,
-                defaultValue: 0.00,
-              });
-            }
-            if (!ordDesc.discount) {
-              await qi.addColumn('orders', 'discount', {
-                type: sequelize.Sequelize.DECIMAL(12, 2),
-                allowNull: false,
-                defaultValue: 0.00,
-              });
-            }
-            if (!ordDesc.discountType) {
-              await qi.addColumn('orders', 'discountType', {
-                type: sequelize.Sequelize.STRING(20),
-                allowNull: false,
-                defaultValue: 'FIXED',
-              });
-            }
-            if (!ordDesc.stockItemId) {
-              await qi.addColumn('orders', 'stockItemId', {
-                type: sequelize.Sequelize.INTEGER,
-                allowNull: true,
-              });
-            }
-            if (!ordDesc.stockDeducted) {
-              await qi.addColumn('orders', 'stockDeducted', {
-                type: sequelize.Sequelize.BOOLEAN,
-                allowNull: false,
-                defaultValue: false,
-              });
-            }
-            if (!ordDesc.stockDeductedQty) {
-              await qi.addColumn('orders', 'stockDeductedQty', {
-                type: sequelize.Sequelize.DECIMAL(12, 2),
-                allowNull: false,
-                defaultValue: 0.00,
-              });
-            }
-            if (!ordDesc.wastageQty) {
-              await qi.addColumn('orders', 'wastageQty', {
-                type: sequelize.Sequelize.DECIMAL(12, 2),
-                allowNull: false,
-                defaultValue: 0.00,
-              });
-            }
-          }
-
-          // Ensure users table has customerId
-          const userDesc = await qi.describeTable('users').catch(() => null);
-          if (userDesc && !userDesc.customerId) {
-            await qi.addColumn('users', 'customerId', {
-              type: sequelize.Sequelize.INTEGER,
-              allowNull: true,
-            });
-          }
-
-          // Ensure customers table has userId
-          const custDesc = await qi.describeTable('customers').catch(() => null);
-          if (custDesc && !custDesc.userId) {
-            await qi.addColumn('customers', 'userId', {
-              type: sequelize.Sequelize.INTEGER,
-              allowNull: true,
-            });
-          }
-
-          // Ensure stock_items table has width, length, dimensionUnit, sizeLabel
-          const stockDesc = await qi.describeTable('stock_items').catch(() => null);
-          if (stockDesc) {
-            if (!stockDesc.width) {
-              await qi.addColumn('stock_items', 'width', {
-                type: sequelize.Sequelize.DECIMAL(10, 2),
-                allowNull: true,
-              });
-            }
-            if (!stockDesc.length) {
-              await qi.addColumn('stock_items', 'length', {
-                type: sequelize.Sequelize.DECIMAL(10, 2),
-                allowNull: true,
-              });
-            }
-            if (!stockDesc.dimensionUnit) {
-              await qi.addColumn('stock_items', 'dimensionUnit', {
-                type: sequelize.Sequelize.STRING(20),
-                allowNull: false,
-                defaultValue: 'inches',
-              });
-            }
-            if (!stockDesc.sizeLabel) {
-              await qi.addColumn('stock_items', 'sizeLabel', {
-                type: sequelize.Sequelize.STRING(50),
-                allowNull: true,
-              });
-            }
-            if (!stockDesc.imageUrl) {
-              await qi.addColumn('stock_items', 'imageUrl', {
-                type: sequelize.Sequelize.STRING(500),
-                allowNull: true,
-              });
-            }
-          }
-
-          const prodDesc = await qi.describeTable('products').catch(() => null);
-          if (prodDesc && !prodDesc.imageUrl) {
-            await qi.addColumn('products', 'imageUrl', {
-              type: sequelize.Sequelize.STRING(500),
-              allowNull: true,
-            });
-          }
-
-          const orderDesc = await qi.describeTable('orders').catch(() => null);
-          if (orderDesc) {
-            if (!orderDesc.paymentSlipUrl) {
-              await qi.addColumn('orders', 'paymentSlipUrl', {
-                type: sequelize.Sequelize.STRING(500),
-                allowNull: true,
-              });
-            }
-            if (!orderDesc.paymentSlipStatus) {
-              await qi.addColumn('orders', 'paymentSlipStatus', {
-                type: sequelize.Sequelize.STRING(50),
-                allowNull: true,
-              });
-            }
-            if (!orderDesc.paymentSlipUploadedAt) {
-              await qi.addColumn('orders', 'paymentSlipUploadedAt', {
-                type: sequelize.Sequelize.DATE,
-                allowNull: true,
-              });
-            }
-            if (!orderDesc.paymentSlipAmount) {
-              await qi.addColumn('orders', 'paymentSlipAmount', {
-                type: sequelize.Sequelize.DECIMAL(12, 2),
-                allowNull: true,
-              });
-            }
-            if (!orderDesc.paymentSlipRef) {
-              await qi.addColumn('orders', 'paymentSlipRef', {
-                type: sequelize.Sequelize.STRING(100),
-                allowNull: true,
-              });
-            }
-            if (!orderDesc.paymentSlipNotes) {
-              await qi.addColumn('orders', 'paymentSlipNotes', {
-                type: sequelize.Sequelize.TEXT,
-                allowNull: true,
-              });
-            }
+          const posDesc = await qi.describeTable('pos_sales').catch(() => null);
+          if (posDesc && !posDesc.customerId) {
+            await qi.addColumn('pos_sales', 'customerId', { type: sequelize.Sequelize.INTEGER, allowNull: true }).catch(() => {});
           }
         } catch (migErr) {
-          // Non-fatal if table already updated
+          console.warn('Pre-sync column check note:', migErr.message);
         }
 
-        // Clean up previously auto-created Quick Print customers that have no formal orders
+        // 2. Safe sync
         try {
-          const { Customer, QuickPrintJob, Order } = require('./src/models');
+          await sequelize.sync();
+        } catch (syncErr) {
+          console.warn('Non-fatal sequelize.sync notice:', syncErr.message);
+        }
+
+        // 3. Ensure payments table exists
+        const { User, Customer, QuickPrintJob, Order, Payment } = require('./src/models');
+        if (Payment && typeof Payment.sync === 'function') {
+          await Payment.sync().catch(() => {});
+        }
+
+        // 4. Clean up previously auto-created Quick Print customers that have no formal orders
+        try {
           const autoCreatedCustomers = await Customer.findAll({
             where: { notes: 'Created automatically via Counter QR Quick Print' },
           });
@@ -435,10 +411,9 @@ async function ensureDbInitialized() {
         } catch (cleanErr) {
           // Non-fatal
         }
-        } // End of conditional schema migration block
 
-        // Seed default admin if no ADMIN user exists (e.g. fresh DB or only customer accounts exist)
-        const adminExists = adminAlreadyExists || await User.findOne({ where: { role: 'ADMIN' } }).catch(() => null);
+        // 5. Seed default admin if no ADMIN user exists
+        const adminExists = await User.findOne({ where: { role: 'ADMIN' } }).catch(() => null);
         if (!adminExists) {
           await User.create({
             username: 'admin',
@@ -452,7 +427,7 @@ async function ensureDbInitialized() {
           console.log('✓ Initialized default admin user (admin / Password123!).');
         }
 
-        // Ensure frequently sold printing inventory items (A4/A3 B&W, Color, Sticker) exist in database
+        // 6. Ensure frequently sold printing inventory items (A4/A3 B&W, Color, Sticker) exist in database
         try {
           const dashboardService = require('./src/services/dashboardService');
           await dashboardService.ensureQuickSellMaterials();
@@ -461,10 +436,12 @@ async function ensureDbInitialized() {
         }
 
         isDbInitialized = true;
+        dbInitError = null;
         return true;
       } catch (err) {
         console.error('Database connection / initialization failed:', err);
         dbInitError = err;
+        initPromise = null;
         return false;
       }
     })();
