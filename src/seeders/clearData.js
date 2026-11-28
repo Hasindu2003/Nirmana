@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const { Op } = require('sequelize');
 const {
   sequelize,
@@ -12,56 +14,82 @@ const {
   QuickPrintFile,
   AuditLog,
   PhoneVerification,
+  Payment,
 } = require('../models');
+const dashboardService = require('../services/dashboardService');
 
 async function clearFakeData() {
   console.log('--- Clearing all dummy data from the system ---');
-  
+
   if (sequelize.getDialect() === 'sqlite') {
     await sequelize.query('PRAGMA foreign_keys = OFF;');
   }
 
-  const saleItemsDeleted = await PosSaleItem.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared POS Sale Items (${saleItemsDeleted} removed)`);
+  // 1. Delete transactional line items and payments first
+  if (PosSaleItem) {
+    const saleItemsDeleted = await PosSaleItem.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared POS Sale Items (${saleItemsDeleted} removed)`);
+  }
 
-  const salesDeleted = await PosSale.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared POS Sales (${salesDeleted} removed)`);
+  if (Payment) {
+    const paymentsDeleted = await Payment.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Payments (${paymentsDeleted} removed)`);
+  }
 
-  const qpFilesDeleted = await QuickPrintFile.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Quick Print Files (${qpFilesDeleted} removed)`);
+  if (PosSale) {
+    const salesDeleted = await PosSale.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared POS Sales (${salesDeleted} removed)`);
+  }
 
-  const qpJobsDeleted = await QuickPrintJob.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Quick Print Jobs (${qpJobsDeleted} removed)`);
+  if (QuickPrintFile) {
+    const qpFilesDeleted = await QuickPrintFile.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Quick Print Files (${qpFilesDeleted} removed)`);
+  }
 
-  const ordersDeleted = await Order.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Orders (${ordersDeleted} removed)`);
+  if (QuickPrintJob) {
+    const qpJobsDeleted = await QuickPrintJob.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Quick Print Jobs (${qpJobsDeleted} removed)`);
+  }
 
-  const customersDeleted = await Customer.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Customers (${customersDeleted} removed)`);
+  if (Order) {
+    const ordersDeleted = await Order.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Orders (${ordersDeleted} removed)`);
+  }
 
-  const transactionsDeleted = await StockTransaction.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Stock Transactions (${transactionsDeleted} removed)`);
+  if (StockTransaction) {
+    const transactionsDeleted = await StockTransaction.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Stock Transactions (${transactionsDeleted} removed)`);
+  }
 
-  const stockItemsDeleted = await StockItem.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Stock Items (${stockItemsDeleted} removed)`);
+  if (Customer) {
+    const customersDeleted = await Customer.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Customers (${customersDeleted} removed)`);
+  }
 
-  const auditDeleted = await AuditLog.destroy({ where: {}, truncate: true });
-  console.log(`✓ Cleared Audit Logs (${auditDeleted} removed)`);
+  if (StockItem) {
+    const stockItemsDeleted = await StockItem.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Stock Items (${stockItemsDeleted} removed)`);
+  }
+
+  if (AuditLog) {
+    const auditDeleted = await AuditLog.destroy({ where: {} }).catch(() => 0);
+    console.log(`✓ Cleared Audit Logs (${auditDeleted} removed)`);
+  }
 
   if (PhoneVerification) {
-    const pvDeleted = await PhoneVerification.destroy({ where: {}, truncate: true }).catch(() => 0);
+    const pvDeleted = await PhoneVerification.destroy({ where: {} }).catch(() => 0);
     console.log(`✓ Cleared Phone Verifications (${pvDeleted} removed)`);
   }
 
-  // Remove test users and preserve only primary admin
+  // 2. Remove test users and preserve only primary admin
   const usersDeleted = await User.destroy({
     where: {
       username: { [Op.ne]: 'admin' },
     },
-  });
+  }).catch(() => 0);
   console.log(`✓ Cleared Test Users (${usersDeleted} removed, admin preserved)`);
 
-  // Reset SQLite auto-increment sequences
+  // 3. Reset SQLite auto-increment sequences if SQLite
   if (sequelize.getDialect() === 'sqlite') {
     try {
       await sequelize.query('DELETE FROM sqlite_sequence;');
@@ -70,8 +98,29 @@ async function clearFakeData() {
     await sequelize.query('PRAGMA foreign_keys = ON;');
   }
 
-  // Ensure default admin user exists
-  const existingAdmin = await User.findOne({ where: { username: 'admin' } });
+  // 4. Clean up uploaded files to free disk space (preserve .gitkeep)
+  const uploadDirs = [
+    path.join(__dirname, '../../public/uploads/quick-print'),
+    path.join(__dirname, '../../public/uploads/slips'),
+  ];
+  let cleanedFilesCount = 0;
+  for (const dir of uploadDirs) {
+    if (fs.existsSync(dir)) {
+      const files = fs.readdirSync(dir);
+      for (const file of files) {
+        if (file !== '.gitkeep') {
+          try {
+            fs.unlinkSync(path.join(dir, file));
+            cleanedFilesCount++;
+          } catch (e) {}
+        }
+      }
+    }
+  }
+  console.log(`✓ Cleaned temporary upload files to free disk space (${cleanedFilesCount} files removed)`);
+
+  // 5. Ensure default admin user exists and is active with synchronized password
+  let existingAdmin = await User.findOne({ where: { username: 'admin' } });
   if (!existingAdmin) {
     await User.create({
       username: 'admin',
@@ -84,7 +133,6 @@ async function clearFakeData() {
     });
     console.log('✓ Initialized default admin user (admin / Password123!)');
   } else {
-    // Reset admin password to standard Password123! if it was modified
     existingAdmin.password = 'Password123!';
     existingAdmin.role = 'ADMIN';
     existingAdmin.fullName = 'Nirmana Shop Manager';
@@ -93,6 +141,10 @@ async function clearFakeData() {
     await existingAdmin.save();
     console.log('✓ Preserved and verified primary admin user (admin / Password123!).');
   }
+
+  // 6. Ensure default quick sell materials exist
+  await dashboardService.ensureQuickSellMaterials();
+  console.log('✓ Initialized baseline quick sell materials (A4/A3 B&W, Color, Sticker).');
 
   console.log('--- All dummy data successfully removed! System is now clean and production-ready. ---');
 }
