@@ -2,73 +2,83 @@
 <%- include('../partials/sidebar') %>
 
 <style>
-  /* Quick Print Page - Serene Slate-Teal Theme */
+  /* Quick Print Page - Stitch Design Tokens & Dark Mode Compatibility */
   .custom-pills {
     display: flex;
-    gap: 0.5rem; /* Separates the two filter tabs so they don't touch */
+    gap: 0.5rem;
   }
   .custom-pills .nav-item {
     margin: 0;
   }
   .custom-pills .nav-link {
-    color: var(--serene-text-muted);
+    color: var(--serene-text-muted, #747686);
     background-color: #ffffff;
-    border: 1px solid var(--serene-border);
-    border-radius: var(--serene-radius-md);
+    border: 1px solid var(--serene-border, #E0E1F4);
+    border-radius: 8px;
     font-size: 0.86rem;
     font-weight: 600;
     padding: 0.45rem 1rem;
     transition: all 0.15s ease;
   }
+  html.dark .custom-pills .nav-link,
+  html[data-bs-theme="dark"] .custom-pills .nav-link {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #C4C5D7 !important;
+  }
   .custom-pills .nav-link:hover {
-    background-color: var(--serene-surface-muted);
-    color: var(--serene-text-main);
+    background-color: #EFF4FF;
+    color: #0B1C30;
+  }
+  html.dark .custom-pills .nav-link:hover,
+  html[data-bs-theme="dark"] .custom-pills .nav-link:hover {
+    background-color: #1B2B3F !important;
+    color: #FFFFFF !important;
   }
   .custom-pills .nav-link.active {
-    background-color: var(--serene-primary) !important;
-    border-color: var(--serene-primary) !important;
+    background-color: #0037B0 !important;
+    border-color: #0037B0 !important;
     color: #ffffff !important;
-    box-shadow: 0 1px 3px rgba(45, 106, 104, 0.2);
+    box-shadow: 0 1px 3px rgba(0, 55, 176, 0.25);
+  }
+  html.dark .custom-pills .nav-link.active,
+  html[data-bs-theme="dark"] .custom-pills .nav-link.active {
+    background-color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
+    color: #ffffff !important;
   }
   .custom-pills .nav-link.active .badge {
     background-color: rgba(255, 255, 255, 0.25) !important;
     color: #ffffff !important;
   }
 
-
   #previewFilesNavTabs .nav-link {
-    color: var(--serene-text-muted);
+    color: var(--serene-text-muted, #747686);
     background-color: #ffffff;
-    border: 1px solid var(--serene-border);
-    border-radius: var(--serene-radius-sm);
+    border: 1px solid var(--serene-border, #E0E1F4);
+    border-radius: 6px;
     font-size: 0.82rem;
     font-weight: 500;
   }
+  html.dark #previewFilesNavTabs .nav-link,
+  html[data-bs-theme="dark"] #previewFilesNavTabs .nav-link {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #C4C5D7 !important;
+  }
   #previewFilesNavTabs .nav-link.active {
-    background-color: var(--serene-primary) !important;
-    border-color: var(--serene-primary) !important;
+    background-color: #0037B0 !important;
+    border-color: #0037B0 !important;
+    color: #ffffff !important;
+  }
+  html.dark #previewFilesNavTabs .nav-link.active,
+  html[data-bs-theme="dark"] #previewFilesNavTabs .nav-link.active {
+    background-color: #1D4ED8 !important;
+    border-color: #1D4ED8 !important;
     color: #ffffff !important;
   }
 
-  @keyframes qpArrivalPulse {
-    0% {
-      background-color: #fee2e2;
-      transform: scale(1.015);
-      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.35);
-    }
-    50% {
-      background-color: #fef2f2;
-      transform: scale(1.005);
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
-    }
-    100% {
-      background-color: #ffffff;
-      transform: scale(1);
-      box-shadow: none;
-    }
-  }
-
-  /* File Manager Style Order Selection (Hidden by default, shown when Selection Mode is active) */
+  /* File Manager Style Order Selection */
   .order-checkbox-container {
     display: none !important;
   }
@@ -78,19 +88,37 @@
   #queueSelectionToolbar {
     display: none !important;
     background: #ffffff;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #E0E1F4;
+  }
+  html.dark #queueSelectionToolbar,
+  html[data-bs-theme="dark"] #queueSelectionToolbar,
+  html.dark #queueCategoryBar,
+  html[data-bs-theme="dark"] #queueCategoryBar {
+    background-color: #0B1C30 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
   }
   body.selection-mode-active #queueSelectionToolbar {
     display: flex !important;
   }
   .job-card-wrapper.selected-order-card .serene-card {
-    background-color: #f0fdfa !important;
-    border-color: #0d9488 !important;
-    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.28) !important;
+    background-color: #EFF4FF !important;
+    border-color: #1D4ED8 !important;
+    box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.28) !important;
+  }
+  html.dark .job-card-wrapper.selected-order-card .serene-card,
+  html[data-bs-theme="dark"] .job-card-wrapper.selected-order-card .serene-card {
+    background-color: #16263B !important;
+    border-color: #B7C4FF !important;
   }
   .order-select-checkbox:checked {
-    background-color: #0d9488 !important;
-    border-color: #0d9488 !important;
+    background-color: #0037B0 !important;
+    border-color: #0037B0 !important;
+  }
+  html.dark .order-select-checkbox:checked,
+  html[data-bs-theme="dark"] .order-select-checkbox:checked {
+    background-color: #B7C4FF !important;
+    border-color: #B7C4FF !important;
   }
   .order-select-checkbox {
     transition: transform 0.15s ease;
@@ -98,9 +126,33 @@
   .order-select-checkbox:hover {
     transform: scale(1.18);
   }
-  #queueSelectionToolbar.has-selection {
-    background: #f0fdfa;
-    border-color: #99f6e4;
+
+  /* High Contrast Job Cards in Dark Mode */
+  html.dark .job-card-wrapper .serene-card,
+  html[data-bs-theme="dark"] .job-card-wrapper .serene-card {
+    background-color: #0B1C30 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .job-card-wrapper .text-dark,
+  html[data-bs-theme="dark"] .job-card-wrapper .text-dark {
+    color: #D3E4FE !important;
+  }
+  html.dark .job-card-wrapper .badge.bg-light,
+  html[data-bs-theme="dark"] .job-card-wrapper .badge.bg-light {
+    background-color: #16263B !important;
+    color: #D3E4FE !important;
+    border-color: #434655 !important;
+  }
+  html.dark #queueSearchInput,
+  html[data-bs-theme="dark"] #queueSearchInput,
+  html.dark #queueSearchInput ~ .input-group-text,
+  html[data-bs-theme="dark"] #queueSearchInput ~ .input-group-text,
+  html.dark #clearSearchBtn,
+  html[data-bs-theme="dark"] #clearSearchBtn {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
   }
 </style>
 

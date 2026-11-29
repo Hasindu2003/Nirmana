@@ -3,6 +3,87 @@
   <%- include('../partials/sidebar') %>
 <% } %>
 
+<style>
+  /* Stitch Catalog Dark Mode & Typography Enforcements */
+  html.dark .product-catalog-card,
+  html[data-bs-theme="dark"] .product-catalog-card {
+    background-color: #0B1C30 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .product-catalog-card .text-dark,
+  html[data-bs-theme="dark"] .product-catalog-card .text-dark,
+  html.dark .modal-title,
+  html[data-bs-theme="dark"] .modal-title {
+    color: #D3E4FE !important;
+  }
+  html.dark .product-catalog-card .badge.bg-light,
+  html[data-bs-theme="dark"] .product-catalog-card .badge.bg-light {
+    background-color: #16263B !important;
+    color: #D3E4FE !important;
+    border-color: #434655 !important;
+  }
+  html.dark .card,
+  html[data-bs-theme="dark"] .card {
+    background-color: #0B1C30 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .bg-light,
+  html[data-bs-theme="dark"] .bg-light {
+    background-color: #102034 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .modal-content,
+  html[data-bs-theme="dark"] .modal-content {
+    background-color: #0B1C30 !important;
+    color: #D3E4FE !important;
+    border-color: #434655 !important;
+  }
+  html.dark .modal-header,
+  html[data-bs-theme="dark"] .modal-header,
+  html.dark .modal-footer,
+  html[data-bs-theme="dark"] .modal-footer {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .alert-light,
+  html[data-bs-theme="dark"] .alert-light {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .alert-light .text-dark,
+  html[data-bs-theme="dark"] .alert-light .text-dark {
+    color: #D3E4FE !important;
+  }
+  html.dark .input-group-text,
+  html[data-bs-theme="dark"] .input-group-text {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #C4C5D7 !important;
+  }
+  html.dark .form-control,
+  html[data-bs-theme="dark"] .form-control,
+  html.dark .form-select,
+  html[data-bs-theme="dark"] .form-select {
+    background-color: #102034 !important;
+    border-color: #434655 !important;
+    color: #D3E4FE !important;
+  }
+  html.dark .table,
+  html[data-bs-theme="dark"] .table {
+    --bs-table-bg: #0B1C30 !important;
+    --bs-table-color: #D3E4FE !important;
+    border-color: #434655 !important;
+  }
+  html.dark .table td,
+  html[data-bs-theme="dark"] .table td {
+    color: #D3E4FE !important;
+  }
+</style>
+
 <%
   const activeCategory = typeof currentCategory !== 'undefined' ? currentCategory : 'ALL';
   const activeType = typeof currentType !== 'undefined' ? currentType : 'ALL';

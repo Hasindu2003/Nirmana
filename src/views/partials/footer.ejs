@@ -1388,10 +1388,15 @@ function initFooterScripts() {
 // Global Theme Toggle Functionality (Dark Mode / Light Mode)
 window.toggleDarkMode = function() {
   try {
-    const currentTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
+    const currentTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' || document.documentElement.classList.contains('dark') ? 'dark' : 'light';
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-bs-theme', newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
+    if (newTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     localStorage.setItem('nirmana_theme', newTheme);
     updateThemeToggleIcons(newTheme);
   } catch(e) {
@@ -1401,16 +1406,21 @@ window.toggleDarkMode = function() {
 
 function updateThemeToggleIcons(theme) {
   try {
-    const activeTheme = theme || document.documentElement.getAttribute('data-bs-theme') || 'light';
+    const activeTheme = theme || document.documentElement.getAttribute('data-bs-theme') || (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
     const buttons = document.querySelectorAll('.theme-toggle-btn');
     buttons.forEach(btn => {
-      const icon = btn.querySelector('i');
-      if (icon) {
+      const matIcon = btn.querySelector('.material-symbols-outlined') || btn.querySelector('#theme-toggle-icon');
+      if (matIcon) {
+        matIcon.textContent = activeTheme === 'dark' ? 'light_mode' : 'dark_mode';
+        btn.setAttribute('title', activeTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode');
+      }
+      const biIcon = btn.querySelector('i');
+      if (biIcon) {
         if (activeTheme === 'dark') {
-          icon.className = 'bi bi-sun-fill text-warning';
+          biIcon.className = 'bi bi-sun-fill text-warning';
           btn.setAttribute('title', 'Switch to Light Mode');
         } else {
-          icon.className = 'bi bi-moon-stars-fill text-secondary';
+          biIcon.className = 'bi bi-moon-stars-fill text-secondary';
           btn.setAttribute('title', 'Switch to Dark Mode');
         }
       }

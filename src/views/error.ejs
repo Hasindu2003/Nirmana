@@ -1,20 +1,56 @@
 <%- include('partials/header') %>
-<%- include('partials/sidebar') %>
+<% if (typeof currentUser !== 'undefined' && currentUser) { %>
+  <%- include('partials/sidebar') %>
+<% } %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <div class="serene-card text-center py-5">
-      <div class="mb-3 text-muted">
-        <i class="bi bi-exclamation-octagon fs-1 text-warning"></i>
+<main class="<%= (typeof currentUser !== 'undefined' && currentUser) ? 'main-wrapper' : 'container py-5' %> flex-1 min-w-0 flex flex-col justify-center items-center min-h-[70vh]">
+  <div class="w-full max-w-2xl mx-auto p-gutter-lg flex flex-col items-center">
+    
+    <div class="w-full rounded-2xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl lg:p-section flex flex-col items-center text-center gap-gutter-lg shadow-lg">
+      
+      <!-- Error Illustration Icon -->
+      <div class="relative">
+        <div class="w-24 h-24 rounded-2xl bg-light-error-container/40 dark:bg-dark-error-container/30 border border-light-error/30 dark:border-dark-error/40 flex items-center justify-center text-light-error dark:text-dark-error">
+          <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <path d="M12 11v4"></path>
+            <path d="M12 18h.01"></path>
+          </svg>
+        </div>
+        <span class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-tertiary dark:text-dark-tertiary">
+          <span class="material-symbols-outlined text-[18px]">warning</span>
+        </span>
       </div>
-      <h2 class="mb-2"><%= title || 'Notice' %></h2>
-      <p class="text-muted mb-4"><%= message || 'An unexpected condition occurred.' %></p>
-      <div>
-        <a href="/dashboard" class="btn btn-serene-primary">
-          <i class="bi bi-arrow-left"></i> Return to Dashboard
+
+      <!-- Error Message Content -->
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <h1 class="font-headline text-headline-md lg:text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface">
+          <%= title || 'Notice' %>
+        </h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md">
+          <%= message || 'An unexpected condition occurred or the requested route was not found. No order data was lost.' %>
+        </p>
+        <span class="font-mono text-mono-sm px-gutter-md py-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums mt-1">
+          Reference Code: ERR-<%= Math.floor(1000 + Math.random() * 9000) %>
+        </span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm pt-gutter-xs">
+        <a href="/dashboard" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg font-semibold shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Return to Dashboard</span>
+        </a>
+
+        <a href="/upload" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-label text-label-lg font-semibold transition-colors">
+          <span class="material-symbols-outlined text-[18px]">cloud_upload</span>
+          <span>Customer Upload Portal</span>
         </a>
       </div>
+
     </div>
+
   </div>
 </main>
 

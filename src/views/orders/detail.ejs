@@ -1,494 +1,492 @@
 <%- include('../partials/header') %>
-<%- include('../partials/sidebar') %>
+<%- include('../partials/sidebar', { activePage: (order.orderType === 'PHOTO_FRAME' || /frame|රාමු/i.test(order.jobTitle)) ? 'frames' : 'orders' }) %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-      <div>
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb mb-1 small text-muted">
-            <li class="breadcrumb-item"><a href="/orders" class="text-decoration-none text-muted">Orders</a></li>
-            <li class="breadcrumb-item active"><%= order.orderNumber %></li>
+<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
+
+  <!-- Operational Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Breadcrumb + Live Operational Pill -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
+            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
+              <a href="/orders<%= (order.orderType === 'PHOTO_FRAME' || /frame|රාමු/i.test(order.jobTitle)) ? '?type=frame' : '' %>" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">
+                <%= (order.orderType === 'PHOTO_FRAME' || /frame|රාමු/i.test(order.jobTitle)) ? 'Photo Frames Studio' : 'Printing Orders' %>
+              </a>
+              <span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </li>
+            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE] font-mono">
+              <%= order.orderNumber %>
+            </li>
           </ol>
         </nav>
-        <div class="d-flex align-items-center gap-3">
-          <h2 class="fs-4 fw-bold mb-0">Order: <%= order.orderNumber %></h2>
-          <span class="status-badge status-<%= order.status.toLowerCase() %>">
-            <span class="status-dot"></span> <%= order.status.replace('_', ' ') %>
-          </span>
-        </div>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
+          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+          <span>Live Order Tracking</span>
+        </span>
       </div>
 
-      <!-- Quick Status Actions -->
-      <div class="d-flex flex-wrap align-items-center gap-2 mt-3 mt-sm-0">
-        <a href="/orders/<%= order.id %>/invoice" target="_blank" class="btn btn-warning text-dark fw-bold shadow-xs">
-          <i class="bi bi-printer-fill me-1"></i> Print Bill (Invoice)
+      <!-- Top Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="/orders/<%= order.id %>/invoice" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-slate-900 text-decoration-none transition-colors shadow-sm">
+          <span class="material-symbols-outlined text-[16px]">receipt_long</span>
+          <span>Print Bill (Invoice)</span>
         </a>
 
-        <% if (order.status === 'RECEIVED') { %>
-          <button class="btn btn-serene-primary" onclick="setOrderStatus(<%= order.id %>, 'PRINTING')">
-            <i class="bi bi-printer"></i> Send to Printing
-          </button>
-        <% } else if (order.status === 'PRINTING') { %>
-          <button class="btn btn-serene-primary" onclick="setOrderStatus(<%= order.id %>, 'READY')">
-            <i class="bi bi-box-seam"></i> Mark Ready
-          </button>
-        <% } else if (order.status === 'READY') { %>
-          <button class="btn btn-serene-primary" onclick="openCompleteOrderModal(<%= order.id %>, '<%= order.orderNumber %>', <%= order.balanceAmount %>, <%= order.totalAmount %>, <%= order.advancePaid %>)">
-            <i class="bi bi-check-circle"></i> Complete & Deliver
-          </button>
-        <% } %>
-
         <% if (order.status !== 'CANCELLED') { %>
-          <button type="button" class="btn btn-outline-warning text-dark d-inline-flex align-items-center gap-1 shadow-xs" onclick="openOrderWastageModal()">
-            <i class="bi bi-trash2"></i> Record Misprint / Wastage
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-200 dark:hover:bg-[#26364A] transition-colors" onclick="openOrderWastageModal()">
+            <span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+            <span>Record Wastage</span>
           </button>
         <% } %>
 
         <% if (order.status !== 'CANCELLED' && order.status !== 'COMPLETED') { %>
-          <button class="btn btn-outline-danger d-inline-flex align-items-center gap-1 shadow-xs" onclick="openOrderCancelModal(<%= order.id %>, '<%= order.orderNumber %>', '<%= escape(order.jobTitle) %>')">
-            <i class="bi bi-x-circle"></i> Remove from Queue
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="openOrderCancelModal(<%= order.id %>, '<%= order.orderNumber %>', '<%= escape(order.jobTitle) %>')">
+            <span class="material-symbols-outlined text-[16px]">cancel</span>
+            <span>Remove Order</span>
           </button>
         <% } else if (order.status === 'CANCELLED') { %>
-          <button class="btn btn-danger d-inline-flex align-items-center gap-1 shadow-xs" onclick="openOrderDeleteModal(<%= order.id %>, '<%= order.orderNumber %>', '<%= escape(order.jobTitle) %>')">
-            <i class="bi bi-trash-fill"></i> Permanently Delete Record
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-red-600 hover:bg-red-700 text-white transition-colors" onclick="openOrderDeleteModal(<%= order.id %>, '<%= order.orderNumber %>', '<%= escape(order.jobTitle) %>')">
+            <span class="material-symbols-outlined text-[16px]">delete</span>
+            <span>Delete Permanently</span>
           </button>
         <% } %>
       </div>
+
     </div>
+  </header>
 
-    <% if (order.status === 'CANCELLED') { %>
-      <div class="alert alert-danger d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 p-3 border-danger-subtle shadow-xs rounded-3">
-        <div class="d-flex align-items-center gap-3">
-          <div class="p-2 rounded-circle bg-danger text-white d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
-            <i class="bi bi-x-octagon-fill fs-4"></i>
-          </div>
-          <div>
-            <div class="fw-bold text-danger fs-6">Order Cancelled</div>
-            <div class="small text-muted">This order was cancelled and removed from active production queues. You can permanently delete this record if needed.</div>
-          </div>
-        </div>
-        <div>
-          <button class="btn btn-sm btn-danger d-inline-flex align-items-center gap-1 shadow-xs" onclick="openOrderDeleteModal(<%= order.id %>, '<%= order.orderNumber %>', '<%= escape(order.jobTitle) %>')">
-            <i class="bi bi-trash-fill"></i> Permanently Delete Record
-          </button>
-        </div>
-      </div>
-    <% } %>
+  <!-- Page Body -->
+  <div class="p-4 lg:p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full">
 
-    <% if (order.status === 'COMPLETED') { %>
-      <div class="alert alert-success d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4 p-3 border-success-subtle shadow-xs rounded-3">
-        <div class="d-flex align-items-center gap-3">
-          <div class="p-2 rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 42px; height: 42px;">
-            <i class="bi bi-check-lg fs-4"></i>
+    <!-- 1. Top Workflow & Status Hero Banner -->
+    <section aria-label="Order Header and Workflow" class="p-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] font-mono mb-0">
+              #<%= order.orderNumber %>
+            </h1>
+
+            <% 
+              let statusPillClass = 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
+              if (order.status === 'RECEIVED') statusPillClass = 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800';
+              else if (order.status === 'PRINTING') statusPillClass = 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] border border-[#0037B0]/20';
+              else if (order.status === 'READY') statusPillClass = 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
+              else if (order.status === 'COMPLETED') statusPillClass = 'bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20';
+              else if (order.status === 'CANCELLED') statusPillClass = 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800';
+            %>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold <%= statusPillClass %>">
+              <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
+              <span><%= order.status.replace('_', ' ') %></span>
+            </span>
+
+            <% if (order.dueDate) { %>
+              <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-gray-100 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7] border border-[#C4C5D7]/40 dark:border-[#434655]/60">
+                <span class="material-symbols-outlined text-[15px]">event</span>
+                <span>Due: <%= order.dueDate %></span>
+              </span>
+            <% } %>
           </div>
-          <div>
-            <div class="fw-bold text-success fs-6">Order Completed & Delivered</div>
-            <div class="small text-muted">This order has been completed and handed over to the client.</div>
-          </div>
+
+          <p class="text-xs text-[#747686] dark:text-[#8E90A0] mb-0">
+            Intake Date: <strong class="text-[#0B1C30] dark:text-[#D3E4FE]"><%= order.orderDate %></strong> • Production Type: <strong class="text-[#0B1C30] dark:text-[#D3E4FE]"><%= (order.orderType === 'PHOTO_FRAME' || /frame|රාමු/i.test(order.jobTitle)) ? 'Photo Frames Studio' : 'Commercial Print Production' %></strong>
+          </p>
         </div>
-        <div class="d-flex align-items-center gap-2">
-          <% if (parseFloat(order.balanceAmount) <= 0) { %>
-            <span class="badge bg-success text-white px-3 py-2 fs-6">
-              <i class="bi bi-shield-check me-1"></i> Paid in Full (<%= currencySymbol %> <%= parseFloat(order.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>)
-            </span>
-          <% } else { %>
-            <span class="badge bg-warning text-dark px-3 py-2 fs-6">
-              <i class="bi bi-exclamation-circle me-1"></i> Delivered on Credit (Due: <%= currencySymbol %> <%= parseFloat(order.balanceAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>)
-            </span>
-            <button class="btn btn-sm btn-serene-primary" onclick="openPaymentModal(<%= order.id %>, <%= order.balanceAmount %>)">
-              <i class="bi bi-cash me-1"></i> Settle Remaining Balance
+
+        <!-- Order Workflow Transition Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <% if (order.status === 'RECEIVED') { %>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] hover:opacity-95 transition-opacity shadow-sm" onclick="setOrderStatus(<%= order.id %>, 'PRINTING')">
+              <span class="material-symbols-outlined text-[17px]">print</span>
+              <span>Start Printing &rarr;</span>
             </button>
+          <% } else if (order.status === 'PRINTING') { %>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-amber-500 hover:bg-amber-600 text-slate-900 transition-colors shadow-sm" onclick="setOrderStatus(<%= order.id %>, 'READY')">
+              <span class="material-symbols-outlined text-[17px]">inventory</span>
+              <span>Mark Ready for Pickup &rarr;</span>
+            </button>
+          <% } else if (order.status === 'READY') { %>
+            <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-95 transition-opacity shadow-sm" onclick="openCompleteOrderModal(<%= order.id %>, '<%= order.orderNumber %>', <%= order.balanceAmount %>, <%= order.totalAmount %>, <%= order.advancePaid %>)">
+              <span class="material-symbols-outlined text-[17px]">check_circle</span>
+              <span>Complete &amp; Deliver Order</span>
+            </button>
+          <% } else if (order.status === 'COMPLETED') { %>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md text-xs font-bold bg-[#82F5C1]/40 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
+              <span class="material-symbols-outlined text-[17px]">done_all</span>
+              <span>Order Completed &amp; Delivered</span>
+            </span>
           <% } %>
         </div>
       </div>
-    <% } %>
+    </section>
 
-    <div class="row g-4">
-      <!-- Left: Job Details & Specifications (7 cols) -->
-      <div class="col-lg-7">
-        <div class="serene-card mb-4">
-          <div class="serene-card-header">
-            <h3 class="serene-card-title"><i class="bi bi-file-earmark-text me-2 text-muted"></i> Job Specifications</h3>
+    <!-- 2. 3-Card Summary Grid (Customer, Specs, Financials) -->
+    <section aria-label="Order Details Summary" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+
+      <!-- Card 1: Customer Information -->
+      <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-5 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">person</span>
+              <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Customer Information</h2>
+            </div>
+            <% if (order.customer) { %>
+              <span class="text-[10px] font-mono text-[#747686] dark:text-[#8E90A0]"><%= order.customer.customerCode %></span>
+            <% } %>
           </div>
-          <div class="serene-card-body">
-            <h4 class="fs-5 fw-bold mb-2"><%= order.jobTitle %></h4>
-            <div class="d-flex flex-wrap gap-2 mb-3">
-              <span class="spec-chip"><i class="bi bi-boxes me-1"></i> Quantity: <strong><%= order.quantity %></strong></span>
-              <% if (order.paperMaterial) { %>
-                <span class="spec-chip" style="background: #f0fdf4; border-color: #bbf7d0;"><i class="bi bi-box-seam text-success me-1"></i> Material: <strong class="text-success"><%= order.paperMaterial %></strong></span>
-              <% } %>
-              <% if (order.stockDeducted) { %>
-                <span class="spec-chip" style="background: #eff6ff; border-color: #bfdbfe; color: #1e40af;"><i class="bi bi-box-arrow-down me-1"></i> Office Use: <strong><%= parseFloat(order.stockDeductedQty) %> units deducted</strong></span>
-              <% } %>
-              <% if (parseFloat(order.wastageQty) > 0) { %>
-                <span class="spec-chip" style="background: #fdf2f8; border-color: #fbcfe8; color: #9d174d;"><i class="bi bi-trash2 me-1"></i> Misprints / Wastage: <strong><%= parseFloat(order.wastageQty) %> units removed</strong></span>
+
+          <% if (order.customer) { %>
+            <div class="flex flex-col gap-1">
+              <span class="font-bold text-sm text-[#0B1C30] dark:text-[#D3E4FE]"><%= order.customer.name %></span>
+              <% if (order.customer.companyName) { %>
+                <span class="text-xs text-[#747686] dark:text-[#8E90A0]"><%= order.customer.companyName %></span>
               <% } %>
             </div>
 
-            <% if (order.specifications) { %>
-              <div class="mb-3">
-                <span class="fw-semibold small text-muted d-block mb-1">Customer Customization & Specific Instructions:</span>
-                <div class="p-3 rounded-2 bg-light border text-dark small" style="white-space: pre-line;"><%= order.specifications %></div>
-              </div>
-            <% } %>
-
-            <div class="row g-3 small text-muted">
-              <div class="col-6">
-                <span>Order Placed:</span> <strong class="text-dark"><%= order.orderDate %></strong>
-              </div>
-              <div class="col-6">
-                <span>Target Due Date:</span> <strong class="text-dark"><%= order.dueDate || 'Standard Turnaround' %></strong>
-              </div>
+            <div class="flex flex-col gap-1 text-xs">
+              <a href="tel:<%= order.customer.phone %>" class="inline-flex items-center gap-1.5 font-mono text-[#0037B0] dark:text-[#B7C4FF] text-decoration-none hover:underline">
+                <span class="material-symbols-outlined text-[16px]">call</span>
+                <span><%= order.customer.phone %></span>
+              </a>
+              <% if (order.customer.email) { %>
+                <span class="text-[#747686] dark:text-[#8E90A0] flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">mail</span>
+                  <span><%= order.customer.email %></span>
+                </span>
+              <% } %>
+              <% if (order.customer.address) { %>
+                <span class="text-[#747686] dark:text-[#8E90A0] flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[16px]">location_on</span>
+                  <span><%= order.customer.address %></span>
+                </span>
+              <% } %>
             </div>
-
-            <% if (order.notes) { %>
-              <div class="mt-3 pt-3 border-top small">
-                <span class="fw-semibold text-muted d-block">Internal Production Notes:</span>
-                <div class="text-dark" style="white-space: pre-line;"><%= order.notes %></div>
-              </div>
-            <% } %>
-          </div>
+          <% } else { %>
+            <div class="py-4 text-center text-xs text-[#747686] dark:text-[#8E90A0]">
+              <span class="material-symbols-outlined text-[32px] text-[#747686]/40 dark:text-[#8E90A0]/40 block mb-1">directions_walk</span>
+              <strong class="text-[#0B1C30] dark:text-[#D3E4FE] block">Direct Walk-in Order</strong>
+              <span>No registered profile attached.</span>
+            </div>
+          <% } %>
         </div>
 
-        <!-- Material Usage & Inventory Tracking Card -->
-        <div class="serene-card">
-          <div class="serene-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <h3 class="serene-card-title"><i class="bi bi-layers-half text-primary me-2"></i> Printing Materials & Inventory Tracking</h3>
-            <button class="btn btn-sm btn-outline-warning text-dark py-1 px-2 d-inline-flex align-items-center gap-1 shadow-xs" onclick="openOrderWastageModal()">
-              <i class="bi bi-trash2"></i> Record Misprint / Wastage
-            </button>
-          </div>
-          <div class="serene-card-body p-3">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 p-2 rounded-2 mb-2" style="background: #f8fafc; border: 1px solid #e2e8f0;">
-              <div>
-                <span class="text-muted small d-block">Printing Paper / Substrate:</span>
-                <strong class="text-dark"><%= order.paperMaterial || 'Standard / Unspecified' %></strong>
-                <% if (order.stockItem) { %>
-                  <span class="badge bg-light text-muted border ms-1 small">Stock: <%= order.stockItem.currentStock %> <%= order.stockItem.unit %></span>
-                <% } %>
-              </div>
-              <div class="text-end">
-                <span class="text-muted small d-block">Automatic Office Use Deduction:</span>
-                <% if (order.stockDeducted) { %>
-                  <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-check2-circle me-1"></i> <%= parseFloat(order.stockDeductedQty) %> <%= (order.stockItem ? order.stockItem.unit : 'Sheets') %> Deducted</span>
-                <% } else { %>
-                  <span class="badge bg-light text-muted border">No auto-deduction</span>
-                <% } %>
-              </div>
-            </div>
-
-            <% if (parseFloat(order.wastageQty) > 0) { %>
-              <div class="d-flex align-items-center justify-content-between p-2 rounded-2 mb-2" style="background: #fff1f2; border: 1px solid #fecdd3;">
-                <div class="small text-danger">
-                  <i class="bi bi-exclamation-triangle-fill me-1"></i> <strong><%= parseFloat(order.wastageQty) %> sheets</strong> recorded as misprints / damaged paper and removed from stock.
-                </div>
-              </div>
-            <% } %>
-
-            <div class="d-flex align-items-center justify-content-between text-muted small mt-2">
-              <span>If any sheets were not printed well or damaged during printing:</span>
-              <button class="btn btn-sm btn-link text-warning-emphasis p-0 text-decoration-none fw-semibold" onclick="openOrderWastageModal()">
-                + Manually Remove Spoiled Materials &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
+        <% if (order.customer) { %>
+          <a href="/customers/<%= order.customer.id %>" class="inline-flex items-center justify-between text-xs font-semibold text-[#0037B0] dark:text-[#B7C4FF] pt-2.5 border-t border-[#C4C5D7]/30 dark:border-[#434655]/50 text-decoration-none hover:underline">
+            <span>View Full Customer Profile</span>
+            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </a>
+        <% } %>
       </div>
 
-      <!-- Right: Financial Summary & Customer Info (5 cols) -->
-      <div class="col-lg-5">
-        <!-- Financial Card -->
-        <div class="serene-card mb-4">
-          <div class="serene-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <h3 class="serene-card-title mb-0">Financials, Payments & Discounts</h3>
-            <div class="d-flex align-items-center gap-1">
-              <button class="btn btn-sm btn-outline-secondary py-1 px-2" onclick="openOrderDiscountModal(<%= order.id %>, <%= order.discount || 0 %>)">
-                <i class="bi bi-percent"></i> Manual Discount
-              </button>
-              <% if (parseFloat(order.balanceAmount) > 0) { %>
-                <button class="btn btn-serene-primary py-1 px-2 small" onclick="openPaymentModal(<%= order.id %>, <%= order.balanceAmount %>)">
-                  + Record Payment
-                </button>
-              <% } %>
+      <!-- Card 2: Production & Material Specs -->
+      <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-5 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">layers</span>
+              <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Production &amp; Material Specs</h2>
             </div>
+            <span class="text-xs font-bold tabular-nums text-[#0B1C30] dark:text-[#D3E4FE]"><%= order.quantity %> units</span>
           </div>
-          <div class="serene-card-body">
-            <% const oSubtotal = parseFloat(order.subtotal) || parseFloat(order.totalAmount) || 0; %>
-            <% const oDiscount = parseFloat(order.discount) || 0; %>
-            <div class="d-flex justify-content-between py-1 text-muted small">
-              <span>Subtotal Amount:</span>
-              <span class="fw-semibold text-dark tabular-nums">
-                <%= currencySymbol %> <%= oSubtotal.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+
+          <div class="flex flex-col gap-1">
+            <span class="font-bold text-sm text-[#0B1C30] dark:text-[#D3E4FE]"><%= order.jobTitle %></span>
+            <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Material: <strong class="text-[#0B1C30] dark:text-[#D3E4FE]"><%= order.paperMaterial || 'Standard / Unspecified' %></strong></span>
+          </div>
+
+          <!-- Stock Deduction Pill -->
+          <div class="flex flex-wrap gap-1.5">
+            <% if (order.stockDeducted) { %>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
+                <span class="material-symbols-outlined text-[14px]">inventory</span>
+                <span><%= parseFloat(order.stockDeductedQty) %> units deducted (Office Use)</span>
               </span>
-            </div>
-            <% if (oDiscount > 0) { %>
-              <div class="d-flex justify-content-between py-1 text-primary small">
-                <span>Manual Discount:</span>
-                <span class="fw-semibold tabular-nums">
-                  -<%= currencySymbol %> <%= oDiscount.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-                </span>
-              </div>
+            <% } else { %>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] text-[#747686] dark:text-[#8E90A0] bg-gray-100 dark:bg-[#102034]">
+                <span>No automated stock deduction</span>
+              </span>
             <% } %>
-            <div class="d-flex justify-content-between py-1 text-muted small">
-              <span>Net Total Job Price:</span>
-              <span class="fs-6 fw-bold text-dark tabular-nums">
+
+            <% if (parseFloat(order.wastageQty) > 0) { %>
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300">
+                <span class="material-symbols-outlined text-[14px]">delete_sweep</span>
+                <span><%= parseFloat(order.wastageQty) %> misprint sheets removed</span>
+              </span>
+            <% } %>
+          </div>
+
+          <% if (order.specifications) { %>
+            <div class="p-2.5 rounded-lg bg-gray-50 dark:bg-[#102034] text-xs text-[#434655] dark:text-[#C4C5D7] whitespace-pre-line border border-[#C4C5D7]/30 dark:border-[#434655]/40">
+              <%= order.specifications %>
+            </div>
+          <% } %>
+        </div>
+
+        <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-200 dark:hover:bg-[#26364A] transition-colors" onclick="openOrderWastageModal()">
+          <span class="material-symbols-outlined text-[16px]">report_problem</span>
+          <span>Report Production Wastage / Misprint</span>
+        </button>
+      </div>
+
+      <!-- Card 3: Payment & Financial Summary -->
+      <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-5 flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-2.5">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">payments</span>
+              <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Financial Summary</h2>
+            </div>
+            <button type="button" class="text-xs text-[#0037B0] dark:text-[#B7C4FF] font-semibold hover:underline" onclick="openOrderDiscountModal(<%= order.id %>, <%= order.discount || 0 %>)">
+              Edit Discount
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 tabular-nums">
+            <div class="flex flex-col">
+              <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Total Billed</span>
+              <span class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
                 <%= currencySymbol %> <%= parseFloat(order.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
               </span>
             </div>
-            <div class="d-flex justify-content-between py-1 text-success small">
-              <span>Given Amount (Paid):</span>
-              <span class="fw-bold tabular-nums">
+
+            <div class="flex flex-col">
+              <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Advance Paid</span>
+              <span class="text-xs font-bold text-[#006C4A] dark:text-[#68DBA9]">
                 <%= currencySymbol %> <%= parseFloat(order.advancePaid).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
               </span>
             </div>
-            <hr class="my-2">
-            <div class="d-flex justify-content-between py-1">
-              <span class="fw-bold <%= parseFloat(order.balanceAmount) > 0 ? 'text-danger' : 'text-success' %>">Yet to Give (Balance Due):</span>
-              <span class="fs-5 fw-bold tabular-nums <%= parseFloat(order.balanceAmount) > 0 ? 'text-danger' : 'text-success' %>">
+
+            <div class="flex flex-col">
+              <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Balance Due</span>
+              <span class="text-xs font-bold <%= parseFloat(order.balanceAmount) > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#006C4A] dark:text-[#68DBA9]' %>">
                 <%= currencySymbol %> <%= parseFloat(order.balanceAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
               </span>
             </div>
           </div>
-        </div>
 
-        <!-- Bank Payment Slip Review & Verification Card -->
-        <div class="serene-card mb-4" id="bankSlipCard">
-          <div class="serene-card-header d-flex flex-wrap align-items-center justify-content-between gap-2">
-            <h3 class="serene-card-title mb-0">
-              <i class="bi bi-bank me-2 text-primary"></i> Online Bank Transfer Slip
-            </h3>
-            <% if (order.paymentSlipStatus === 'PENDING_VERIFICATION') { %>
-              <span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Awaiting Verification</span>
-            <% } else if (order.paymentSlipStatus === 'VERIFIED') { %>
-              <span class="badge bg-success"><i class="bi bi-patch-check-fill me-1"></i> Verified & Credited</span>
-            <% } else if (order.paymentSlipStatus === 'REJECTED') { %>
-              <span class="badge bg-danger"><i class="bi bi-x-circle me-1"></i> Rejected</span>
-            <% } else { %>
-              <span class="badge bg-light text-muted border">No Slip Uploaded</span>
-            <% } %>
-          </div>
-
-          <div class="serene-card-body">
-            <% if (order.paymentSlipUrl) { %>
-              <div class="row g-3 align-items-center mb-3">
-                <div class="col-sm-4 text-center">
-                  <% const isPdf = (order.paymentSlipUrl || '').toLowerCase().endsWith('.pdf'); %>
-                  <% if (isPdf) { %>
-                    <div class="p-3 border rounded-3 bg-light text-center">
-                      <i class="bi bi-file-earmark-pdf-fill text-danger fs-1 d-block mb-1"></i>
-                      <span class="small text-muted d-block mb-2">PDF Document</span>
-                      <a href="<%= order.paymentSlipUrl %>" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-box-arrow-up-right me-1"></i> Open PDF
-                      </a>
-                    </div>
-                  <% } else { %>
-                    <a href="<%= order.paymentSlipUrl %>" target="_blank" title="Click to view full image">
-                      <img src="<%= order.paymentSlipUrl %>" alt="Payment Slip" class="img-thumbnail rounded-3 shadow-xs" style="max-height: 140px; object-fit: contain;">
-                    </a>
-                  <% } %>
+          <!-- Bank Slip Preview Box if available -->
+          <% if (order.paymentSlipUrl) { %>
+            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center gap-3">
+              <a href="<%= order.paymentSlipUrl %>" target="_blank" class="shrink-0">
+                <img src="<%= order.paymentSlipUrl %>" alt="Bank deposit receipt" class="w-14 h-14 object-cover rounded-md border border-[#C4C5D7]/60 dark:border-[#434655]">
+              </a>
+              <div class="flex flex-col gap-1 min-w-0 flex-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Bank Deposit Slip</span>
+                  <span class="text-[10px] font-semibold uppercase px-1.5 py-0.2 rounded <%= order.paymentSlipStatus === 'VERIFIED' ? 'bg-green-100 text-green-800' : (order.paymentSlipStatus === 'REJECTED' ? 'bg-red-100 text-red-800' : 'bg-amber-100 text-amber-800') %>">
+                    <%= order.paymentSlipStatus %>
+                  </span>
                 </div>
-
-                <div class="col-sm-8 small">
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Claimed Amount:</span>
-                    <strong class="fs-6 text-success tabular-nums"><%= currencySymbol %> <%= parseFloat(order.paymentSlipAmount || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></strong>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Bank Reference #:</span>
-                    <span class="font-monospace fw-bold text-dark"><%= order.paymentSlipRef || 'N/A' %></span>
-                  </div>
-                  <div class="d-flex justify-content-between py-1 border-bottom">
-                    <span class="text-muted">Uploaded At:</span>
-                    <span class="text-dark"><%= typeof formatSriLankaDateTime !== 'undefined' ? formatSriLankaDateTime(order.paymentSlipUploadedAt) : (order.paymentSlipUploadedAt ? new Date(order.paymentSlipUploadedAt).toLocaleString('en-LK') : 'N/A') %></span>
-                  </div>
-                  <% if (order.paymentSlipNotes) { %>
-                    <div class="py-1">
-                      <span class="text-muted d-block">Customer Note:</span>
-                      <div class="text-dark p-2 bg-light rounded mt-1"><%= order.paymentSlipNotes %></div>
-                    </div>
-                  <% } %>
-                </div>
-              </div>
-
-              <!-- Action Controls for Staff -->
-              <% if (order.paymentSlipStatus === 'PENDING_VERIFICATION' || !order.paymentSlipStatus) { %>
-                <div class="p-3 rounded-3 bg-warning-subtle border border-warning-subtle d-flex flex-wrap align-items-center justify-content-between gap-2">
-                  <div class="small text-dark">
-                    <strong>Check bank account:</strong> Verify the transaction against your bank app / SMS before crediting.
-                  </div>
-                  <div class="d-flex align-items-center gap-2">
-                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="openRejectSlipModal(<%= order.id %>)">
-                      <i class="bi bi-x-circle me-1"></i> Reject Slip
+                <span class="text-[11px] text-[#747686] dark:text-[#8E90A0] font-mono truncate">Ref: <%= order.paymentSlipRef || 'N/A' %></span>
+                <% if (order.paymentSlipStatus === 'PENDING_VERIFICATION') { %>
+                  <div class="flex items-center gap-2 pt-1">
+                    <button type="button" class="py-1 px-2 rounded text-[11px] font-semibold bg-[#006C4A] text-white" onclick="openVerifySlipModal(<%= order.id %>, '<%= order.orderNumber %>', <%= order.paymentSlipAmount || order.balanceAmount %>)">
+                      Verify &amp; Credit
                     </button>
-                    <button type="button" class="btn btn-sm btn-success" onclick="openVerifySlipModal(<%= order.id %>, '<%= order.orderNumber %>', <%= order.paymentSlipAmount || order.balanceAmount %>)">
-                      <i class="bi bi-check-circle-fill me-1"></i> Verify & Credit Payment
+                    <button type="button" class="py-1 px-2 rounded text-[11px] font-semibold border border-red-300 text-red-600" onclick="openRejectSlipModal(<%= order.id %>)">
+                      Reject
                     </button>
                   </div>
-                </div>
-              <% } else if (order.paymentSlipStatus === 'VERIFIED') { %>
-                <div class="p-2 px-3 rounded-2 bg-success-subtle border border-success-subtle text-success small d-flex align-items-center gap-2">
-                  <i class="bi bi-check-circle-fill fs-5"></i>
-                  <div>Payment slip verified and successfully credited as Bank Transfer to order ledger.</div>
-                </div>
-              <% } else if (order.paymentSlipStatus === 'REJECTED') { %>
-                <div class="p-2 px-3 rounded-2 bg-danger-subtle border border-danger-subtle text-danger small d-flex align-items-center gap-2">
-                  <i class="bi bi-exclamation-octagon-fill fs-5"></i>
-                  <div>This slip was rejected. The customer can re-upload a valid slip from their portal.</div>
-                </div>
-              <% } %>
-            <% } else { %>
-              <div class="text-center py-3 text-muted small">
-                <i class="bi bi-receipt fs-3 d-block mb-1 text-muted"></i>
-                No online bank transfer slip uploaded yet.
-                <div class="text-muted mt-1" style="font-size: 0.73rem;">If the customer transfers funds online, their receipt screenshot will appear here for one-click verification.</div>
+                <% } %>
               </div>
-            <% } %>
-          </div>
+            </div>
+          <% } %>
         </div>
 
-        <!-- Customer Card -->
-        <div class="serene-card">
-          <div class="serene-card-header">
-            <h3 class="serene-card-title">Customer Information</h3>
-            <span class="badge bg-light text-muted border font-monospace"><%= order.customer ? order.customer.customerCode : '' %></span>
+        <% if (parseFloat(order.balanceAmount) > 0) { %>
+          <button type="button" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-95 transition-opacity" onclick="openPaymentModal(<%= order.id %>, <%= order.balanceAmount %>)">
+            <span class="material-symbols-outlined text-[16px]">add_card</span>
+            <span>Record Payment (<%= currencySymbol %> <%= parseFloat(order.balanceAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>)</span>
+          </button>
+        <% } else { %>
+          <div class="p-2 rounded-md bg-[#82F5C1]/30 dark:bg-[#005137] text-center text-xs font-bold text-[#003825] dark:text-[#BEFFDC]">
+            ✓ All Balance Settled in Full
           </div>
-          <div class="serene-card-body small">
-            <% if (order.customer) { %>
-              <div class="mb-2">
-                <span class="text-muted d-block">Client Name</span>
-                <strong class="fs-6 text-dark"><%= order.customer.name %></strong>
-              </div>
-              <div class="mb-2">
-                <span class="text-muted d-block">Phone Contact</span>
-                <span class="text-dark"><i class="bi bi-telephone me-1"></i> <%= order.customer.phone %></span>
-              </div>
-              <% if (order.customer.companyName) { %>
-                <div class="mb-2">
-                  <span class="text-muted d-block">Company</span>
-                  <span class="text-dark"><%= order.customer.companyName %></span>
-                </div>
-              <% } %>
-              <% if (order.customer.email) { %>
-                <div class="mb-2">
-                  <span class="text-muted d-block">Email</span>
-                  <span class="text-dark"><%= order.customer.email %></span>
-                </div>
-              <% } %>
-              <% if (order.customer.address) { %>
-                <div class="mb-2">
-                  <span class="text-muted d-block">Address</span>
-                  <span class="text-dark"><%= order.customer.address %></span>
-                </div>
-              <% } %>
-            <% } else { %>
-              <div class="text-muted">No customer details recorded.</div>
-            <% } %>
-          </div>
-        </div>
+        <% } %>
       </div>
+
+    </section>
+
+    <!-- 3. Payments Ledger & Timeline Details -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left: Payments History Table (7 cols) -->
+      <section aria-label="Payments Ledger" class="xl:col-span-7 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm overflow-hidden flex flex-col">
+        <div class="p-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center justify-between bg-gray-50/60 dark:bg-[#102034]/60">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF]">account_balance_wallet</span>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Payment Transactions Ledger</h3>
+          </div>
+          <% if (parseFloat(order.balanceAmount) > 0) { %>
+            <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]" onclick="openPaymentModal(<%= order.id %>, <%= order.balanceAmount %>)">
+              + Add Payment
+            </button>
+          <% } %>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs table mb-0">
+            <thead>
+              <tr class="bg-gray-50 dark:bg-[#102034] border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 text-[#747686] dark:text-[#8E90A0] font-label uppercase tracking-wider">
+                <th class="px-4 py-2.5 font-bold">Date &amp; Time</th>
+                <th class="px-4 py-2.5 font-bold">Method / Ref</th>
+                <th class="px-4 py-2.5 font-bold">Amount</th>
+                <th class="px-4 py-2.5 font-bold text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE] bg-white dark:bg-[#0B1C30]">
+              <% if (order.payments && order.payments.length > 0) { %>
+                <% order.payments.forEach(p => { %>
+                  <tr class="hover:bg-gray-50/80 dark:hover:bg-[#16263B] transition-colors">
+                    <td class="px-4 py-3 font-mono text-[11px] whitespace-nowrap">
+                      <%= new Date(p.createdAt).toLocaleString('en-LK') %>
+                    </td>
+                    <td class="px-4 py-3 whitespace-nowrap">
+                      <div class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]"><%= p.paymentMethod || 'CASH' %></div>
+                      <% if (p.reference) { %>
+                        <div class="text-[10px] text-[#747686] dark:text-[#8E90A0] font-mono"><%= p.reference %></div>
+                      <% } %>
+                    </td>
+                    <td class="px-4 py-3 font-mono font-bold text-[#006C4A] dark:text-[#68DBA9] whitespace-nowrap tabular-nums">
+                      <%= currencySymbol %> <%= parseFloat(p.amount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+                    </td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
+                        Settled
+                      </span>
+                    </td>
+                  </tr>
+                <% }) %>
+              <% } else { %>
+                <tr>
+                  <td colspan="4" class="px-4 py-8 text-center text-xs text-[#747686] dark:text-[#8E90A0]">
+                    No recorded payments in ledger yet.
+                  </td>
+                </tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Right: Production Timeline & Internal Notes (5 cols) -->
+      <section aria-label="Order Notes and Audit Trail" class="xl:col-span-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-5 flex flex-col gap-4">
+        <div class="flex items-center gap-2 border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-3">
+          <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF]">history</span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Production Notes &amp; Activity</h3>
+        </div>
+
+        <div class="flex flex-col gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60">
+            <span class="text-[11px] font-bold text-[#747686] dark:text-[#8E90A0] block mb-1">Production Instructions:</span>
+            <div class="text-[#0B1C30] dark:text-[#D3E4FE] whitespace-pre-line">
+              <%= order.notes || 'No custom production notes recorded for this order.' %>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-2 pt-2 border-t border-[#C4C5D7]/30 dark:border-[#434655]/50">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Audit Summary</span>
+            <div class="flex justify-between text-xs text-[#747686] dark:text-[#8E90A0]">
+              <span>Created Timestamp:</span>
+              <span class="font-mono text-[#0B1C30] dark:text-[#D3E4FE]"><%= new Date(order.createdAt).toLocaleString('en-LK') %></span>
+            </div>
+            <div class="flex justify-between text-xs text-[#747686] dark:text-[#8E90A0]">
+              <span>Last Status Update:</span>
+              <span class="font-mono text-[#0B1C30] dark:text-[#D3E4FE]"><%= new Date(order.updatedAt).toLocaleString('en-LK') %></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </div>
+
   </div>
 
-  <!-- Complete & Deliver Modal -->
+  <!-- Complete Order Modal -->
   <div class="modal fade" id="completeOrderModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0 rounded-4">
-        <div class="modal-header bg-success text-white">
-          <h5 class="modal-title fw-bold">
-            <i class="bi bi-check-circle-fill me-2"></i> Complete & Deliver Order
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-[#006C4A] dark:text-[#68DBA9]">check_circle</span>
+            <span>Complete &amp; Deliver Order #<span id="modalOrderNumber"></span></span>
           </h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <form id="completeOrderForm" onsubmit="submitCompleteOrder(event)">
-          <div class="modal-body p-4">
+          <div class="modal-body p-4 flex flex-col gap-3 text-xs">
             <input type="hidden" id="completeOrderId">
-            
-            <div class="p-3 rounded-3 bg-light border mb-3">
-              <div class="d-flex justify-content-between small text-muted mb-1">
-                <span>Order Reference:</span>
-                <strong class="font-monospace text-dark" id="modalOrderNumber"></strong>
+
+            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] flex flex-col gap-1.5 border border-[#C4C5D7]/40 dark:border-[#434655]/60">
+              <div class="flex justify-between text-[#747686] dark:text-[#8E90A0]">
+                <span>Total Amount:</span>
+                <span class="font-bold text-[#0B1C30] dark:text-[#D3E4FE] font-mono" id="modalOrderTotal">Rs. 0.00</span>
               </div>
-              <div class="d-flex justify-content-between small text-muted mb-1">
-                <span>Net Total Job Price:</span>
-                <strong class="text-dark tabular-nums" id="modalOrderTotal"></strong>
+              <div class="flex justify-between text-[#006C4A] dark:text-[#68DBA9]">
+                <span>Advance Paid:</span>
+                <span class="font-bold font-mono" id="modalOrderAdvance">Rs. 0.00</span>
               </div>
-              <div class="d-flex justify-content-between small text-success mb-1">
-                <span>Given Amount (Paid Advance):</span>
-                <strong class="tabular-nums" id="modalOrderAdvance"></strong>
-              </div>
-              <hr class="my-2">
-              <div class="d-flex justify-content-between fw-bold">
-                <span id="modalBalanceLabel">Outstanding Balance Due:</span>
-                <span class="fs-5 tabular-nums text-danger" id="modalOrderBalance"></span>
+              <div class="border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 pt-1.5 flex justify-between font-bold text-red-600 dark:text-red-400">
+                <span id="modalBalanceLabel">Yet to Give (Balance Due):</span>
+                <span class="font-mono text-sm" id="modalOrderBalance">Rs. 0.00</span>
               </div>
             </div>
 
-            <!-- Payment Options (Only shown if balance > 0) -->
-            <div id="paymentOptionsSection">
-              <label class="form-label fw-bold text-dark mb-2">Customer Payment Settlement on Delivery:</label>
-              
-              <div class="form-check p-3 rounded-3 border mb-2" style="background: #f0fdf4; border-color: #bbf7d0 !important;">
-                <input class="form-check-input" type="radio" name="paymentOption" id="optFullBalance" value="FULL" checked onchange="togglePaymentInputs()">
-                <label class="form-check-label fw-semibold text-success ms-1" for="optFullBalance">
-                  Collect Full Balance Now (<span id="optFullBalanceText"></span>) - <span class="badge bg-success text-white">Paid in Full</span>
+            <!-- Payment Options Section -->
+            <div id="paymentOptionsSection" class="flex flex-col gap-2">
+              <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Settle Remaining Balance:</label>
+              <div class="flex flex-col gap-1.5">
+                <label class="flex items-center gap-2 p-2 rounded border border-[#C4C5D7]/40 dark:border-[#434655]/60 cursor-pointer">
+                  <input type="radio" name="paymentOption" id="optFullBalance" value="FULL" onchange="togglePaymentInputs()" checked>
+                  <span>Pay Remaining Balance in Full (<strong id="optFullBalanceText"></strong>)</span>
                 </label>
-                <div class="small text-muted ms-4">The customer pays the remaining amount at the counter on collection.</div>
+
+                <label class="flex items-center gap-2 p-2 rounded border border-[#C4C5D7]/40 dark:border-[#434655]/60 cursor-pointer">
+                  <input type="radio" name="paymentOption" id="optPartial" value="PARTIAL" onchange="togglePaymentInputs()">
+                  <span>Partial Payment (Collect portion now)</span>
+                </label>
+
+                <label class="flex items-center gap-2 p-2 rounded border border-[#C4C5D7]/40 dark:border-[#434655]/60 cursor-pointer">
+                  <input type="radio" name="paymentOption" id="optCredit" value="CREDIT" onchange="togglePaymentInputs()">
+                  <span>Deliver on Credit (No payment collected now)</span>
+                </label>
               </div>
 
-              <div class="form-check p-3 rounded-3 border mb-2">
-                <input class="form-check-input" type="radio" name="paymentOption" id="optPartial" value="PARTIAL" onchange="togglePaymentInputs()">
-                <label class="form-check-label fw-semibold text-dark ms-1" for="optPartial">
-                  Collect Partial Payment
-                </label>
-                <div id="partialInputContainer" class="mt-2 ms-4" style="display: none;">
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text"><%= currencySymbol %></span>
-                    <input type="number" id="partialPaymentAmount" class="form-control" placeholder="Amount collected" min="0.01" step="any">
-                  </div>
-                  <small class="text-muted">Remaining amount will remain as balance due.</small>
-                </div>
+              <div id="partialInputContainer" style="display: none;" class="mt-2">
+                <label class="text-[11px] font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Partial Amount to Collect (Rs.)</label>
+                <input type="number" id="partialPaymentAmount" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs font-mono" placeholder="0.00" step="any" min="1">
               </div>
 
-              <div class="form-check p-3 rounded-3 border mb-3" style="background: #fffbeb; border-color: #fde68a !important;">
-                <input class="form-check-input" type="radio" name="paymentOption" id="optCredit" value="CREDIT" onchange="togglePaymentInputs()">
-                <label class="form-check-label fw-semibold text-warning-emphasis ms-1" for="optCredit">
-                  Deliver on Credit (No payment collected now)
-                </label>
-                <div class="small text-muted ms-4">Order is completed, but balance remains on customer ledger.</div>
-              </div>
-
-              <div id="paymentMethodGroup" class="mb-3">
-                <label class="form-label small fw-semibold text-muted">Payment Method:</label>
-                <select id="completePaymentMethod" class="form-select form-select-sm">
-                  <option value="CASH">Cash at Counter</option>
-                  <option value="CARD">Credit/Debit Card (POS)</option>
-                  <option value="BANK_TRANSFER">Bank Transfer / QR Pay</option>
+              <div id="paymentMethodGroup" class="mt-2">
+                <label class="text-[11px] font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Payment Method</label>
+                <select id="completePaymentMethod" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs">
+                  <option value="CASH" selected>Cash</option>
+                  <option value="CARD">Card Payment</option>
+                  <option value="BANK_TRANSFER">Bank Transfer</option>
+                  <option value="ONLINE">Online Portal</option>
                 </select>
               </div>
-
-              <!-- Money Got / Add to POS Switch -->
-              <div class="form-check form-switch p-3 bg-light rounded-3 border mb-3">
-                <input class="form-check-input ms-0 me-2" type="checkbox" id="completeAddToPos" checked style="cursor: pointer; transform: scale(1.15);">
-                <label class="form-check-label fw-bold text-dark" for="completeAddToPos" style="cursor: pointer;">
-                  💰 Money Received - Record in POS System Register
-                </label>
-                <div class="text-muted small ps-4 mt-1">
-                  Automatically syncs this collected amount into Point of Sale (POS) daily cash/register receipts.
-                </div>
-              </div>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-semibold text-muted">Handover Notes (Optional):</label>
-              <input type="text" id="completeOrderNotes" class="form-control form-control-sm" placeholder="e.g. Handed over to client directly, package checked">
+            <div class="flex flex-col gap-1">
+              <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Completion Notes (Optional)</label>
+              <input type="text" id="completeOrderNotes" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" placeholder="e.g. Handed over to client in shop">
             </div>
           </div>
-          <div class="modal-footer bg-light border-0">
-            <button type="button" class="btn btn-serene-secondary" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-success fw-bold px-4" id="btnConfirmComplete">
-              <i class="bi bi-check2-circle me-1"></i> Confirm & Complete
+          <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-success font-semibold" id="btnConfirmComplete">
+              Confirm &amp; Complete
             </button>
           </div>
         </form>
@@ -496,93 +494,92 @@
     </div>
   </div>
 
-  <!-- Remove / Cancel Order Modal -->
-  <div class="modal fade" id="orderCancelModal" tabindex="-1" aria-labelledby="orderCancelModalLabel" aria-hidden="true">
+  <!-- Order Cancel Modal -->
+  <div class="modal fade" id="orderCancelModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0" style="border-radius: var(--serene-radius-lg);">
-        <div class="modal-header py-3 px-4 border-bottom bg-light">
-          <div class="d-flex align-items-center gap-2">
-            <div class="p-2 rounded-2 bg-danger-subtle text-danger d-flex align-items-center justify-content-center">
-              <i class="bi bi-x-octagon-fill fs-5"></i>
-            </div>
-            <div>
-              <h5 class="modal-title fw-bold fs-6 mb-0 text-dark" id="orderCancelModalLabel">Remove Order from Queue</h5>
-              <div class="text-muted small">Cancel production and remove order from active queue</div>
-            </div>
-          </div>
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-red-500">cancel</span>
+            <span>Remove Order from Queue</span>
+          </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
+        <div class="modal-body p-4 flex flex-col gap-3 text-xs">
+          <input type="hidden" id="orderCancelModalId">
+          <p class="mb-0 text-[#747686] dark:text-[#8E90A0]">
+            You are about to remove order <strong id="orderCancelOrderNum" class="font-mono text-[#0B1C30] dark:text-[#D3E4FE]"></strong> (<span id="orderCancelJobTitle"></span>) from active production.
+          </p>
 
-        <div class="modal-body p-4">
-          <div class="alert alert-warning py-2 px-3 mb-3 border-warning-subtle small d-flex align-items-start gap-2">
-            <i class="bi bi-exclamation-triangle-fill text-warning flex-shrink-0 mt-1"></i>
-            <div>
-              You are about to cancel order <strong id="orderCancelOrderNum" class="font-monospace text-dark"></strong> (<span id="orderCancelJobTitle"></span>). This will mark it as <strong>CANCELLED</strong> and remove it from active production queues.
-            </div>
-          </div>
-
-          <input type="hidden" id="orderCancelModalId" value="">
-
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-dark mb-1">Reason for Removal / Cancellation <span class="text-danger">*</span></label>
-            <select class="form-select form-select-sm" id="orderCancelReasonSelect" onchange="window.handleOrderCancelReasonChange(this.value)">
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Reason for Removal <span class="text-red-500">*</span></label>
+            <select class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="orderCancelReasonSelect" onchange="handleOrderCancelReasonChange(this.value)">
               <option value="Customer requested cancellation / changed mind" selected>Customer requested cancellation / changed mind</option>
-              <% if (order.orderType === 'PHOTO_FRAME') { %>
-                <option value="Frame size / moulding material currently out of stock">Frame size / moulding material currently out of stock</option>
-              <% } else { %>
-                <option value="Paper substrate / printing material currently out of stock">Paper substrate / printing material currently out of stock</option>
-              <% } %>
+              <option value="Material currently out of stock">Material currently out of stock</option>
               <option value="Customer walked out / did not confirm specifications">Customer walked out / did not confirm specifications</option>
-              <option value="Wrong dimensions or artwork resolution entered">Wrong dimensions or artwork resolution entered</option>
               <option value="Duplicate order entry created by mistake">Duplicate order entry created by mistake</option>
               <option value="OTHER">Other Reason (Specify below)...</option>
             </select>
           </div>
 
-          <div class="mb-3 d-none" id="orderCancelCustomReasonGroup">
-            <label class="form-label fw-semibold small text-dark mb-1">Specific Cancellation Details</label>
-            <textarea class="form-control form-control-sm" id="orderCancelCustomReason" rows="2" placeholder="Explain reason for cancellation..."></textarea>
+          <div class="flex flex-col gap-1 hidden" id="orderCancelCustomReasonGroup">
+            <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Specific Details</label>
+            <textarea class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="orderCancelCustomReason" rows="2" placeholder="Explain reason..."></textarea>
           </div>
         </div>
-
-        <div class="modal-footer py-2 px-4 border-top bg-light">
-          <button type="button" class="btn btn-sm btn-secondary px-3" data-bs-dismiss="modal">Keep in Queue</button>
-          <button type="button" class="btn btn-sm btn-danger px-3 d-inline-flex align-items-center gap-1 fw-bold shadow-xs" id="confirmOrderCancelBtn" onclick="window.submitOrderCancel()">
-            <i class="bi bi-trash"></i> Confirm & Remove from Queue
+        <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Keep in Queue</button>
+          <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderCancelBtn" onclick="submitOrderCancel()">
+            Confirm &amp; Remove
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Record Misprinted / Damaged Material (Manual Removal) -->
-  <div class="modal fade" id="orderWastageModal" tabindex="-1" aria-labelledby="orderWastageModalLabel" aria-hidden="true">
+  <!-- Permanent Delete Modal -->
+  <div class="modal fade" id="orderDeleteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0" style="border-radius: var(--serene-radius-lg);">
-        <div class="modal-header py-3 px-4 border-bottom bg-light">
-          <div class="d-flex align-items-center gap-2">
-            <div class="p-2 rounded-2 bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center">
-              <i class="bi bi-trash2-fill fs-5"></i>
-            </div>
-            <div>
-              <h5 class="modal-title fw-bold fs-6 mb-0 text-dark" id="orderWastageModalLabel">Record Misprinted / Damaged Material</h5>
-              <div class="text-muted small">Manually remove spoiled sheets from inventory for Order #<%= order.orderNumber %></div>
-            </div>
-          </div>
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-red-600 text-white p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">delete_forever</span>
+            <span>Permanently Delete Order</span>
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 text-center flex flex-col items-center gap-2 text-xs">
+          <input type="hidden" id="orderDeleteModalId">
+          <h6 class="font-bold text-sm mb-0">Delete <span id="orderDeleteOrderNum" class="font-mono text-red-600"></span>?</h6>
+          <p class="text-[#747686] dark:text-[#8E90A0] mb-0">
+            You are about to permanently delete <strong id="orderDeleteJobTitle"></strong>. This action cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between w-full">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderDeleteBtn" onclick="submitOrderDelete()">
+            Permanently Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Misprinted / Damaged Material Wastage Modal -->
+  <div class="modal fade" id="orderWastageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] text-amber-500">delete_sweep</span>
+            <span>Record Misprinted / Damaged Material</span>
+          </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-
-        <div class="modal-body p-4">
-          <div class="alert alert-warning py-2 px-3 mb-3 border-warning-subtle small d-flex align-items-start gap-2">
-            <i class="bi bi-info-circle-fill text-warning flex-shrink-0 mt-1"></i>
-            <div>
-              If paper sheets were not printed well, ink-smeared, or damaged during printing, enter the spoiled quantity here to manually remove them from inventory as wastage.
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-dark mb-1">Select Material to Deduct <span class="text-danger">*</span></label>
-            <select class="form-select form-select-sm" id="wastageStockItemSelect">
+        <div class="modal-body p-4 flex flex-col gap-3 text-xs">
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Stock Material to Deduct <span class="text-red-500">*</span></label>
+            <select class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="wastageStockItemSelect">
               <% if (typeof stockItems !== 'undefined' && stockItems.length > 0) { %>
                 <% stockItems.forEach(item => { %>
                   <option value="<%= item.id %>" <%= (order.stockItemId === item.id || (order.paperMaterial && item.name.toLowerCase().includes(order.paperMaterial.toLowerCase()))) ? 'selected' : '' %>>
@@ -595,18 +592,14 @@
             </select>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-dark mb-1">Misprinted / Damaged Quantity <span class="text-danger">*</span></label>
-            <div class="input-group input-group-sm">
-              <input type="number" class="form-control" id="wastageQuantityInput" placeholder="e.g. 10" min="1" step="any" value="10">
-              <span class="input-group-text">Sheets / Units</span>
-            </div>
-            <div class="text-muted" style="font-size: 0.72rem;">Example: 10 sheets were not printed well and need to be removed.</div>
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Damaged / Misprinted Quantity <span class="text-red-500">*</span></label>
+            <input type="number" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs font-mono" id="wastageQuantityInput" placeholder="10" min="1" step="any" value="10">
           </div>
 
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-dark mb-1">Reason for Removal <span class="text-danger">*</span></label>
-            <select class="form-select form-select-sm" id="wastageReasonSelect">
+          <div class="flex flex-col gap-1">
+            <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Reason</label>
+            <select class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="wastageReasonSelect">
               <option value="WASTAGE" selected>Misprint / Scrap (Not printed well / Ink smear)</option>
               <option value="DAMAGED">Damaged Paper / Paper Jam</option>
               <option value="OFFICE_USE">Internal Shop / Test Calibration</option>
@@ -614,98 +607,55 @@
             </select>
           </div>
 
-          <div class="mb-3">
-            <label class="form-label fw-semibold small text-dark mb-1">Notes / Explanation</label>
-            <input type="text" class="form-control form-control-sm" id="wastageNotesInput" placeholder="e.g. 10 sheets not printed well during print run" value="10 sheets not printed well during print run">
+          <div class="flex flex-col gap-1">
+            <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Notes / Explanation</label>
+            <input type="text" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="wastageNotesInput" placeholder="e.g. 10 sheets spoiled during print alignment" value="10 sheets spoiled during print alignment">
           </div>
         </div>
-
-        <div class="modal-footer py-2 px-4 border-top bg-light">
-          <button type="button" class="btn btn-sm btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-sm btn-warning text-dark px-3 d-inline-flex align-items-center gap-1 fw-bold shadow-xs" id="confirmWastageBtn" onclick="submitOrderWastage()">
-            <i class="bi bi-box-arrow-down"></i> Deduct & Remove from Stock
+        <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+          <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-sm btn-warning font-semibold text-slate-900" id="confirmWastageBtn" onclick="submitOrderWastage()">
+            Deduct &amp; Remove from Stock
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Permanent Delete Order Modal -->
-  <div class="modal fade" id="orderDeleteModal" tabindex="-1" aria-labelledby="orderDeleteModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0" style="border-radius: var(--serene-radius-lg);">
-        <div class="modal-header py-3 px-4 border-bottom bg-danger text-white">
-          <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-trash3-fill fs-5"></i>
-            <h5 class="modal-title fw-bold fs-6 mb-0" id="orderDeleteModalLabel">Permanently Delete Order</h5>
-          </div>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-
-        <div class="modal-body p-4 text-center">
-          <div class="mb-3">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-danger-subtle text-danger" style="width: 60px; height: 60px;">
-              <i class="bi bi-exclamation-triangle-fill fs-3"></i>
-            </span>
-          </div>
-          <h5 class="fw-bold mb-2">Delete <span id="orderDeleteOrderNum" class="font-monospace text-danger"></span>?</h5>
-          <p class="text-muted small mb-0" style="line-height: 1.6;">
-            You are about to permanently delete <strong id="orderDeleteJobTitle"></strong>. All order data, payments, and slips will be removed from the database permanently. <strong>This action cannot be undone.</strong>
-          </p>
-          <input type="hidden" id="orderDeleteModalId" value="">
-        </div>
-
-        <div class="modal-footer py-2 px-4 border-top bg-light d-flex justify-content-between">
-          <button type="button" class="btn btn-sm btn-secondary px-3" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-sm btn-danger px-3 d-inline-flex align-items-center gap-1 fw-bold shadow-xs" id="confirmOrderDeleteBtn" onclick="submitOrderDelete()">
-            <i class="bi bi-trash-fill"></i> Yes, Permanently Delete
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Verify Bank Payment Slip Modal -->
+  <!-- Verify Bank Slip Modal -->
   <div class="modal fade" id="verifySlipModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0 rounded-4">
-        <div class="modal-header bg-success text-white">
-          <h5 class="modal-title fw-bold">
-            <i class="bi bi-patch-check-fill me-2"></i> Verify & Credit Bank Payment
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-green-600 text-white p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">check_circle</span>
+            <span>Verify &amp; Credit Bank Payment</span>
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <form id="verifySlipForm" onsubmit="submitVerifySlip(event)">
-          <div class="modal-body p-4">
+          <div class="modal-body p-4 flex flex-col gap-3 text-xs">
             <input type="hidden" id="verifySlipOrderId">
 
-            <div class="alert alert-success border-success-subtle small mb-3">
-              <i class="bi bi-shield-check me-1"></i> Confirming will credit this amount as a <strong>Bank Transfer payment</strong> to the order ledger and deduct the remaining balance.
+            <div class="flex flex-col gap-1">
+              <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Order Reference</label>
+              <input type="text" class="w-full py-1.5 px-2.5 rounded bg-gray-100 dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] font-mono text-xs" id="verifySlipOrderNum" readonly>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-semibold text-muted">Order Reference:</label>
-              <input type="text" class="form-control font-monospace bg-light" id="verifySlipOrderNum" readonly>
+            <div class="flex flex-col gap-1">
+              <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Verified Amount Received (<%= currencySymbol %>) <span class="text-red-500">*</span></label>
+              <input type="number" step="0.01" min="1" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] font-mono font-bold text-sm text-[#006C4A] dark:text-[#68DBA9]" id="verifySlipAmountInput" required>
             </div>
 
-            <div class="mb-3">
-              <label class="form-label small fw-semibold text-muted" for="verifySlipAmountInput">
-                Verified Amount Received (<%= currencySymbol %>) *
-              </label>
-              <input type="number" step="0.01" min="1" class="form-control tabular-nums fw-bold fs-5 text-success" id="verifySlipAmountInput" required>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label small fw-semibold text-muted" for="verifySlipNotes">
-                Internal Verification Notes (Optional):
-              </label>
-              <input type="text" class="form-control" id="verifySlipNotes" placeholder="e.g. Funds verified in Commercial Bank online banking">
+            <div class="flex flex-col gap-1">
+              <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Notes (Optional)</label>
+              <input type="text" class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="verifySlipNotes" placeholder="e.g. Verified in online banking statement">
             </div>
           </div>
-          <div class="modal-footer bg-light p-3">
-            <button type="button" class="btn btn-serene-secondary" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-success fw-bold px-3" id="btnConfirmVerifySlip">
-              <i class="bi bi-check-circle-fill me-1"></i> Verify & Credit Now
+          <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-success font-semibold" id="btnConfirmVerifySlip">
+              Verify &amp; Credit Now
             </button>
           </div>
         </form>
@@ -713,41 +663,39 @@
     </div>
   </div>
 
-  <!-- Reject Bank Payment Slip Modal -->
+  <!-- Reject Bank Slip Modal -->
   <div class="modal fade" id="rejectSlipModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0 rounded-4">
-        <div class="modal-header bg-danger text-white">
-          <h5 class="modal-title fw-bold">
-            <i class="bi bi-x-octagon-fill me-2"></i> Reject Payment Slip
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
+        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-red-600 text-white p-4">
+          <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]">cancel</span>
+            <span>Reject Payment Slip</span>
           </h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <form id="rejectSlipForm" onsubmit="submitRejectSlip(event)">
-          <div class="modal-body p-4">
+          <div class="modal-body p-4 flex flex-col gap-3 text-xs">
             <input type="hidden" id="rejectSlipOrderId">
-
-            <p class="text-muted small mb-3">
-              Please enter the reason for rejection. The customer will be informed on their portal to submit a clear, valid bank receipt screenshot.
+            <p class="text-[#747686] dark:text-[#8E90A0] mb-0">
+              Please enter the reason for rejection.
             </p>
-
-            <div class="mb-3">
-              <label class="form-label small fw-semibold text-muted" for="rejectSlipNotes">
-                Reason for Rejection *
-              </label>
-              <textarea class="form-control" id="rejectSlipNotes" rows="3" required placeholder="e.g. Transaction amount does not match, image is illegible, or transfer not received in shop account..."></textarea>
+            <div class="flex flex-col gap-1">
+              <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Reason <span class="text-red-500">*</span></label>
+              <textarea class="w-full py-1.5 px-2.5 rounded bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" id="rejectSlipNotes" rows="3" required placeholder="e.g. Transaction reference illegible or amount does not match..."></textarea>
             </div>
           </div>
-          <div class="modal-footer bg-light p-3">
-            <button type="button" class="btn btn-serene-secondary" data-bs-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-danger fw-bold px-3" id="btnConfirmRejectSlip">
-              <i class="bi bi-x-circle me-1"></i> Reject Slip
+          <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+            <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-sm btn-danger font-semibold" id="btnConfirmRejectSlip">
+              Reject Slip
             </button>
           </div>
         </form>
       </div>
     </div>
   </div>
+
 </main>
 
 <%- include('../partials/footer') %>
@@ -767,17 +715,25 @@ function openCompleteOrderModal(orderId, orderNumber, balance, total, advance) {
   const fullText = document.getElementById('optFullBalanceText');
 
   if (activeModalBalance > 0) {
-    paymentSection.style.display = 'block';
-    fullText.textContent = '<%= currencySymbol %> ' + activeModalBalance.toLocaleString('en-LK', { minimumFractionDigits: 2 });
-    document.getElementById('optFullBalance').checked = true;
-    document.getElementById('partialPaymentAmount').value = '';
-    document.getElementById('partialPaymentAmount').max = activeModalBalance;
+    if (paymentSection) paymentSection.style.display = 'flex';
+    if (fullText) fullText.textContent = '<%= currencySymbol %> ' + activeModalBalance.toLocaleString('en-LK', { minimumFractionDigits: 2 });
+    const fullRadio = document.getElementById('optFullBalance');
+    if (fullRadio) fullRadio.checked = true;
+    const partialInput = document.getElementById('partialPaymentAmount');
+    if (partialInput) {
+      partialInput.value = '';
+      partialInput.max = activeModalBalance;
+    }
     togglePaymentInputs();
   } else {
-    paymentSection.style.display = 'none';
-    document.getElementById('modalBalanceLabel').textContent = 'Order Payment Status:';
-    document.getElementById('modalOrderBalance').className = 'fs-5 tabular-nums text-success';
-    document.getElementById('modalOrderBalance').textContent = 'Paid in Full (Rs. 0.00 Due)';
+    if (paymentSection) paymentSection.style.display = 'none';
+    const balanceLabel = document.getElementById('modalBalanceLabel');
+    if (balanceLabel) balanceLabel.textContent = 'Order Payment Status:';
+    const balanceEl = document.getElementById('modalOrderBalance');
+    if (balanceEl) {
+      balanceEl.className = 'font-bold font-mono text-sm text-[#006C4A] dark:text-[#68DBA9]';
+      balanceEl.textContent = 'Paid in Full (Rs. 0.00 Due)';
+    }
   }
 
   const modal = new bootstrap.Modal(document.getElementById('completeOrderModal'));
@@ -785,13 +741,13 @@ function openCompleteOrderModal(orderId, orderNumber, balance, total, advance) {
 }
 
 function togglePaymentInputs() {
-  const isPartial = document.getElementById('optPartial').checked;
-  const isCredit = document.getElementById('optCredit').checked;
+  const isPartial = document.getElementById('optPartial') ? document.getElementById('optPartial').checked : false;
+  const isCredit = document.getElementById('optCredit') ? document.getElementById('optCredit').checked : false;
   const partialContainer = document.getElementById('partialInputContainer');
   const methodGroup = document.getElementById('paymentMethodGroup');
 
-  partialContainer.style.display = isPartial ? 'block' : 'none';
-  methodGroup.style.display = isCredit ? 'none' : 'block';
+  if (partialContainer) partialContainer.style.display = isPartial ? 'block' : 'none';
+  if (methodGroup) methodGroup.style.display = isCredit ? 'none' : 'block';
 }
 
 async function submitCompleteOrder(e) {
@@ -811,11 +767,11 @@ async function submitCompleteOrder(e) {
     } else if (selectedOption === 'PARTIAL') {
       const pAmt = parseFloat(document.getElementById('partialPaymentAmount').value);
       if (isNaN(pAmt) || pAmt <= 0) {
-        toast.error('Please enter a valid partial payment amount.');
+        alert('Please enter a valid partial payment amount.');
         return;
       }
       if (pAmt > activeModalBalance) {
-        toast.error('Partial payment cannot exceed the remaining balance.');
+        alert('Partial payment cannot exceed the remaining balance.');
         return;
       }
       paymentAmount = pAmt;
@@ -824,7 +780,7 @@ async function submitCompleteOrder(e) {
 
   const submitBtn = document.getElementById('btnConfirmComplete');
   submitBtn.disabled = true;
-  submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Processing...';
+  submitBtn.innerHTML = 'Processing...';
 
   try {
     const res = await fetch(`/api/orders/${orderId}/status`, {
@@ -835,34 +791,27 @@ async function submitCompleteOrder(e) {
         collectFullBalance,
         paymentAmount,
         paymentMethod,
-        addToPos: document.getElementById('completeAddToPos') ? document.getElementById('completeAddToPos').checked : true,
+        addToPos: true,
         notes,
       }),
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message || 'Order completed and prices updated!', 'success');
       window.location.reload();
     } else {
-      toast.error('Failed to complete order: ' + result.message);
+      alert('Failed to complete order: ' + result.message);
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Confirm & Complete';
+      submitBtn.innerHTML = 'Confirm & Complete';
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    alert('Request failed: ' + err.message);
     submitBtn.disabled = false;
-    submitBtn.innerHTML = '<i class="bi bi-check2-circle me-1"></i> Confirm & Complete';
+    submitBtn.innerHTML = 'Confirm & Complete';
   }
 }
 
 async function setOrderStatus(orderId, newStatus) {
-  const confirmed = await window.sereneConfirm({
-    title: 'Update Order Status',
-    message: `Are you sure you want to transition this order to status: <strong>${newStatus}</strong>?`,
-    confirmText: `Move to ${newStatus}`,
-    cancelText: 'Cancel',
-  });
-  if (!confirmed) return;
+  if (!confirm(`Are you sure you want to transition this order to status: ${newStatus}?`)) return;
 
   try {
     const res = await fetch(`/api/orders/${orderId}/status`, {
@@ -872,31 +821,23 @@ async function setOrderStatus(orderId, newStatus) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message || `Order transitioned to ${newStatus}`, 'success');
       window.location.reload();
     } else {
-      toast.error('Error: ' + result.message);
+      alert('Error: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    alert('Request failed: ' + err.message);
   }
 }
 
 async function openPaymentModal(orderId, balance) {
-  const amount = await window.serenePrompt({
-    title: 'Record Payment (Update Given & Balance)',
-    message: `Enter the payment amount collected for this order.<br><span class="text-danger fw-bold small">Current Yet to Give (Due): Rs. ${parseFloat(balance).toLocaleString('en-LK', { minimumFractionDigits: 2 })}</span>`,
-    label: 'Payment Amount Collected (Rs.) *',
-    defaultValue: balance,
-    placeholder: 'Enter amount',
-    type: 'number',
-    min: 0.01,
-    max: balance,
-    step: 'any',
-    confirmText: 'Record Payment',
-    cancelText: 'Cancel',
-  });
-  if (!amount) return;
+  const input = prompt(`Enter payment amount collected (Balance Due: Rs. ${parseFloat(balance).toFixed(2)}):`, balance);
+  if (!input) return;
+  const amount = parseFloat(input);
+  if (isNaN(amount) || amount <= 0) {
+    alert('Invalid amount entered.');
+    return;
+  }
 
   try {
     const res = await fetch(`/api/orders/${orderId}/payment`, {
@@ -906,50 +847,37 @@ async function openPaymentModal(orderId, balance) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message, 'success');
       window.location.reload();
     } else {
-      toast.error('Payment failed: ' + result.message);
+      alert('Payment failed: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    alert('Request failed: ' + err.message);
   }
 }
 
 async function openOrderDiscountModal(orderId, currentDiscount) {
-  const discount = await window.serenePrompt({
-    title: 'Update Manual Discount',
-    message: 'Enter manual discount in rupees. The net total job price and yet to give balance will recalculate automatically.',
-    label: 'Manual Discount Amount (Rs.) *',
-    defaultValue: currentDiscount || 0,
-    placeholder: '0.00',
-    type: 'number',
-    min: 0,
-    step: 'any',
-    confirmText: 'Apply Discount',
-    cancelText: 'Cancel',
-  });
-  if (discount === null || discount === undefined || discount === '') return;
+  const input = prompt('Enter manual discount in rupees:', currentDiscount || 0);
+  if (input === null || input === '') return;
+  const discount = parseFloat(input) || 0;
 
   try {
     const res = await fetch(`/api/orders/${orderId}/discount`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ discount: parseFloat(discount) || 0 }),
+      body: JSON.stringify({ discount }),
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message, 'success');
       window.location.reload();
     } else {
-      toast.error('Failed to update discount: ' + result.message);
+      alert('Failed to update discount: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    alert('Request failed: ' + err.message);
   }
 }
 
-// Online Bank Transfer Slip Verification Handlers
 function openVerifySlipModal(orderId, orderNum, amount) {
   document.getElementById('verifySlipOrderId').value = orderId;
   document.getElementById('verifySlipOrderNum').value = orderNum;
@@ -967,15 +895,12 @@ async function submitVerifySlip(e) {
   const btn = document.getElementById('btnConfirmVerifySlip');
 
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Processing...';
+  btn.innerHTML = 'Processing...';
 
   try {
     const res = await fetch(`/api/orders/${orderId}/verify-slip`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         action: 'VERIFY',
         verifiedAmount: parseFloat(verifiedAmount),
@@ -984,16 +909,16 @@ async function submitVerifySlip(e) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message, 'success');
       window.location.reload();
     } else {
-      toast.error('Verification failed: ' + result.message);
+      alert('Verification failed: ' + result.message);
+      btn.disabled = false;
+      btn.innerHTML = 'Verify & Credit Now';
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
-  } finally {
+    alert('Request failed: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Verify & Credit Now';
+    btn.innerHTML = 'Verify & Credit Now';
   }
 }
 
@@ -1011,38 +936,30 @@ async function submitRejectSlip(e) {
   const btn = document.getElementById('btnConfirmRejectSlip');
 
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Rejecting...';
+  btn.innerHTML = 'Rejecting...';
 
   try {
     const res = await fetch(`/api/orders/${orderId}/verify-slip`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        action: 'REJECT',
-        notes
-      })
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'REJECT', notes })
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message, 'warning');
       window.location.reload();
     } else {
-      toast.error('Rejection failed: ' + result.message);
+      alert('Rejection failed: ' + result.message);
+      btn.disabled = false;
+      btn.innerHTML = 'Reject Slip';
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
-  } finally {
+    alert('Request failed: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-x-circle me-1"></i> Reject Slip';
+    btn.innerHTML = 'Reject Slip';
   }
 }
 
-// Cancel / Remove Order from Queue
 let orderCancelModalInstance = null;
-
 function openOrderCancelModal(orderId, orderNumber, rawJobTitle) {
   const modalEl = document.getElementById('orderCancelModal');
   if (!modalEl) return;
@@ -1054,25 +971,17 @@ function openOrderCancelModal(orderId, orderNumber, rawJobTitle) {
   try {
     document.getElementById('orderCancelJobTitle').textContent = decodeURIComponent(rawJobTitle);
   } catch (e) {
-    try {
-      document.getElementById('orderCancelJobTitle').textContent = unescape(rawJobTitle);
-    } catch (e2) {
-      document.getElementById('orderCancelJobTitle').textContent = rawJobTitle;
-    }
+    document.getElementById('orderCancelJobTitle').textContent = rawJobTitle;
   }
-  document.getElementById('orderCancelReasonSelect').value = 'Customer requested cancellation / changed mind';
-  document.getElementById('orderCancelCustomReason').value = '';
-  document.getElementById('orderCancelCustomReasonGroup').classList.add('d-none');
   orderCancelModalInstance.show();
 }
 
 function handleOrderCancelReasonChange(val) {
   const group = document.getElementById('orderCancelCustomReasonGroup');
   if (val === 'OTHER') {
-    group.classList.remove('d-none');
-    document.getElementById('orderCancelCustomReason').focus();
+    group.classList.remove('hidden');
   } else {
-    group.classList.add('d-none');
+    group.classList.add('hidden');
   }
 }
 
@@ -1081,21 +990,11 @@ async function submitOrderCancel() {
   const selectVal = document.getElementById('orderCancelReasonSelect').value;
   const customVal = document.getElementById('orderCancelCustomReason').value.trim();
   const btn = document.getElementById('confirmOrderCancelBtn');
-
   if (!orderId) return;
 
-  let finalReason = selectVal;
-  if (selectVal === 'OTHER') {
-    if (!customVal) {
-      alert('Please specify the cancellation reason.');
-      document.getElementById('orderCancelCustomReason').focus();
-      return;
-    }
-    finalReason = customVal;
-  }
-
+  const finalReason = selectVal === 'OTHER' ? customVal : selectVal;
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Removing...';
+  btn.innerHTML = 'Removing...';
 
   try {
     const res = await fetch(`/api/orders/${orderId}/status`, {
@@ -1103,26 +1002,24 @@ async function submitOrderCancel() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         status: 'CANCELLED',
-        notes: `[CANCELLED from Order Detail]: ${finalReason}`
+        notes: `[CANCELLED from Detail View]: ${finalReason}`
       })
     });
     const data = await res.json();
     if (data.success) {
-      if (orderCancelModalInstance) orderCancelModalInstance.hide();
       window.location.reload();
     } else {
       alert(data.message || 'Failed to remove order.');
       btn.disabled = false;
-      btn.innerHTML = '<i class="bi bi-trash"></i> Confirm & Remove from Queue';
+      btn.innerHTML = 'Confirm & Remove';
     }
   } catch (err) {
     alert('Error updating order: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-trash"></i> Confirm & Remove from Queue';
+    btn.innerHTML = 'Confirm & Remove';
   }
 }
 
-// Permanent Delete Order from Detail Page
 let orderDeleteModalInstance = null;
 function openOrderDeleteModal(orderId, orderNumber, rawJobTitle) {
   const modalEl = document.getElementById('orderDeleteModal');
@@ -1135,11 +1032,7 @@ function openOrderDeleteModal(orderId, orderNumber, rawJobTitle) {
   try {
     document.getElementById('orderDeleteJobTitle').textContent = decodeURIComponent(rawJobTitle);
   } catch (e) {
-    try {
-      document.getElementById('orderDeleteJobTitle').textContent = unescape(rawJobTitle);
-    } catch (e2) {
-      document.getElementById('orderDeleteJobTitle').textContent = rawJobTitle;
-    }
+    document.getElementById('orderDeleteJobTitle').textContent = rawJobTitle;
   }
   orderDeleteModalInstance.show();
 }
@@ -1150,7 +1043,7 @@ async function submitOrderDelete() {
   if (!orderId) return;
 
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Deleting...';
+  btn.innerHTML = 'Deleting...';
 
   try {
     const res = await fetch(`/api/orders/${orderId}`, {
@@ -1159,22 +1052,19 @@ async function submitOrderDelete() {
     });
     const data = await res.json();
     if (data.success) {
-      if (orderDeleteModalInstance) orderDeleteModalInstance.hide();
-      const isFrame = '<%= order.orderType %>' === 'PHOTO_FRAME' || /frame|රාමු/i.test('<%= escape(order.jobTitle) %>');
-      window.location.href = isFrame ? '/orders?type=frame' : '/orders';
+      window.location.href = '/orders';
     } else {
       alert(data.message || 'Failed to delete order.');
       btn.disabled = false;
-      btn.innerHTML = '<i class="bi bi-trash-fill"></i> Yes, Permanently Delete';
+      btn.innerHTML = 'Permanently Delete';
     }
   } catch (err) {
     alert('Error deleting order: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-trash-fill"></i> Yes, Permanently Delete';
+    btn.innerHTML = 'Permanently Delete';
   }
 }
 
-// Manual Material Wastage / Misprint Removal Modal
 let wastageModalInstance = null;
 function openOrderWastageModal() {
   const modalEl = document.getElementById('orderWastageModal');
@@ -1198,12 +1088,11 @@ async function submitOrderWastage() {
   }
   if (isNaN(quantity) || quantity <= 0) {
     alert('Quantity must be greater than zero.');
-    document.getElementById('wastageQuantityInput').focus();
     return;
   }
 
   btn.disabled = true;
-  btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Deducting...';
+  btn.innerHTML = 'Deducting...';
 
   try {
     const res = await fetch('/api/orders/<%= order.id %>/remove-material', {
@@ -1213,18 +1102,17 @@ async function submitOrderWastage() {
     });
     const data = await res.json();
     if (data.success) {
-      if (wastageModalInstance) wastageModalInstance.hide();
-      alert(data.message || 'Material successfully removed from inventory.');
+      alert(data.message || 'Material removed from inventory.');
       window.location.reload();
     } else {
       alert(data.message || 'Failed to remove material.');
       btn.disabled = false;
-      btn.innerHTML = '<i class="bi bi-box-arrow-down"></i> Deduct & Remove from Stock';
+      btn.innerHTML = 'Deduct & Remove from Stock';
     }
   } catch (err) {
     alert('Network error: ' + err.message);
     btn.disabled = false;
-    btn.innerHTML = '<i class="bi bi-box-arrow-down"></i> Deduct & Remove from Stock';
+    btn.innerHTML = 'Deduct & Remove from Stock';
   }
 }
 </script>

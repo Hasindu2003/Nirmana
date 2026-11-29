@@ -1,157 +1,249 @@
 <%- include('../partials/header') %>
 <%- include('../partials/sidebar') %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-      <div>
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb mb-1 small text-muted">
-            <li class="breadcrumb-item"><a href="/stock" class="text-decoration-none text-muted">Stock Management</a></li>
-            <li class="breadcrumb-item active"><%= item.name %></li>
-          </ol>
-        </nav>
-        <div class="d-flex flex-wrap align-items-center gap-2">
-          <h2 class="fs-4 fw-bold mb-0"><%= item.name %></h2>
-          <span class="badge bg-light text-muted border font-monospace"><%= item.code %></span>
-          <span class="badge bg-light text-dark border"><%= item.category %></span>
-          <% if (item.sizeLabel || (item.width && item.length)) { %>
-            <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace">
-              <i class="bi bi-aspect-ratio me-1"></i><%= item.sizeLabel || `${item.width}" x ${item.length}" ${item.dimensionUnit || 'in'}` %>
+<main class="main-wrapper flex-1 min-w-0 flex flex-col min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background">
+  <div class="content-body flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- 1. Item Header Section -->
+    <section aria-label="Stock Item Header" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-lg shadow-sm">
+      <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <!-- Breadcrumb & Badges -->
+          <nav aria-label="Breadcrumb" class="mb-1">
+            <ol class="flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <li><a href="/stock" class="hover:text-light-primary dark:hover:text-dark-primary transition-colors">Stock Management</a></li>
+              <li><span class="material-symbols-outlined text-[14px]">chevron_right</span></li>
+              <li class="font-medium text-light-on-surface dark:text-dark-on-surface font-mono"><%= item.code %></li>
+            </ol>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span class="px-gutter-sm py-1 rounded-md bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-mono text-mono-sm font-semibold tabular-nums">
+              <%= item.code %>
+            </span>
+            <h1 class="font-headline text-headline-md lg:text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface">
+              <%= item.name %>
+            </h1>
+            <span class="px-gutter-md py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-md font-semibold">
+              <%= item.category %>
+            </span>
+            <% if (item.sizeLabel || (item.width && item.length)) { %>
+              <span class="px-gutter-md py-1 rounded-full bg-light-primary-container/20 dark:bg-dark-primary-container/30 text-light-primary dark:text-dark-primary border border-light-primary/20 text-label-md font-mono">
+                <span class="material-symbols-outlined text-[14px] align-middle mr-1">straighten</span><%= item.sizeLabel || `${item.width}" × ${item.length}" ${item.dimensionUnit || 'in'}` %>
+              </span>
+            <% } %>
+          </div>
+
+          <% if (item.notes) { %>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1 max-w-3xl">
+              <%= item.notes %>
+            </p>
+          <% } %>
+        </div>
+
+        <!-- Status Badge -->
+        <div class="flex items-center gap-gutter-sm">
+          <% if (statusObj.status === 'LOW_STOCK') { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 font-semibold text-xs animate-pulse">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span> Low Stock Alert
+            </span>
+          <% } else if (statusObj.status === 'OUT_OF_STOCK') { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-900 font-semibold text-xs">
+              <span class="w-2 h-2 rounded-full bg-red-500"></span> Out of Stock
+            </span>
+          <% } else { %>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900 font-semibold text-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Active &amp; In Stock
             </span>
           <% } %>
-          <span class="status-badge <%= statusObj.badgeClass %>">
-            <span class="status-dot"></span> <%= statusObj.label %>
-          </span>
         </div>
       </div>
 
-      <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-sm-0">
-        <button class="btn btn-success btn-sm text-white" onclick="quickStockIn(<%= item.id %>, null, '<%= escape(item.name) %>')">
-          <i class="bi bi-plus-lg"></i> Stock In
-        </button>
-        <button class="btn btn-warning btn-sm text-dark fw-semibold" onclick="quickOfficeUse(<%= item.id %>, null, '<%= escape(item.name) %>')">
-          <i class="bi bi-building me-1"></i> Office Use
-        </button>
-        <button class="btn btn-outline-danger btn-sm" onclick="quickStockOut(<%= item.id %>)">
-          <i class="bi bi-dash-lg"></i> Job Stock Out
-        </button>
-        <a href="/stock" class="btn btn-serene-secondary btn-sm">
-          <i class="bi bi-arrow-left"></i> Back to Inventory
+      <!-- Action Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <a href="/stock" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+          <span>Back to Inventory</span>
         </a>
-      </div>
-    </div>
 
-    <!-- Key Metrics Cards -->
-    <div class="row g-2 g-md-3 mb-4">
-      <div class="col-6 col-lg-3">
-        <div class="kpi-card">
-          <div class="kpi-title">Current Remaining Stock</div>
-          <div class="kpi-value tabular-nums <%= statusObj.status === 'LOW_STOCK' ? 'text-danger' : (statusObj.status === 'OUT_OF_STOCK' ? 'text-danger' : 'text-primary') %>">
-            <%= parseFloat(item.currentStock) %> <span class="fs-6 fw-normal text-muted"><%= item.unit %></span>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="quickStockIn(<%= item.id %>, null, '<%= escape(item.name) %>')" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] font-semibold text-label-lg hover:opacity-95 shadow-sm transition-opacity">
+            <span class="material-symbols-outlined text-[18px]">add_circle</span>
+            <span>+ Stock In</span>
+          </button>
+          <button type="button" onclick="quickOfficeUse(<%= item.id %>, null, '<%= escape(item.name) %>')" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold text-label-lg shadow-sm transition-colors">
+            <span class="material-symbols-outlined text-[18px]">domain</span>
+            <span>Office Use</span>
+          </button>
+          <button type="button" onclick="quickStockOut(<%= item.id %>)" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 font-semibold text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]">remove_circle_outline</span>
+            <span>Job Stock Out</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Analytics Summary Cards (4 Cards) -->
+    <section aria-label="Item Analytics Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+      
+      <!-- Card 1: Remaining Stock & Gauge -->
+      <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Current Stock Level</span>
+          <span class="material-symbols-outlined text-[20px] <%= statusObj.status === 'LOW_STOCK' ? 'text-amber-500' : 'text-emerald-500' %>">inventory_2</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-lg font-bold tabular-nums <%= statusObj.status === 'LOW_STOCK' ? 'text-rose-500' : (statusObj.status === 'OUT_OF_STOCK' ? 'text-rose-500' : 'text-light-primary dark:text-dark-primary') %>">
+            <%= parseFloat(item.currentStock) %> <span class="text-body-md font-normal text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= item.unit %></span>
           </div>
-          <div class="kpi-sub text-muted text-truncate">
-            Min Alert: <%= parseFloat(item.minStockAlert) %> <%= item.unit %>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+            Minimum alert threshold: <strong class="text-rose-500 font-mono"><%= parseFloat(item.minStockAlert) %> <%= item.unit %></strong>
+          </div>
+        </div>
+        <div class="flex flex-col gap-1 pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+          <% 
+            const maxGauge = Math.max(parseFloat(item.currentStock) * 1.5, parseFloat(item.minStockAlert) * 3, 100);
+            const gaugePct = Math.min(100, Math.round((parseFloat(item.currentStock) / maxGauge) * 100));
+          %>
+          <div class="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
+            <div class="h-full rounded-full <%= statusObj.status === 'LOW_STOCK' ? 'bg-amber-500' : 'bg-[#006C4A] dark:bg-[#68DBA9]' %> transition-all duration-500" style="width: <%= gaugePct %>%"></div>
+          </div>
+          <div class="flex items-center justify-between font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span>0</span>
+            <span>Alert: <%= parseFloat(item.minStockAlert) %></span>
+            <span>Cap: ~<%= Math.round(maxGauge) %></span>
           </div>
         </div>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <div class="kpi-card">
-          <div class="kpi-title">Total Usage (All Time)</div>
-          <div class="kpi-value tabular-nums text-dark">
-            <%= item.dataValues.totalUsed !== undefined ? item.dataValues.totalUsed : 0 %> <span class="fs-6 fw-normal text-muted"><%= item.unit %></span>
+      <!-- Card 2: Total Usage -->
+      <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Usage (All-Time)</span>
+          <span class="material-symbols-outlined text-[20px] text-sky-500">sync_alt</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <%= item.dataValues.totalUsed !== undefined ? item.dataValues.totalUsed : 0 %> <span class="text-body-md font-normal text-light-on-surface-variant dark:text-dark-on-surface-variant"><%= item.unit %></span>
           </div>
-          <div class="kpi-sub text-muted text-truncate">
-            Job: <%= item.dataValues.productionUsedQty || 0 %> &bull; Office: <%= item.dataValues.officeUseQty || 0 %> <%= item.unit %>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+            Job Orders: <strong><%= item.dataValues.productionUsedQty || 0 %></strong> &bull; Office Use: <strong><%= item.dataValues.officeUseQty || 0 %></strong>
           </div>
+        </div>
+        <div class="pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Depletion tracked per invoice &amp; walk-in
         </div>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <div class="kpi-card" style="border-left: 3px solid #f59e0b;">
-          <div class="kpi-title">Office Use Value (Part)</div>
-          <div class="kpi-value tabular-nums text-danger">
+      <!-- Card 3: Office Use Value -->
+      <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-l-4 border-amber-500 border-y border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-wider text-amber-600 dark:text-amber-400 font-semibold">Office Use Cost</span>
+          <span class="material-symbols-outlined text-[20px] text-amber-500">domain</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-lg font-bold text-amber-600 dark:text-amber-400 tabular-nums">
             <%= currencySymbol %> <%= item.dataValues.officeUseCost ? parseFloat(item.dataValues.officeUseCost).toFixed(2) : '0.00' %>
           </div>
-          <div class="kpi-sub text-warning-emphasis fw-medium text-truncate">
-            <%= item.dataValues.officeUseQty || 0 %> <%= item.unit %> used internally
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+            <%= item.dataValues.officeUseQty || 0 %> <%= item.unit %> consumed internally
           </div>
+        </div>
+        <div class="pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-body-sm text-amber-600 dark:text-amber-400 font-medium">
+          Internal overhead cost tracking
         </div>
       </div>
 
-      <div class="col-6 col-lg-3">
-        <div class="kpi-card">
-          <div class="kpi-title">Unit Cost & Asset Valuation</div>
-          <div class="kpi-value tabular-nums text-dark">
-            <%= currencySymbol %> <%= parseFloat(item.unitCost || 0).toFixed(2) %>
+      <!-- Card 4: Asset Valuation & Pricing -->
+      <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant">Asset Valuation</span>
+          <span class="material-symbols-outlined text-[20px] text-emerald-500">payments</span>
+        </div>
+        <div>
+          <div class="font-headline text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <%= currencySymbol %> <%= (parseFloat(item.currentStock) * parseFloat(item.unitCost || 0)).toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
           </div>
-          <div class="kpi-sub text-muted text-truncate">
-            Valuation: <%= currencySymbol %> <%= (parseFloat(item.currentStock) * parseFloat(item.unitCost || 0)).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+          <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+            Cost per unit: <strong class="font-mono"><%= currencySymbol %> <%= parseFloat(item.unitCost || 0).toFixed(2) %></strong>
           </div>
         </div>
+        <div class="pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Selling Price: <strong class="font-mono text-light-primary dark:text-dark-primary"><%= item.sellingPrice ? `${currencySymbol} ${parseFloat(item.sellingPrice).toFixed(2)}` : 'Not Set' %></strong>
+        </div>
       </div>
-    </div>
 
-    <div class="row g-4">
-      <!-- Left: Stock Movement Audit History (7 cols) -->
-      <div class="col-lg-7">
-        <div class="serene-card mb-4">
-          <div class="serene-card-header d-flex align-items-center justify-content-between">
-            <h3 class="serene-card-title"><i class="bi bi-clock-history me-2 text-muted"></i> Movement History (Audit Ledger)</h3>
-            <span class="small text-muted"><%= item.transactions ? item.transactions.length : 0 %> Recent Records</span>
+    </section>
+
+    <!-- 3. Main Content Grid: Audit Ledger (7 cols) & Specs/Profitability (5 cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Left Column: Stock Movement Audit History (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+        <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-sm">
+          <div class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md bg-light-surface-container-low/50 dark:bg-dark-surface-container/50">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">receipt_long</span>
+              <h2 class="font-headline text-headline-sm font-bold text-light-on-surface dark:text-dark-on-surface">
+                Stock Movement Audit Ledger
+              </h2>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              <%= item.transactions ? item.transactions.length : 0 %> movements recorded
+            </span>
           </div>
-          <div class="table-responsive">
-            <table class="serene-table">
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse serene-table">
               <thead>
-                <tr>
-                  <th>Date & Time</th>
-                  <th>Action</th>
-                  <th>Quantity</th>
-                  <th>Balance After</th>
-                  <th>Reference / Reason</th>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant text-label-sm uppercase tracking-wider font-semibold">
+                  <th scope="col" class="px-gutter-md py-gutter-md whitespace-nowrap">Date &amp; Time</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md whitespace-nowrap">Action Type</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-right whitespace-nowrap">Quantity</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md text-right whitespace-nowrap">Balance After</th>
+                  <th scope="col" class="px-gutter-md py-gutter-md min-w-[160px]">Reference / Reason</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#0B1C30]">
                 <% if (item.transactions && item.transactions.length > 0) { %>
                   <% item.transactions.forEach(t => { %>
-                    <tr>
-                      <td class="text-muted small font-monospace">
+                    <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-[#16263B] transition-colors">
+                      <td class="px-gutter-md py-gutter-md whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                         <%= formatDate(t.date || t.createdAt) %>
                       </td>
-                      <td>
+                      <td class="px-gutter-md py-gutter-md whitespace-nowrap">
                         <% if (t.type === 'IN') { %>
-                          <span class="badge" style="background:#edf7ed; color:#1e4620; border:1px solid #16a34a;">
-                            <i class="bi bi-arrow-down"></i> Stock In
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-800 text-xs font-semibold">
+                            <span class="material-symbols-outlined text-[14px]">arrow_downward</span> Stock In
                           </span>
                         <% } else if (t.category === 'OFFICE_USE') { %>
-                          <span class="badge" style="background:#fffbeb; color:#b45309; border:1px solid #fde68a;">
-                            <i class="bi bi-building"></i> Office Use
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-400 border border-amber-300 dark:border-amber-800 text-xs font-semibold">
+                            <span class="material-symbols-outlined text-[14px]">domain</span> Office Use
                           </span>
                         <% } else { %>
-                          <span class="badge" style="background:#fdf2f2; color:#8a2c2c; border:1px solid #dc2626;">
-                            <i class="bi bi-arrow-up"></i> Job Out
+                          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 border border-rose-300 dark:border-rose-800 text-xs font-semibold">
+                            <span class="material-symbols-outlined text-[14px]">arrow_upward</span> Job Out
                           </span>
                         <% } %>
                       </td>
-                      <td class="tabular-nums fw-bold <%= t.type === 'IN' ? 'text-success' : 'text-danger' %>">
+                      <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-rose-600 dark:text-rose-400' %>">
                         <%= t.type === 'IN' ? '+' : '-' %><%= parseFloat(t.quantity) %> <%= item.unit %>
                       </td>
-                      <td class="tabular-nums text-muted small">
+                      <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
                         <%= parseFloat(t.balanceAfter) %> <%= item.unit %>
                       </td>
-                      <td class="small text-muted">
-                        <div class="fw-medium text-dark"><%= t.reference || '-' %></div>
+                      <td class="px-gutter-md py-gutter-md text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <div class="font-semibold text-light-on-surface dark:text-dark-on-surface"><%= t.reference || '-' %></div>
                         <% if (t.notes) { %>
-                          <div class="text-muted small"><%= t.notes %></div>
+                          <div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5"><%= t.notes %></div>
                         <% } %>
                       </td>
                     </tr>
                   <% }) %>
                 <% } else { %>
                   <tr>
-                    <td colspan="5" class="text-center py-4 text-muted small">
+                    <td colspan="5" class="text-center py-8 text-light-on-surface-variant dark:text-dark-on-surface-variant text-body-sm">
+                      <span class="material-symbols-outlined text-[32px] text-light-outline-variant dark:text-dark-outline-variant block mb-2">history</span>
                       No stock movements recorded for this material yet.
                     </td>
                   </tr>
@@ -162,27 +254,37 @@
         </div>
       </div>
 
-      <!-- Right: Detailed Specifications & Pricing Breakdown (5 cols) -->
-      <div class="col-lg-5">
+      <!-- Right Column: Pricing Breakdown & Specifications (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+
         <!-- Profitability Analysis Card -->
-        <div class="serene-card mb-4">
-          <div class="serene-card-header">
-            <h3 class="serene-card-title"><i class="bi bi-graph-up-arrow me-2 text-muted"></i> Pricing & Profit Breakdown</h3>
-          </div>
-          <div class="serene-card-body">
-            <div class="d-flex justify-content-between py-2 border-bottom">
-              <span class="text-muted small">Buying Price (Per Unit)</span>
-              <span class="fw-semibold text-dark tabular-nums"><%= currencySymbol %> <%= parseFloat(item.unitCost || 0).toFixed(2) %></span>
+        <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">monitoring</span>
+              <h3 class="font-headline text-headline-sm font-bold text-light-on-surface dark:text-dark-on-surface">Pricing &amp; Profit Breakdown</h3>
             </div>
-            <div class="d-flex justify-content-between py-2 border-bottom">
-              <span class="text-muted small">Selling Price (Per Unit)</span>
-              <span class="fw-semibold text-dark tabular-nums">
+            <% if (profit && profit.isProfit) { %>
+              <span class="px-gutter-sm py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 text-label-sm font-semibold tabular-nums">
+                <%= profit.marginPercent %>% Margin
+              </span>
+            <% } %>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Unit Buying Cost</span>
+              <span class="font-semibold text-light-on-surface dark:text-dark-on-surface font-mono tabular-nums"><%= currencySymbol %> <%= parseFloat(item.unitCost || 0).toFixed(2) %></span>
+            </div>
+            <div class="flex items-center justify-between py-3">
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Standard Selling Price</span>
+              <span class="font-semibold text-light-primary dark:text-dark-primary font-mono tabular-nums">
                 <%= item.sellingPrice ? `${currencySymbol} ${parseFloat(item.sellingPrice).toFixed(2)}` : 'Not Set' %>
               </span>
             </div>
-            <div class="d-flex justify-content-between py-2 border-bottom">
-              <span class="text-muted small">Estimated Unit Profit</span>
-              <span class="fw-bold tabular-nums <%= profit && profit.isProfit ? 'text-success' : 'text-muted' %>">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated Unit Profit</span>
+              <span class="font-bold font-mono tabular-nums <%= profit && profit.isProfit ? 'text-emerald-600 dark:text-emerald-400' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant' %>">
                 <% if (profit) { %>
                   +<%= currencySymbol %> <%= profit.unitProfit.toFixed(2) %>
                 <% } else { %>
@@ -190,9 +292,9 @@
                 <% } %>
               </span>
             </div>
-            <div class="d-flex justify-content-between py-2">
-              <span class="text-muted small">Estimated Profit Margin</span>
-              <span class="fw-bold tabular-nums <%= profit && profit.isProfit ? 'text-success' : 'text-muted' %>">
+            <div class="flex items-center justify-between py-3">
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Estimated Profit Margin</span>
+              <span class="font-bold font-mono tabular-nums <%= profit && profit.isProfit ? 'text-emerald-600 dark:text-emerald-400' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant' %>">
                 <% if (profit) { %>
                   <%= profit.marginPercent %>%
                 <% } else { %>
@@ -203,58 +305,69 @@
           </div>
         </div>
 
-        <!-- Material Specifications Card -->
-        <div class="serene-card">
-          <div class="serene-card-header">
-            <h3 class="serene-card-title"><i class="bi bi-info-circle me-2 text-muted"></i> Material Details</h3>
+        <!-- Material Details Card -->
+        <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg shadow-sm">
+          <div class="flex items-center gap-gutter-sm pb-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">info</span>
+            <h3 class="font-headline text-headline-sm font-bold text-light-on-surface dark:text-dark-on-surface">Material Specifications</h3>
           </div>
-          <div class="serene-card-body">
-            <div class="mb-3">
-              <span class="text-muted d-block small">Material Name</span>
-              <span class="fw-bold text-dark fs-6"><%= item.name %></span>
+
+          <div class="flex flex-col gap-gutter-md pt-gutter-md">
+            <div>
+              <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Full Material Name</span>
+              <span class="font-headline text-headline-sm font-bold text-light-on-surface dark:text-dark-on-surface"><%= item.name %></span>
             </div>
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <span class="text-muted d-block small">SKU / Code</span>
-                <span class="badge bg-light text-muted border font-monospace"><%= item.code %></span>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div>
+                <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">SKU / Code</span>
+                <span class="font-mono text-mono-sm font-semibold px-2 py-1 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface"><%= item.code %></span>
               </div>
-              <div class="col-6">
-                <span class="text-muted d-block small">Category</span>
-                <span class="badge bg-light text-dark border"><%= item.category %></span>
-              </div>
-            </div>
-            <div class="row g-2 mb-3">
-              <div class="col-6">
-                <span class="text-muted d-block small">Measurement Unit</span>
-                <span class="fw-medium text-dark"><%= item.unit %></span>
-              </div>
-              <div class="col-6">
-                <span class="text-muted d-block small">Reorder Alert Level</span>
-                <span class="fw-medium text-danger"><%= parseFloat(item.minStockAlert) %> <%= item.unit %></span>
+              <div>
+                <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Category</span>
+                <span class="font-semibold text-body-md text-light-on-surface dark:text-dark-on-surface"><%= item.category %></span>
               </div>
             </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div>
+                <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Unit of Measure</span>
+                <span class="font-semibold text-body-md text-light-on-surface dark:text-dark-on-surface"><%= item.unit %></span>
+              </div>
+              <div>
+                <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Reorder Alert Level</span>
+                <span class="font-bold text-body-md text-rose-500 font-mono"><%= parseFloat(item.minStockAlert) %> <%= item.unit %></span>
+              </div>
+            </div>
+
             <% if (item.sizeLabel || (item.width && item.length)) { %>
-              <div class="row g-2 mb-3">
-                <div class="col-6">
-                  <span class="text-muted d-block small">Size Dimensions (W x L)</span>
-                  <span class="fw-bold text-primary"><%= item.width ? `${item.width}" x ${item.length}" ${item.dimensionUnit || 'inches'}` : (item.sizeLabel || 'Standard') %></span>
+              <div class="grid grid-cols-2 gap-gutter-md pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <div>
+                  <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Dimensions (W × L)</span>
+                  <span class="font-bold text-body-md text-light-primary dark:text-dark-primary font-mono"><%= item.width ? `${item.width}" × ${item.length}" ${item.dimensionUnit || 'inches'}` : (item.sizeLabel || 'Standard') %></span>
                 </div>
-                <div class="col-6">
-                  <span class="text-muted d-block small">Size Tag</span>
-                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle font-monospace"><%= item.sizeLabel || 'Custom' %></span>
+                <div>
+                  <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Size Tag</span>
+                  <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-primary-container/20 dark:bg-dark-primary-container/30 text-light-primary dark:text-dark-primary"><%= item.sizeLabel || 'Custom' %></span>
                 </div>
               </div>
             <% } %>
+
             <% if (item.notes) { %>
-              <div class="pt-2 border-top">
-                <span class="text-muted d-block small mb-1">Internal Notes & Description</span>
-                <div class="p-2 rounded bg-light border small text-dark"><%= item.notes %></div>
+              <div class="pt-2 border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <span class="text-label-sm uppercase tracking-wider text-light-on-surface-variant dark:text-dark-on-surface-variant block mb-1">Internal Description &amp; Notes</span>
+                <div class="p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                  <%= item.notes %>
+                </div>
               </div>
             <% } %>
           </div>
         </div>
+
       </div>
+
     </div>
+
   </div>
 </main>
 

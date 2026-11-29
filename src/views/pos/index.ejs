@@ -1,70 +1,95 @@
 <%- include('../partials/header') %>
-<%- include('../partials/sidebar') %>
+<%- include('../partials/sidebar', { activePage: 'pos' }) %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <!-- Header with View Tabs -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
-      <div>
-        <h2 class="fs-4 fw-bold mb-1 d-flex align-items-center gap-2">
-          <i class="bi bi-cart3 text-primary"></i>
-          <span>Point of Sale (POS)</span>
-        </h2>
-        <div class="text-muted small">Simple counter billing & sales records</div>
+<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
+
+  <!-- Operational Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Breadcrumb + Live Operational Status Pill -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
+            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
+              <a href="/dashboard" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">Dashboard</a>
+              <span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </li>
+            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+              Point of Sale (POS) Register
+            </li>
+          </ol>
+        </nav>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
+          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+          <span>Live Register &bull; REG-01</span>
+        </span>
       </div>
-      <div class="d-flex align-items-center gap-2">
-        <ul class="nav nav-pills pos-nav-pills p-1 bg-white border rounded-3 shadow-sm" id="posViewTabs" role="tablist">
-          <li class="nav-item" role="presentation">
-            <button class="nav-link active px-3 py-1-5 fw-semibold small d-flex align-items-center gap-2" id="terminal-tab" data-bs-toggle="pill" data-bs-target="#terminalView" type="button" role="tab">
-              <i class="bi bi-calculator"></i>
-              <span>POS Billing</span>
-            </button>
-          </li>
-          <li class="nav-item" role="presentation">
-            <button class="nav-link px-3 py-1-5 fw-semibold small d-flex align-items-center gap-2" id="records-tab" data-bs-toggle="pill" data-bs-target="#recordsView" type="button" role="tab">
-              <i class="bi bi-journal-text"></i>
-              <span>Sales Records</span>
-              <span class="badge bg-secondary rounded-pill" id="tabSalesCountBadge"><%= todayStats.todaySalesCount %></span>
-            </button>
-          </li>
-        </ul>
+
+      <!-- POS View Tabs Switcher -->
+      <div class="flex items-center gap-2">
+        <div class="inline-flex p-1 rounded-lg bg-gray-100 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60" id="posViewTabs" role="tablist">
+          <button class="nav-link active px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors" id="terminal-tab" data-bs-toggle="pill" data-bs-target="#terminalView" type="button" role="tab">
+            <span class="material-symbols-outlined text-[16px]">point_of_sale</span>
+            <span>POS Billing</span>
+          </button>
+          <button class="nav-link px-3 py-1.5 rounded-md text-xs font-semibold flex items-center gap-1.5 transition-colors text-[#747686] dark:text-[#8E90A0]" id="records-tab" data-bs-toggle="pill" data-bs-target="#recordsView" type="button" role="tab">
+            <span class="material-symbols-outlined text-[16px]">receipt_long</span>
+            <span>Sales Records</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-[#0037B0] text-white" id="tabSalesCountBadge"><%= todayStats.todaySalesCount %></span>
+          </button>
+        </div>
       </div>
+
     </div>
+  </header>
 
+  <!-- Workspace Content -->
+  <div class="p-4 lg:p-6 flex flex-col gap-4 max-w-[1600px] w-full mx-auto">
+    
     <!-- Alert Banner Container -->
     <div id="posAlertContainer"></div>
 
     <!-- Tab Content -->
     <div class="tab-content" id="posViewContent">
+      
       <!-- =================================================================== -->
       <!-- 1. SIMPLE POS BILLING TERMINAL -->
       <!-- =================================================================== -->
       <div class="tab-pane fade show active" id="terminalView" role="tabpanel">
-        <!-- 1. ITEM ENTRY BAR (Select or Enter Item Code) -->
-        <div class="card border-0 shadow-sm rounded-3 mb-3">
-          <div class="card-header bg-white border-bottom py-2 px-3 d-flex align-items-center justify-content-between">
-            <span class="fw-bold small text-uppercase text-secondary d-flex align-items-center gap-2">
-              <i class="bi bi-plus-circle text-primary"></i> Add Item to Bill
-            </span>
-            <span class="text-muted small" style="font-size: 0.75rem;">
-              Select from list or type item code
-            </span>
-          </div>
-          <div class="card-body p-3">
-            <form id="itemEntryForm" onsubmit="handleAddItemSubmit(event)" class="row g-2 align-items-end">
+        <div class="flex flex-col gap-4">
+
+          <!-- 1. ITEM ENTRY BAR (Select or Enter Item Code) -->
+          <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-4">
+            <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#C4C5D7]/30 dark:border-[#434655]/40">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF]">add_circle</span>
+                <span>Add Item to Bill</span>
+              </span>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">
+                Scan barcode or select from inventory catalog
+              </span>
+            </div>
+
+            <form id="itemEntryForm" onsubmit="handleAddItemSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
               <!-- Item Code Input -->
-              <div class="col-12 col-sm-6 col-md-2">
-                <label class="form-label small text-muted mb-1 fw-semibold">Item Code</label>
-                <div class="input-group input-group-sm">
-                  <span class="input-group-text bg-light"><i class="bi bi-upc-scan"></i></span>
-                  <input type="text" id="itemCodeInput" class="form-control form-control-sm font-monospace" placeholder="e.g. STK-0001" autocomplete="off" oninput="onItemCodeInput(this.value)" onkeydown="handleItemCodeKeydown(event)">
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Item Code</label>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined text-[16px] text-[#747686] dark:text-[#8E90A0] absolute left-2 pointer-events-none">barcode_scanner</span>
+                  <input type="text" id="itemCodeInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 pl-7 pr-2 font-mono text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" placeholder="e.g. STK-0001" autocomplete="off" oninput="onItemCodeInput(this.value)" onkeydown="handleItemCodeKeydown(event)">
                 </div>
               </div>
 
               <!-- Select Item Dropdown -->
-              <div class="col-12 col-sm-6 col-md-3">
-                <label class="form-label small text-muted mb-1 fw-semibold">Select Item from List</label>
-                <select id="itemSelectDropdown" class="form-select form-select-sm" onchange="onItemDropdownSelect(this.value)" onkeydown="handleItemSelectKeydown(event)">
+              <div class="lg:col-span-3 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Select Item from List</label>
+                <select id="itemSelectDropdown" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2.5 text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" onchange="onItemDropdownSelect(this.value)" onkeydown="handleItemSelectKeydown(event)">
                   <option value="">-- Choose item from inventory --</option>
                   <% if (stockItems && stockItems.length > 0) { %>
                     <% stockItems.forEach(item => { %>
@@ -74,7 +99,7 @@
                               data-price="<%= item.sellingPrice || 0 %>"
                               data-stock="<%= item.currentStock %>"
                               data-unit="<%= item.unit %>">
-                        <%= item.code %> · <%= item.name %> (<%= currencySymbol %> <%= parseFloat(item.sellingPrice || 0).toFixed(2) %>) [<%= item.currentStock %> in stock]
+                        <%= item.code %> &bull; <%= item.name %> (<%= currencySymbol %> <%= parseFloat(item.sellingPrice || 0).toFixed(2) %>) [<%= item.currentStock %> in stock]
                       </option>
                     <% }); %>
                   <% } %>
@@ -83,83 +108,85 @@
               </div>
 
               <!-- Item Description -->
-              <div class="col-12 col-sm-6 col-md-3">
-                <label class="form-label small text-muted mb-1 fw-semibold">Item / Service Description</label>
-                <input type="text" id="itemNameInput" class="form-control form-control-sm" placeholder="Item name or custom service..." required autocomplete="off" onkeydown="handleItemNameKeydown(event)">
+              <div class="lg:col-span-3 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Description</label>
+                <input type="text" id="itemNameInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2.5 text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" placeholder="Item name or custom service..." required autocomplete="off" onkeydown="handleItemNameKeydown(event)">
               </div>
 
               <!-- Unit Price -->
-              <div class="col-6 col-sm-3 col-md-2">
-                <label class="form-label small text-muted mb-1 fw-semibold">Unit Price (<%= currencySymbol %>)</label>
-                <input type="number" id="itemPriceInput" class="form-control form-control-sm tabular-nums text-end" min="0" step="any" placeholder="0.00" required onkeydown="handleItemPriceKeydown(event)">
+              <div class="lg:col-span-2 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Price (<%= currencySymbol %>)</label>
+                <input type="number" id="itemPriceInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2.5 tabular-nums text-right text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" min="0" step="any" placeholder="0.00" required onkeydown="handleItemPriceKeydown(event)">
               </div>
 
               <!-- Quantity -->
-              <div class="col-6 col-sm-3 col-md-1">
-                <label class="form-label small text-muted mb-1 fw-semibold">Quantity</label>
-                <input type="number" id="itemQtyInput" class="form-control form-control-sm tabular-nums text-center" value="1" min="0.01" step="any" required onkeydown="handleItemQtyKeydown(event)">
+              <div class="lg:col-span-1 flex flex-col gap-1">
+                <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Qty</label>
+                <input type="number" id="itemQtyInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2 tabular-nums text-center text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" value="1" min="0.01" step="any" required onkeydown="handleItemQtyKeydown(event)">
               </div>
 
               <!-- Add Button -->
-              <div class="col-12 col-md-1">
-                <button type="submit" class="btn btn-sm btn-serene-primary w-100 d-flex align-items-center justify-content-center gap-1 py-1-5" id="addItemBtn" title="Add item (Enter)">
-                  <i class="bi bi-plus-lg"></i>
+              <div class="lg:col-span-1">
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-1 py-2 px-3 rounded-md text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] hover:opacity-90 transition-opacity" id="addItemBtn" title="Add item (Enter)">
+                  <span class="material-symbols-outlined text-[16px]">add</span>
                   <span>Add</span>
                 </button>
               </div>
             </form>
           </div>
-        </div>
 
-        <!-- 2. CURRENT BILL ITEMS TABLE -->
-        <div class="card border-0 shadow-sm rounded-3 mb-3">
-          <div class="card-header bg-white border-bottom py-2-5 px-3 d-flex align-items-center justify-content-between">
-            <div class="fw-bold small text-uppercase text-secondary d-flex align-items-center gap-2">
-              <i class="bi bi-receipt"></i> Items on Bill (<span id="cartItemsCountText">0</span>)
+          <!-- 2. CURRENT BILL ITEMS TABLE -->
+          <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm overflow-hidden flex flex-col">
+            <div class="p-3.5 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center justify-between bg-gray-50/60 dark:bg-[#102034]/60">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-[#006C4A] dark:text-[#68DBA9]">receipt</span>
+                <span>Items on Bill (<span id="cartItemsCountText">0</span>)</span>
+              </span>
+              <button type="button" class="text-xs font-semibold text-red-600 dark:text-red-400 hover:underline flex items-center gap-1" onclick="clearCart()" title="Empty current bill">
+                <span class="material-symbols-outlined text-[15px]">delete_sweep</span>
+                <span>Clear Bill</span>
+              </button>
             </div>
-            <button type="button" class="btn btn-sm btn-link text-danger text-decoration-none p-0 small" onclick="clearCart()" title="Empty current bill">
-              <i class="bi bi-trash3"></i> Clear Bill
-            </button>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-gray-50 dark:bg-[#102034] border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 text-[#747686] dark:text-[#8E90A0] uppercase font-bold tracking-wider">
+                    <th class="p-2.5 text-center w-10">#</th>
+                    <th class="p-2.5 w-32">Item Code</th>
+                    <th class="p-2.5">Item / Service Description</th>
+                    <th class="p-2.5 text-right w-32">Price (<%= currencySymbol %>)</th>
+                    <th class="p-2.5 text-center w-28">Quantity</th>
+                    <th class="p-2.5 text-right w-32">Total (<%= currencySymbol %>)</th>
+                    <th class="p-2.5 text-center w-16">Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="cartTableBody" class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE]">
+                  <tr id="cartEmptyRow">
+                    <td colspan="7" class="text-center py-8 text-[#747686] dark:text-[#8E90A0]">
+                      <span class="material-symbols-outlined text-[32px] block mb-1 opacity-40">shopping_cart</span>
+                      No items added yet. Select an item or type item code above.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" style="font-size: 0.875rem;">
-              <thead class="table-light text-muted small text-uppercase">
-                <tr>
-                  <th style="width: 45px;" class="ps-3 text-center">#</th>
-                  <th style="width: 130px;">Item Code</th>
-                  <th>Item / Service Description</th>
-                  <th style="width: 140px;" class="text-end">Price (<%= currencySymbol %>)</th>
-                  <th style="width: 140px;" class="text-center">Quantity</th>
-                  <th style="width: 140px;" class="text-end">Total (<%= currencySymbol %>)</th>
-                  <th style="width: 60px;" class="text-center pe-3">Remove</th>
-                </tr>
-              </thead>
-              <tbody id="cartTableBody">
-                <tr id="cartEmptyRow">
-                  <td colspan="7" class="text-center text-muted py-5">
-                    <i class="bi bi-cart-x fs-1 opacity-25 d-block mb-1"></i>
-                    <span>No items added yet. Select an item or enter code above.</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- 3. BILL SUMMARY & CHECKOUT (PRINT OR SAVE) -->
-        <div class="card border-0 shadow-sm rounded-3">
-          <div class="card-body p-3 p-md-4">
-            <div class="row g-4">
+          <!-- 3. BILL SUMMARY & CHECKOUT (PRINT OR SAVE) -->
+          <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm p-4 lg:p-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              
               <!-- Left Side: Payment Details -->
-              <div class="col-12 col-lg-6 border-end-lg">
-                <h6 class="fw-bold small text-uppercase text-secondary mb-3 d-flex align-items-center gap-2">
-                  <i class="bi bi-wallet2 text-primary"></i> Payment Details
-                </h6>
+              <div class="lg:col-span-6 flex flex-col gap-3 lg:border-r lg:border-[#C4C5D7]/40 dark:lg:border-[#434655]/60 lg:pr-5">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] m-0 flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF]">account_balance_wallet</span>
+                  <span>Payment Details</span>
+                </h4>
 
-                <div class="mb-3">
-                  <label class="form-label small text-muted mb-1 fw-semibold">Payment Method</label>
-                  <select id="salePaymentMethod" class="form-select form-select-sm" onchange="onPaymentMethodChange()">
+                <div class="flex flex-col gap-1">
+                  <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Payment Method</label>
+                  <select id="salePaymentMethod" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2.5 text-[#0B1C30] dark:text-[#D3E4FE]" onchange="onPaymentMethodChange()">
                     <option value="CASH" selected>Cash</option>
                     <option value="CARD">Credit / Debit Card</option>
                     <option value="BANK_TRANSFER">Bank Transfer</option>
@@ -167,83 +194,83 @@
                   </select>
                 </div>
 
-                <div class="mb-3" id="cashTenderedGroup">
-                  <div class="d-flex justify-content-between align-items-center mb-1">
-                    <label class="form-label small text-muted mb-0 fw-semibold">Amount Received</label>
-                    <button type="button" class="btn btn-xs btn-link p-0 text-decoration-none small fw-semibold" onclick="setExactCash()">Exact Amount</button>
+                <div class="flex flex-col gap-1" id="cashTenderedGroup">
+                  <div class="flex justify-between items-center">
+                    <label class="text-xs font-semibold text-[#747686] dark:text-[#8E90A0]">Amount Received</label>
+                    <button type="button" class="text-xs font-semibold text-[#0037B0] dark:text-[#B7C4FF] hover:underline" onclick="setExactCash()">Exact Amount</button>
                   </div>
-                  <div class="input-group input-group-sm">
-                    <span class="input-group-text bg-light"><%= currencySymbol %></span>
-                    <input type="number" id="amountTenderedInput" class="form-control form-control-sm tabular-nums text-end fw-bold fs-6" placeholder="0.00" min="0" step="any" oninput="calculateChange()" onkeydown="handleAmountTenderedKeydown(event)">
+                  <div class="relative flex items-center">
+                    <span class="text-xs text-[#747686] dark:text-[#8E90A0] absolute left-3 font-semibold"><%= currencySymbol %></span>
+                    <input type="number" id="amountTenderedInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-sm py-2 pl-9 pr-3 tabular-nums text-right font-bold text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="0.00" min="0" step="any" oninput="calculateChange()" onkeydown="handleAmountTenderedKeydown(event)">
                   </div>
                 </div>
 
-                <!-- Change Due Box (Visible for Cash) -->
-                <div id="changeDueBox" class="p-3 rounded-3 d-flex justify-content-between align-items-center" style="background: #f8fafc; border: 1px dashed #cbd5e1;">
+                <!-- Change Due Box -->
+                <div id="changeDueBox" class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] border border-dashed border-[#C4C5D7]/60 dark:border-[#434655] flex justify-between items-center">
                   <div>
-                    <span class="small text-muted fw-bold d-block">Change Due</span>
-                    <small class="text-muted" style="font-size: 0.72rem;">Customer return balance</small>
+                    <span class="text-xs font-bold text-[#747686] dark:text-[#8E90A0] block">Change Due</span>
+                    <span class="text-[10px] text-[#747686] dark:text-[#8E90A0]">Customer balance</span>
                   </div>
-                  <span class="fs-4 fw-bold tabular-nums text-muted" id="changeDueText"><%= currencySymbol %> 0.00</span>
+                  <span class="text-xl font-bold font-headline tabular-nums text-[#006C4A] dark:text-[#68DBA9]" id="changeDueText"><%= currencySymbol %> 0.00</span>
                 </div>
               </div>
 
-              <!-- Right Side: Total Amount & Action Buttons (Print or Save) -->
-              <div class="col-12 col-lg-6 d-flex flex-column justify-content-between">
-                <div>
-                  <h6 class="fw-bold small text-uppercase text-secondary mb-3 d-flex align-items-center gap-2">
-                    <i class="bi bi-calculator"></i> Total Amount
-                  </h6>
+              <!-- Right Side: Total Amount & Action Buttons -->
+              <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-3">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] m-0 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-[#006C4A] dark:text-[#68DBA9]">calculate</span>
+                    <span>Total Amount</span>
+                  </h4>
 
-                  <div class="d-flex justify-content-between align-items-center small mb-2">
-                    <span class="text-muted">Subtotal:</span>
-                    <span class="fw-semibold tabular-nums fs-6" id="billSubtotal"><%= currencySymbol %> 0.00</span>
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="text-[#747686] dark:text-[#8E90A0]">Subtotal:</span>
+                    <span class="font-bold tabular-nums text-sm text-[#0B1C30] dark:text-[#D3E4FE]" id="billSubtotal"><%= currencySymbol %> 0.00</span>
                   </div>
 
-                  <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                    <div class="d-flex align-items-center gap-1">
-                      <span class="small text-muted">Discount:</span>
-                      <div class="btn-group btn-group-xs" role="group">
+                  <div class="flex justify-between items-center gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Discount:</span>
+                      <div class="inline-flex rounded-md border border-[#C4C5D7]/50 dark:border-[#434655] p-0.5" role="group">
                         <input type="radio" class="btn-check" name="discountType" id="discountFixed" value="FIXED" checked onchange="calculateTotals()">
-                        <label class="btn btn-outline-secondary py-0 px-1 text-xs" for="discountFixed"><%= currencySymbol %></label>
+                        <label class="px-2 py-0.5 text-xs rounded cursor-pointer" for="discountFixed"><%= currencySymbol %></label>
                         <input type="radio" class="btn-check" name="discountType" id="discountPercent" value="PERCENTAGE" onchange="calculateTotals()">
-                        <label class="btn btn-outline-secondary py-0 px-1 text-xs" for="discountPercent">%</label>
+                        <label class="px-2 py-0.5 text-xs rounded cursor-pointer" for="discountPercent">%</label>
                       </div>
                     </div>
-                    <div style="width: 120px;">
-                      <input type="number" id="billDiscountInput" class="form-control form-control-sm text-end tabular-nums" value="0" min="0" step="any" oninput="calculateTotals()">
+                    <div class="w-28">
+                      <input type="number" id="billDiscountInput" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-1.5 px-2 text-right tabular-nums text-[#0B1C30] dark:text-[#D3E4FE]" value="0" min="0" step="any" oninput="calculateTotals()">
                     </div>
                   </div>
 
-                  <!-- Prominent Total Amount Display -->
-                  <div class="p-3 rounded-3 mb-4 d-flex justify-content-between align-items-center" style="background: var(--serene-primary-light); border: 1px solid rgba(45, 106, 104, 0.2);">
+                  <!-- Prominent Total Box (Stitch Design) -->
+                  <div class="p-3.5 rounded-xl bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 border border-[#0037B0]/20 dark:border-[#B7C4FF]/30 flex justify-between items-center">
                     <div>
-                      <span class="fw-bold d-block" style="color: var(--serene-primary); font-size: 1.1rem;">TOTAL AMOUNT</span>
-                      <small class="text-muted" style="font-size: 0.75rem;">Includes all discounts</small>
+                      <span class="text-xs font-bold uppercase tracking-wider text-[#0037B0] dark:text-[#B7C4FF] block">Net Grand Total</span>
+                      <span class="text-[10px] text-[#747686] dark:text-[#8E90A0]">Includes all applied discounts</span>
                     </div>
-                    <span class="fs-2 fw-bold tabular-nums" id="billGrandTotal" style="color: var(--serene-primary);">
+                    <span class="text-3xl font-bold font-headline tabular-nums text-[#0037B0] dark:text-[#B7C4FF]" id="billGrandTotal">
                       <%= currencySymbol %> 0.00
                     </span>
                   </div>
                 </div>
 
                 <!-- Action Buttons: Print or Save -->
-                <div class="d-flex flex-wrap gap-2 pt-2 border-top">
-                  <!-- Save Only Button -->
-                  <button type="button" class="btn btn-outline-primary flex-grow-1 py-2-5 fw-bold d-flex align-items-center justify-content-center gap-2 shadow-sm" id="saveSaleOnlyBtn" onclick="processSale(false)">
-                    <i class="bi bi-check2-circle fs-5"></i>
+                <div class="flex flex-wrap gap-2.5 pt-3 border-t border-[#C4C5D7]/30 dark:border-[#434655]/40">
+                  <button type="button" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md text-xs font-semibold border border-[#0037B0] dark:border-[#B7C4FF] text-[#0037B0] dark:text-[#B7C4FF] hover:bg-[#0037B0]/10 transition-colors shadow-xs" id="saveSaleOnlyBtn" onclick="processSale(false)">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
                     <span>Save Sale</span>
                   </button>
-
-                  <!-- Save & Print Button -->
-                  <button type="button" class="btn btn-serene-primary flex-grow-1 py-2-5 fw-bold d-flex align-items-center justify-content-center gap-2 shadow" id="saveAndPrintBtn" onclick="processSale(true)">
-                    <i class="bi bi-printer-fill fs-5"></i>
+                  <button type="button" class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md text-xs font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-90 shadow-sm transition-opacity" id="saveAndPrintBtn" onclick="processSale(true)">
+                    <span class="material-symbols-outlined text-[18px]">print</span>
                     <span>Print Receipt</span>
                   </button>
                 </div>
               </div>
+
             </div>
           </div>
+
         </div>
       </div>
 
@@ -251,407 +278,256 @@
       <!-- 2. SALES RECORDS & HISTORY VIEW -->
       <!-- =================================================================== -->
       <div class="tab-pane fade" id="recordsView" role="tabpanel">
-        <!-- Daily & Monthly Reports Control & KPI Summary Cards -->
-        <div class="card border-0 shadow-sm rounded-3 p-3 bg-white mb-4">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pb-3 mb-3 border-bottom">
-            <div class="d-flex align-items-center gap-2">
-              <span class="p-2 rounded-2 bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center">
-                <i class="bi bi-graph-up fs-5"></i>
+        <div class="flex flex-col gap-4">
+
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Today's POS Revenue</span>
+              <span class="text-2xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums" id="kpiTodayRevenue">
+                <%= currencySymbol %> <%= parseFloat(todayStats.todayRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
               </span>
-              <div>
-                <h5 class="fw-bold text-dark mb-0">POS Financial Reports (Daily & Monthly)</h5>
-                <div class="text-muted small">Live consolidated revenue reports including Photo Frame Studio, General Print, Quick Print & Retail</div>
-              </div>
-            </div>
-            <div class="btn-group btn-group-sm" role="group" id="posReportToggle">
-              <button type="button" class="btn btn-serene-primary fw-bold" id="btnPosReportToday" onclick="togglePosReportView('today')">
-                <i class="bi bi-calendar-day me-1"></i> Today's Report
-              </button>
-              <button type="button" class="btn btn-outline-secondary fw-semibold" id="btnPosReportMonth" onclick="togglePosReportView('month')">
-                <i class="bi bi-calendar-month me-1"></i> Monthly Report (<%= (typeof monthStats !== 'undefined' && monthStats) ? monthStats.monthName : 'This Month' %>)
-              </button>
-            </div>
-          </div>
-
-          <!-- Section A: Today's Daily Report -->
-          <div id="posReportTodayPane">
-            <div class="row g-3 mb-3">
-              <div class="col-6 col-md-3">
-                <div class="p-3 rounded-3 border bg-light h-100">
-                  <div class="text-muted small mb-1 fw-semibold">Today's Total POS Revenue</div>
-                  <div class="fs-4 fw-bold text-primary tabular-nums" id="kpiTodayRevenue">
-                    <%= currencySymbol %> <%= parseFloat(todayStats.todayRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                  </div>
-                  <div class="text-muted small" style="font-size: 0.72rem;"><%= todayStats.todaySalesCount || 0 %> bills generated today</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="p-3 rounded-3 border h-100" style="background:#fffbeb; border-color:#fde68a !important;">
-                  <div class="text-warning-emphasis small mb-1 fw-semibold"><i class="bi bi-image me-1"></i> Photo Frame Studio</div>
-                  <div class="fs-4 fw-bold text-warning-emphasis tabular-nums">
-                    <%= currencySymbol %> <%= parseFloat(todayStats.photoFrameRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                  </div>
-                  <div class="text-muted small" style="font-size: 0.72rem;">Frame orders & studio settlements</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="p-3 rounded-3 border h-100" style="background:#eff6ff; border-color:#bfdbfe !important;">
-                  <div class="text-primary small mb-1 fw-semibold"><i class="bi bi-printer me-1"></i> General Printing Orders</div>
-                  <div class="fs-4 fw-bold text-primary tabular-nums">
-                    <%= currencySymbol %> <%= parseFloat(todayStats.generalPrintRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                  </div>
-                  <div class="text-muted small" style="font-size: 0.72rem;">Commercial prints & orders</div>
-                </div>
-              </div>
-              <div class="col-6 col-md-3">
-                <div class="p-3 rounded-3 border h-100" style="background:#f0fdf4; border-color:#bbf7d0 !important;">
-                  <div class="text-success small mb-1 fw-semibold"><i class="bi bi-cash me-1"></i> Cash & Counter Intake</div>
-                  <div class="fs-4 fw-bold text-success tabular-nums" id="kpiCashRevenue">
-                    <%= currencySymbol %> <%= parseFloat(todayStats.cashRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                  </div>
-                  <div class="text-muted small" style="font-size: 0.72rem;">Direct cash drawer collections</div>
-                </div>
-              </div>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]"><%= todayStats.todaySalesCount || 0 %> bills generated today</span>
             </div>
 
-            <div class="d-flex flex-wrap align-items-center justify-content-between p-2 rounded-2 bg-light border small text-muted">
-              <div>
-                <span class="me-3">⚡ Quick Print QR: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(todayStats.quickPrintRevenue || 0).toFixed(2) %></strong></span>
-                <span class="me-3">🛒 Counter Retail: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(todayStats.retailRevenue || 0).toFixed(2) %></strong></span>
-              </div>
-              <div>
-                <span class="me-3">💳 Card: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(todayStats.cardRevenue || 0).toFixed(2) %></strong></span>
-                <span>🏦 Bank Transfer: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(todayStats.bankRevenue || 0).toFixed(2) %></strong></span>
-              </div>
+            <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Photo Frame Studio</span>
+              <span class="text-2xl font-bold font-headline text-amber-600 dark:text-amber-400 tabular-nums">
+                <%= currencySymbol %> <%= parseFloat(todayStats.photoFrameRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+              </span>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Frame orders &amp; studio bills</span>
+            </div>
+
+            <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#0037B0] dark:text-[#B7C4FF]">General Printing Orders</span>
+              <span class="text-2xl font-bold font-headline text-[#0037B0] dark:text-[#B7C4FF] tabular-nums">
+                <%= currencySymbol %> <%= parseFloat(todayStats.generalPrintRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+              </span>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Commercial orders collected</span>
+            </div>
+
+            <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#006C4A] dark:text-[#68DBA9]">Cash &amp; Counter Intake</span>
+              <span class="text-2xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums" id="kpiCashRevenue">
+                <%= currencySymbol %> <%= parseFloat(todayStats.cashRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+              </span>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Direct cash drawer collections</span>
             </div>
           </div>
 
-          <!-- Section B: Monthly Report Pane -->
-          <% if (typeof monthStats !== 'undefined' && monthStats) { %>
-            <div id="posReportMonthPane" class="d-none">
-              <div class="row g-3 mb-3">
-                <div class="col-6 col-md-3">
-                  <div class="p-3 rounded-3 border bg-light h-100">
-                    <div class="text-muted small mb-1 fw-semibold"><%= monthStats.monthName %> Gross Revenue</div>
-                    <div class="fs-4 fw-bold text-primary tabular-nums">
-                      <%= currencySymbol %> <%= parseFloat(monthStats.monthRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                    </div>
-                    <div class="text-muted small" style="font-size: 0.72rem;"><%= monthStats.monthSalesCount %> transactions this month</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-3 rounded-3 border h-100" style="background:#fffbeb; border-color:#fde68a !important;">
-                    <div class="text-warning-emphasis small mb-1 fw-semibold"><i class="bi bi-image me-1"></i> Frame Studio (Monthly)</div>
-                    <div class="fs-4 fw-bold text-warning-emphasis tabular-nums">
-                      <%= currencySymbol %> <%= parseFloat(monthStats.photoFrameRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                    </div>
-                    <div class="text-muted small" style="font-size: 0.72rem;">Total framing revenue this month</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-3 rounded-3 border h-100" style="background:#eff6ff; border-color:#bfdbfe !important;">
-                    <div class="text-primary small mb-1 fw-semibold"><i class="bi bi-printer me-1"></i> General Printing (Monthly)</div>
-                    <div class="fs-4 fw-bold text-primary tabular-nums">
-                      <%= currencySymbol %> <%= parseFloat(monthStats.generalPrintRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                    </div>
-                    <div class="text-muted small" style="font-size: 0.72rem;">Total commercial orders this month</div>
-                  </div>
-                </div>
-                <div class="col-6 col-md-3">
-                  <div class="p-3 rounded-3 border h-100" style="background:#f0fdf4; border-color:#bbf7d0 !important;">
-                    <div class="text-success small mb-1 fw-semibold"><i class="bi bi-cash me-1"></i> Monthly Cash Drawer</div>
-                    <div class="fs-4 fw-bold text-success tabular-nums">
-                      <%= currencySymbol %> <%= parseFloat(monthStats.cashRevenue || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                    </div>
-                    <div class="text-muted small" style="font-size: 0.72rem;">Cash intake for <%= monthStats.monthName %></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="d-flex flex-wrap align-items-center justify-content-between p-2 rounded-2 bg-light border small text-muted">
-                <div>
-                  <span class="me-3">⚡ Quick Print QR: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(monthStats.quickPrintRevenue || 0).toFixed(2) %></strong></span>
-                  <span class="me-3">🛒 Counter Retail: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(monthStats.retailRevenue || 0).toFixed(2) %></strong></span>
-                </div>
-                <div>
-                  <span class="me-3">💳 Card: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(monthStats.cardRevenue || 0).toFixed(2) %></strong></span>
-                  <span>🏦 Bank Transfer: <strong class="text-dark"><%= currencySymbol %> <%= parseFloat(monthStats.bankRevenue || 0).toFixed(2) %></strong></span>
-                </div>
-              </div>
-            </div>
-          <% } %>
-        </div>
-
-        <script>
-          function togglePosReportView(view) {
-            const todayPane = document.getElementById('posReportTodayPane');
-            const monthPane = document.getElementById('posReportMonthPane');
-            const btnToday = document.getElementById('btnPosReportToday');
-            const btnMonth = document.getElementById('btnPosReportMonth');
-            if (view === 'month') {
-              if (todayPane) todayPane.classList.add('d-none');
-              if (monthPane) monthPane.classList.remove('d-none');
-              if (btnToday) { btnToday.className = 'btn btn-outline-secondary fw-semibold'; }
-              if (btnMonth) { btnMonth.className = 'btn btn-serene-primary fw-bold'; }
-            } else {
-              if (monthPane) monthPane.classList.add('d-none');
-              if (todayPane) todayPane.classList.remove('d-none');
-              if (btnMonth) { btnMonth.className = 'btn btn-outline-secondary fw-semibold'; }
-              if (btnToday) { btnToday.className = 'btn btn-serene-primary fw-bold'; }
-            }
-          }
-        </script>
-
-        <!-- Filter & Search Toolbar -->
-        <div class="card border-0 shadow-sm rounded-3 mb-3">
-          <div class="card-body p-3">
-            <form action="/pos" method="GET" class="row g-2 align-items-center">
+          <!-- Filter & Search Toolbar -->
+          <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-3.5 shadow-sm">
+            <form action="/pos" method="GET" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
               <input type="hidden" name="tab" value="records">
-              <div class="col-12 col-md-4">
-                <div class="input-group input-group-sm">
-                  <span class="input-group-text bg-light"><i class="bi bi-search"></i></span>
-                  <input type="text" name="search" class="form-control form-control-sm" placeholder="Search receipt #..." value="<%= search %>">
-                </div>
+              <div class="lg:col-span-4">
+                <input type="text" name="search" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2.5 text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="Search receipt #..." value="<%= search %>">
               </div>
-              <div class="col-6 col-md-2">
-                <input type="date" name="dateFrom" class="form-control form-control-sm" title="From Date" value="<%= dateFrom %>">
+              <div class="lg:col-span-2">
+                <input type="date" name="dateFrom" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2 text-[#0B1C30] dark:text-[#D3E4FE]" title="From Date" value="<%= dateFrom %>">
               </div>
-              <div class="col-6 col-md-2">
-                <input type="date" name="dateTo" class="form-control form-control-sm" title="To Date" value="<%= dateTo %>">
+              <div class="lg:col-span-2">
+                <input type="date" name="dateTo" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2 text-[#0B1C30] dark:text-[#D3E4FE]" title="To Date" value="<%= dateTo %>">
               </div>
-              <div class="col-6 col-md-2">
-                <select name="paymentMethod" class="form-select form-select-sm">
+              <div class="lg:col-span-2">
+                <select name="paymentMethod" class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/50 dark:bg-[#102034] text-xs py-2 px-2 text-[#0B1C30] dark:text-[#D3E4FE]">
                   <option value="ALL" <%= paymentMethod === 'ALL' ? 'selected' : '' %>>All Payments</option>
                   <option value="CASH" <%= paymentMethod === 'CASH' ? 'selected' : '' %>>Cash</option>
                   <option value="CARD" <%= paymentMethod === 'CARD' ? 'selected' : '' %>>Card</option>
                   <option value="BANK_TRANSFER" <%= paymentMethod === 'BANK_TRANSFER' ? 'selected' : '' %>>Bank Transfer</option>
                 </select>
               </div>
-              <div class="col-6 col-md-2 d-flex gap-1">
-                <button type="submit" class="btn btn-sm btn-serene-primary flex-grow-1">Filter</button>
-                <a href="/pos?tab=records" class="btn btn-sm btn-serene-secondary" title="Reset Filters"><i class="bi bi-arrow-counterclockwise"></i></a>
+              <div class="lg:col-span-2 flex gap-1.5">
+                <button type="submit" class="flex-1 inline-flex items-center justify-center py-2 px-3 rounded-md text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]">Filter</button>
+                <a href="/pos?tab=records" class="inline-flex items-center justify-center p-2 rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" title="Reset Filters">
+                  <span class="material-symbols-outlined text-[16px]">replay</span>
+                </a>
               </div>
             </form>
           </div>
-        </div>
 
-        <!-- Sales Records Ledger Table -->
-        <div class="card border-0 shadow-sm rounded-3">
-          <div class="table-responsive">
-            <table class="table table-hover align-middle mb-0" style="font-size: 0.875rem;">
-              <thead class="table-light text-muted small text-uppercase">
-                <tr>
-                  <th class="ps-3">Receipt #</th>
-                  <th>Date & Time</th>
-                  <th>Items</th>
-                  <th>Payment</th>
-                  <th class="text-end">Total Amount</th>
-                  <th class="text-center">Status</th>
-                  <th class="text-end pe-3">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="salesRecordsTableBody">
-                <% if (sales && sales.length > 0) { %>
-                  <% sales.forEach(sale => { %>
-                    <tr id="saleRow-<%= sale.id %>">
-                      <td class="ps-3 fw-bold font-monospace text-primary">
-                        <%= sale.receiptNumber %>
-                      </td>
-                      <td>
-                        <div><%= formatDate(sale.createdAt) %></div>
-                        <small class="text-muted" style="font-size: 0.72rem;"><%= formatTime(sale.createdAt) %></small>
-                      </td>
-                      <td>
-                        <span class="badge bg-light text-dark border">
-                          <%= sale.items ? sale.items.length : 0 %> items
-                        </span>
-                        <div class="text-muted small text-truncate" style="max-width: 180px; font-size: 0.75rem;">
-                          <%= sale.items ? sale.items.map(i => i.itemName).join(', ') : '' %>
-                        </div>
-                      </td>
-                      <td>
-                        <% if (sale.paymentMethod === 'CASH') { %>
-                          <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-cash"></i> Cash</span>
-                        <% } else if (sale.paymentMethod === 'CARD') { %>
-                          <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="bi bi-credit-card"></i> Card</span>
-                        <% } else if (sale.paymentMethod === 'BANK_TRANSFER') { %>
-                          <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle"><i class="bi bi-bank"></i> Bank</span>
-                        <% } else { %>
-                          <span class="badge bg-light text-secondary border"><%= sale.paymentMethod %></span>
-                        <% } %>
-                      </td>
-                      <td class="text-end fw-bold tabular-nums">
-                        <%= currencySymbol %> <%= parseFloat(sale.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
-                      </td>
-                      <td class="text-center">
-                        <% if (sale.status === 'COMPLETED') { %>
-                          <span class="badge bg-success-subtle text-success">Completed</span>
-                        <% } else { %>
-                          <span class="badge bg-secondary-subtle text-muted text-decoration-line-through">Voided</span>
-                        <% } %>
-                      </td>
-                      <td class="text-end pe-3">
-                        <div class="btn-group btn-group-sm">
-                          <button type="button" class="btn btn-outline-secondary" onclick="viewReceipt(<%= sale.id %>)" title="View & Print Receipt">
-                            <i class="bi bi-receipt"></i>
-                          </button>
+          <!-- Sales Records Ledger Table -->
+          <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm overflow-hidden flex flex-col">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-gray-50 dark:bg-[#102034] border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 text-[#747686] dark:text-[#8E90A0] uppercase font-bold tracking-wider">
+                    <th class="p-3">Receipt #</th>
+                    <th class="p-3">Date &amp; Time</th>
+                    <th class="p-3">Items</th>
+                    <th class="p-3">Payment</th>
+                    <th class="p-3 text-right">Total Amount</th>
+                    <th class="p-3 text-center">Status</th>
+                    <th class="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="salesRecordsTableBody" class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE]">
+                  <% if (sales && sales.length > 0) { %>
+                    <% sales.forEach(sale => { %>
+                      <tr id="saleRow-<%= sale.id %>" class="hover:bg-gray-50/80 dark:hover:bg-[#16263B]/60 transition-colors">
+                        <td class="p-3 font-mono font-bold text-[#0037B0] dark:text-[#B7C4FF]">
+                          <%= sale.receiptNumber %>
+                        </td>
+                        <td class="p-3">
+                          <div><%= formatDate(sale.createdAt) %></div>
+                          <div class="text-[11px] text-[#747686] dark:text-[#8E90A0]"><%= formatTime(sale.createdAt) %></div>
+                        </td>
+                        <td class="p-3">
+                          <span class="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800">
+                            <%= sale.items ? sale.items.length : 0 %> items
+                          </span>
+                          <div class="text-[11px] text-[#747686] dark:text-[#8E90A0] truncate max-w-[180px]">
+                            <%= sale.items ? sale.items.map(i => i.itemName).join(', ') : '' %>
+                          </div>
+                        </td>
+                        <td class="p-3">
+                          <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
+                            <%= sale.paymentMethod %>
+                          </span>
+                        </td>
+                        <td class="p-3 text-right font-bold tabular-nums">
+                          <%= currencySymbol %> <%= parseFloat(sale.totalAmount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) %>
+                        </td>
+                        <td class="p-3 text-center">
                           <% if (sale.status === 'COMPLETED') { %>
-                            <button type="button" class="btn btn-outline-danger" onclick="confirmVoidSale(<%= sale.id %>, '<%= sale.receiptNumber %>')" title="Void Sale">
-                              <i class="bi bi-x-circle"></i>
-                            </button>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">Completed</span>
+                          <% } else { %>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-200 text-gray-700 line-through">Voided</span>
                           <% } %>
-                        </div>
+                        </td>
+                        <td class="p-3 text-right">
+                          <div class="inline-flex gap-1">
+                            <button type="button" class="inline-flex items-center p-1 rounded border border-[#C4C5D7]/50 dark:border-[#434655] hover:bg-gray-100 dark:hover:bg-[#1B2B3F]" onclick="viewReceipt(<%= sale.id %>)" title="View &amp; Print Receipt">
+                              <span class="material-symbols-outlined text-[16px]">receipt</span>
+                            </button>
+                            <% if (sale.status === 'COMPLETED') { %>
+                              <button type="button" class="inline-flex items-center p-1 rounded border border-red-300 dark:border-red-800 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/40" onclick="confirmVoidSale(<%= sale.id %>, '<%= sale.receiptNumber %>')" title="Void Sale">
+                                <span class="material-symbols-outlined text-[16px]">cancel</span>
+                              </button>
+                            <% } %>
+                          </div>
+                        </td>
+                      </tr>
+                    <% }); %>
+                  <% } else { %>
+                    <tr>
+                      <td colspan="7" class="text-center py-8 text-[#747686] dark:text-[#8E90A0]">
+                        No sales recorded yet.
                       </td>
                     </tr>
-                  <% }); %>
-                <% } else { %>
-                  <tr>
-                    <td colspan="7" class="text-center text-muted py-5">
-                      <i class="bi bi-journal-x fs-1 opacity-25 d-block mb-1"></i>
-                      <span>No sales recorded yet.</span>
-                    </td>
-                  </tr>
-                <% } %>
-              </tbody>
-            </table>
+                  <% } %>
+                </tbody>
+              </table>
+            </div>
+
+            <% if (pagination && pagination.totalPages > 1) { %>
+              <div class="p-3 border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50/50 dark:bg-[#102034]/50">
+                <%- include('../partials/pagination', { pagination, baseUrl: '/pos', queryParams: { search, dateFrom, dateTo, paymentMethod, tab: 'records' } }) %>
+              </div>
+            <% } %>
           </div>
 
-          <!-- Pagination -->
-          <% if (pagination && pagination.totalPages > 1) { %>
-            <div class="card-footer bg-white border-top p-3">
-              <%- include('../partials/pagination', {
-                pagination,
-                baseUrl: '/pos',
-                queryParams: { search, dateFrom, dateTo, paymentMethod, tab: 'records' }
-              }) %>
-            </div>
-          <% } %>
         </div>
       </div>
+
     </div>
   </div>
 </main>
 
-<!-- =================================================================== -->
-<!-- =================================================================== -->
-<!-- OFFICIAL NIRMANA PRINTING BILL / INVOICE MODAL (Matches Official PDF) -->
-<!-- =================================================================== -->
+<!-- OFFICIAL NIRMANA PRINTING BILL / INVOICE MODAL -->
 <div class="modal fade" id="receiptModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 820px;">
-    <div class="modal-content border-0 shadow-lg rounded-3 overflow-hidden">
-      <div class="modal-header border-bottom py-2-5 px-3 bg-light">
-        <h6 class="modal-title fw-bold mb-0 d-flex align-items-center gap-2">
-          <i class="bi bi-receipt text-primary"></i>
+    <div class="modal-content border border-[#C4C5D7]/50 dark:border-[#434655] rounded-xl overflow-hidden bg-white shadow-xl">
+      <div class="modal-header border-b border-[#C4C5D7]/40 py-2.5 px-4 bg-gray-50 flex justify-between items-center">
+        <h6 class="modal-title font-bold text-xs m-0 flex items-center gap-1.5 text-slate-800">
+          <span class="material-symbols-outlined text-[18px] text-[#0037B0]">receipt</span>
           <span>Official Bill / Invoice &bull; Nirmana Printing</span>
         </h6>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
       <div class="modal-body p-4 bg-white" id="receiptPrintableArea">
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #000; padding: 10px;">
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #000; padding: 10px;">
           <!-- Top Header -->
           <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
-            <!-- Left Side: Title & Fields -->
             <div style="flex: 1; max-width: 50%;">
-              <h1 style="font-size: 50px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; margin: 0 0 20px 0; color: #000;">Invoice</h1>
+              <h1 style="font-size: 46px; font-weight: 900; letter-spacing: -1.5px; line-height: 1; margin: 0 0 16px 0; color: #000;">Invoice</h1>
 
-              <div style="font-size: 14.5px; margin-bottom: 12px; display: flex; align-items: flex-end;">
+              <div style="font-size: 14px; margin-bottom: 10px; display: flex; align-items: flex-end;">
                 <span style="font-weight: 600; color: #111; margin-right: 8px;">Date:</span>
-                <span id="rcptInvoiceDate" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 600; min-height: 20px;">-</span>
+                <span id="rcptInvoiceDate" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 600;">-</span>
               </div>
 
-              <div style="font-size: 14.5px; margin-bottom: 12px; display: flex; align-items: flex-end;">
+              <div style="font-size: 14px; margin-bottom: 10px; display: flex; align-items: flex-end;">
                 <span style="font-weight: 600; color: #111; margin-right: 8px;">Invoice number:</span>
-                <span id="rcptInvoiceNumber" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 700; min-height: 20px;">-</span>
+                <span id="rcptInvoiceNumber" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 700;">-</span>
               </div>
 
-              <div style="font-size: 14.5px; margin-bottom: 12px; display: flex; align-items: flex-end;">
+              <div style="font-size: 14px; margin-bottom: 10px; display: flex; align-items: flex-end;">
                 <span style="font-weight: 600; color: #111; margin-right: 8px;">Billed to:</span>
-                <span id="rcptBilledTo" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 600; min-height: 20px;">Counter Customer</span>
+                <span id="rcptBilledTo" style="flex: 1; border-bottom: 1.5px solid #222; padding-bottom: 2px; font-weight: 600;">Counter Customer</span>
               </div>
             </div>
 
-            <!-- Right Side: Logo & Bank Details -->
             <div style="flex: 1; max-width: 48%; text-align: right;">
-              <img src="/images/nirmana_bill_logo.png" alt="Nirmana Printing" style="width: 220px; height: auto; display: block; margin-left: auto; margin-bottom: 8px;">
-
-              <div style="font-size: 13.5px; line-height: 1.45; color: #000; text-align: right;">
-                <div style="font-weight: 800; margin-bottom: 3px; font-size: 14px;">Payment Method:</div>
+              <img src="/images/nirmana_bill_logo.png" alt="Nirmana Printing" style="width: 200px; height: auto; display: block; margin-left: auto; margin-bottom: 8px;">
+              <div style="font-size: 13px; line-height: 1.4; color: #000; text-align: right;">
+                <div style="font-weight: 800; margin-bottom: 2px;">Payment Method:</div>
                 <div><strong>Bank Name :</strong> HNB Bank</div>
                 <div><strong>Account No :</strong> 208020189684</div>
                 <div><strong>Bank Name :</strong> Peoples Bank</div>
                 <div><strong>Account No :</strong> 292200310012597</div>
-                <div style="font-weight: 800; margin-top: 2px;"><strong>Account Name:</strong>BMA Priyamantha</div>
+                <div style="font-weight: 800; margin-top: 2px;"><strong>Account Name:</strong> BMA Priyamantha</div>
               </div>
             </div>
           </div>
 
           <!-- Items Table -->
-          <table style="width: 100%; border-collapse: collapse; margin-top: 20px; border: 2px solid #000;">
+          <table style="width: 100%; border-collapse: collapse; margin-top: 15px; border: 2px solid #000;">
             <thead>
               <tr style="background-color: #f7cf17 !important; color: #000; border-bottom: 2px solid #000;">
-                <th style="padding: 9px 12px; text-align: left; font-weight: 800; font-size: 14.5px; border-right: 1.5px solid #000; width: 52%;">Description</th>
-                <th style="padding: 9px 12px; text-align: center; font-weight: 800; font-size: 14.5px; border-right: 1.5px solid #000; width: 14%;">Qty</th>
-                <th style="padding: 9px 12px; text-align: right; font-weight: 800; font-size: 14.5px; border-right: 1.5px solid #000; width: 16%;">Price</th>
-                <th style="padding: 9px 12px; text-align: right; font-weight: 800; font-size: 14.5px; width: 18%;">Total</th>
+                <th style="padding: 8px 10px; text-align: left; font-weight: 800; font-size: 13.5px; border-right: 1.5px solid #000; width: 52%;">Description</th>
+                <th style="padding: 8px 10px; text-align: center; font-weight: 800; font-size: 13.5px; border-right: 1.5px solid #000; width: 14%;">Qty</th>
+                <th style="padding: 8px 10px; text-align: right; font-weight: 800; font-size: 13.5px; border-right: 1.5px solid #000; width: 16%;">Price</th>
+                <th style="padding: 8px 10px; text-align: right; font-weight: 800; font-size: 13.5px; width: 18%;">Total</th>
               </tr>
             </thead>
-            <tbody id="rcptItemsBody">
-              <!-- Dynamically populated rows -->
-            </tbody>
+            <tbody id="rcptItemsBody"></tbody>
           </table>
 
           <!-- Total Row Box -->
-          <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+          <div style="display: flex; justify-content: flex-end; margin-top: 12px;">
             <div style="display: inline-flex; border: 2px solid #000; background: #fff;">
-              <div style="background-color: #f7cf17 !important; color: #000; font-weight: 800; font-size: 15.5px; padding: 7px 22px; border-right: 2px solid #000; display: flex; align-items: center; text-transform: lowercase;">
+              <div style="background-color: #f7cf17 !important; color: #000; font-weight: 800; font-size: 14px; padding: 6px 18px; border-right: 2px solid #000;">
                 total :
               </div>
-              <div id="rcptTotalAmount" style="font-weight: 800; font-size: 17px; padding: 7px 24px; min-width: 150px; text-align: right; color: #000; display: flex; align-items: center; justify-content: flex-end;">
+              <div id="rcptTotalAmount" style="font-weight: 800; font-size: 16px; padding: 6px 20px; min-width: 140px; text-align: right; color: #000;">
                 <%= currencySymbol %> 0.00
               </div>
             </div>
           </div>
 
           <!-- Footer -->
-          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 45px;">
-            <div style="flex: 1; max-width: 55%;">
-              <div style="font-size: 24px; font-weight: 900; letter-spacing: 0.5px; margin-bottom: 14px; color: #000;">
-                THANK YOU
-              </div>
-
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 5px; color: #111; font-weight: 500;">
-                <i class="bi bi-telephone-fill" style="width: 16px;"></i>
-                <span>075-2301939/070-4833223</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; margin-bottom: 5px; color: #111; font-weight: 500;">
-                <i class="bi bi-envelope-fill" style="width: 16px;"></i>
-                <span>printingnirmana@gmail.com</span>
-              </div>
-              <div style="display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: #111; font-weight: 500;">
-                <i class="bi bi-geo-alt-fill" style="width: 16px;"></i>
-                <span>කොටඹේ පාසල අසල</span>
-              </div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 35px;">
+            <div style="flex: 1;">
+              <div style="font-size: 20px; font-weight: 900; margin-bottom: 8px; color: #000;">THANK YOU</div>
+              <div style="font-size: 12.5px; color: #222;">075-2301939 / 070-4833223 &bull; printingnirmana@gmail.com</div>
+              <div style="font-size: 12.5px; color: #222;">කොටඹේ පාසල අසල</div>
             </div>
-
-            <div style="width: 280px;">
-              <div style="border-bottom: 1.5px solid #444; height: 26px; margin-bottom: 4px;"></div>
-              <div style="border-bottom: 1.5px solid #444; height: 26px; margin-bottom: 4px;"></div>
-              <div style="border-bottom: 1.5px solid #444; height: 26px; margin-bottom: 4px;"></div>
-              <div style="border-bottom: 1.5px solid #444; height: 26px;"></div>
+            <div style="width: 220px; border-top: 1px dashed #555; text-align: center; font-size: 11px; padding-top: 4px;">
+              Cashier Signature
             </div>
           </div>
         </div>
       </div>
 
-      <div class="modal-footer border-top py-2 px-3 bg-light d-flex justify-content-between">
-        <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-        <div class="d-flex align-items-center gap-2">
-          <a id="rcptFullPageBtn" href="#" target="_blank" class="btn btn-sm btn-outline-dark fw-semibold">
-            <i class="bi bi-box-arrow-up-right me-1"></i> Full Page View
+      <div class="modal-footer border-t border-[#C4C5D7]/40 py-2 px-3 bg-gray-50 flex justify-between">
+        <button type="button" class="btn btn-sm btn-outline-secondary text-xs" data-bs-dismiss="modal">Close</button>
+        <div class="flex items-center gap-2">
+          <a id="rcptFullPageBtn" href="#" target="_blank" class="btn btn-sm btn-outline-dark text-xs font-semibold">
+            Full Page View
           </a>
-          <button type="button" class="btn btn-sm btn-warning text-dark px-3 fw-bold d-flex align-items-center gap-1 shadow-xs" onclick="printReceiptFromModal()">
-            <i class="bi bi-printer-fill"></i> Print Bill (A4)
+          <button type="button" class="btn btn-sm btn-warning text-slate-900 text-xs font-bold" onclick="printReceiptFromModal()">
+            Print Bill (A4)
           </button>
         </div>
       </div>
@@ -659,49 +535,18 @@
   </div>
 </div>
 
-<!-- Stock Items JSON Cache -->
 <script id="rawStockItemsJson" type="application/json">
   <%- JSON.stringify(stockItems || []) %>
 </script>
 
-<style>
-  .pos-nav-pills .nav-link {
-    color: var(--serene-text-muted);
-    border-radius: 6px;
-    transition: all 0.15s ease-in-out;
-  }
-  .pos-nav-pills .nav-link.active {
-    background-color: var(--serene-primary);
-    color: #ffffff;
-  }
-  .btn-xs {
-    padding: 0.15rem 0.45rem;
-    font-size: 0.75rem;
-    border-radius: 4px;
-  }
-  .text-xs {
-    font-size: 0.75rem;
-  }
-  @media (min-width: 992px) {
-    .border-end-lg {
-      border-right: 1px solid var(--serene-border) !important;
-      padding-right: 1.5rem;
-    }
-  }
-</style>
-
 <script>
-  // In-memory stock catalog & active bill state
   const rawStockItems = JSON.parse(document.getElementById('rawStockItemsJson').textContent || '[]');
-  let cart = []; // Array of { id, stockItemId, itemCode, name, unitPrice, quantity, lineTotal, unit }
+  let cart = [];
   let lastCompletedSale = null;
   let currentSubtotal = 0;
   let currentNetTotal = 0;
-  let lastItemAddedTime = 0;
-  let lastQtyEnterTime = 0;
 
   function initPosBillingFromUrl() {
-    // Check if URL has tab=records
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('tab') === 'records') {
       const recordsTabTrigger = document.getElementById('records-tab');
@@ -710,23 +555,15 @@
       }
     }
 
-    // Check if coming from Walk-in QR Quick Print checkout
     const qpToken = urlParams.get('token');
     if (qpToken && !window._qpPosLoaded) {
       window._qpPosLoaded = true;
       const qpCustomer = urlParams.get('customer') || '';
-      const qpPhone = urlParams.get('phone') || '';
       const qpColor = urlParams.get('colorMode') || 'BW';
       const qpSize = urlParams.get('paperSize') || 'A4';
       const qpQty = parseFloat(urlParams.get('copies')) || 1;
       const qpPrice = parseFloat(urlParams.get('price')) || (qpColor === 'COLOR' ? 50 : 20);
 
-      const custNameInput = document.getElementById('saleCustomerName');
-      const custPhoneInput = document.getElementById('saleCustomerPhone');
-      if (custNameInput && qpCustomer) custNameInput.value = qpCustomer;
-      if (custPhoneInput && qpPhone) custPhoneInput.value = qpPhone;
-
-      // Add item to cart
       cart.push({
         id: 'cart_qp_' + Date.now(),
         stockItemId: null,
@@ -738,215 +575,137 @@
         unit: 'Copies',
       });
       renderCartTable();
-
       showPosAlert(`Loaded QR Quick Print order <strong>#${escapeHtml(qpToken)}</strong> for <strong>${escapeHtml(qpCustomer)}</strong> into bill! Total: <%= currencySymbol %> ${(qpPrice * qpQty).toFixed(2)}`, 'success');
     }
 
-    // Default focus to item code input for fast cashier entry
     const codeInput = document.getElementById('itemCodeInput');
     if (codeInput) codeInput.focus();
   }
 
   document.addEventListener('DOMContentLoaded', initPosBillingFromUrl);
-  document.addEventListener('turbo:load', initPosBillingFromUrl);
 
-  // Jump to Unit Price section and select text
-  function goToUnitPrice() {
-    const priceInput = document.getElementById('itemPriceInput');
-    if (priceInput) {
-      priceInput.focus();
-      priceInput.select();
-    }
-  }
-
-  // Jump to Quantity section and select text
-  function goToQuantity() {
-    const qtyInput = document.getElementById('itemQtyInput');
-    if (qtyInput) {
-      qtyInput.focus();
-      qtyInput.select();
-    }
-  }
-
-  // Jump to Amount Received section and select text
-  function goToAmountReceived() {
-    const method = document.getElementById('salePaymentMethod').value;
-    const tenderedInput = document.getElementById('amountTenderedInput');
-    if (tenderedInput && method === 'CASH') {
-      if (!tenderedInput.value || parseFloat(tenderedInput.value) === 0) {
-        tenderedInput.value = currentNetTotal.toFixed(2);
-      }
-      calculateChange();
-      tenderedInput.focus();
-      tenderedInput.select();
-    } else {
-      const printBtn = document.getElementById('saveAndPrintBtn');
-      if (printBtn) printBtn.focus();
-    }
-  }
-
-  // Keydown on Item Code input
   function handleItemCodeKeydown(e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      const now = Date.now();
-      const val = document.getElementById('itemCodeInput').value.trim();
-
-      // If user hit Enter twice in a row in short time right after adding an item, OR if input is empty and cart has items:
-      if ((now - lastItemAddedTime < 650 || val === '') && cart.length > 0) {
-        goToAmountReceived();
-        return;
+      const code = document.getElementById('itemCodeInput').value.trim();
+      if (!code) return;
+      const item = rawStockItems.find(i => i.code && i.code.toLowerCase() === code.toLowerCase());
+      if (item) {
+        document.getElementById('itemSelectDropdown').value = item.id;
+        onItemDropdownSelect(item.id);
+        document.getElementById('itemQtyInput').focus();
+      } else {
+        document.getElementById('itemNameInput').focus();
       }
-
-      // If an item code was entered, try to resolve it
-      if (val) {
-        const matched = rawStockItems.find(i => (i.code || '').toUpperCase() === val.toUpperCase());
-        if (matched) {
-          document.getElementById('itemSelectDropdown').value = matched.id;
-          document.getElementById('itemNameInput').value = matched.name;
-          document.getElementById('itemPriceInput').value = parseFloat(matched.sellingPrice || 0);
-        }
-      }
-
-      // Move to Unit Price section
-      goToUnitPrice();
     }
   }
 
-  // Keydown on Item Select Dropdown
   function handleItemSelectKeydown(e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      goToUnitPrice();
+      document.getElementById('itemQtyInput').focus();
     }
   }
 
-  // Keydown on Item Description
   function handleItemNameKeydown(e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      goToUnitPrice();
+      document.getElementById('itemPriceInput').focus();
     }
   }
 
-  // Keydown on Unit Price
   function handleItemPriceKeydown(e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      goToQuantity();
+      document.getElementById('itemQtyInput').focus();
     }
   }
 
-  // Keydown on Quantity
   function handleItemQtyKeydown(e) {
     if (e.key === 'Enter') {
-      const now = Date.now();
-      // If hit enter twice in a row in short time (< 500ms) with items in cart:
-      if (now - lastQtyEnterTime < 500 && cart.length > 0) {
-        e.preventDefault();
-        goToAmountReceived();
-        return;
-      }
-      lastQtyEnterTime = now;
-      // Normal single enter submits the form (calls handleAddItemSubmit)
+      e.preventDefault();
+      document.getElementById('itemEntryForm').requestSubmit();
     }
   }
 
-  // Keydown on Amount Received (Cash Tendered)
   function handleAmountTenderedKeydown(e) {
     if (e.key === 'Enter') {
       e.preventDefault();
-      // When hit enter in amount received section -> Print receipt!
       processSale(true);
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      document.getElementById('itemCodeInput').focus();
     }
   }
 
-  // When staff types an Item Code
   function onItemCodeInput(val) {
-    const code = val.trim().toUpperCase();
+    const code = val.trim().toLowerCase();
     if (!code) return;
-
-    const matched = rawStockItems.find(i => (i.code || '').toUpperCase() === code);
-    if (matched) {
-      document.getElementById('itemSelectDropdown').value = matched.id;
-      document.getElementById('itemNameInput').value = matched.name;
-      document.getElementById('itemPriceInput').value = parseFloat(matched.sellingPrice || 0);
+    const item = rawStockItems.find(i => i.code && i.code.toLowerCase() === code);
+    if (item) {
+      document.getElementById('itemSelectDropdown').value = item.id;
+      onItemDropdownSelect(item.id);
     }
   }
 
-  // When staff selects an Item from the dropdown
   function onItemDropdownSelect(val) {
+    const nameInput = document.getElementById('itemNameInput');
+    const priceInput = document.getElementById('itemPriceInput');
+    const codeInput = document.getElementById('itemCodeInput');
+
     if (!val) {
-      document.getElementById('itemCodeInput').value = '';
-      document.getElementById('itemNameInput').value = '';
-      document.getElementById('itemPriceInput').value = '';
+      nameInput.value = '';
+      priceInput.value = '';
+      codeInput.value = '';
       return;
     }
 
     if (val === 'CUSTOM') {
-      document.getElementById('itemCodeInput').value = 'CUSTOM';
-      document.getElementById('itemNameInput').value = '';
-      document.getElementById('itemPriceInput').value = '';
-      document.getElementById('itemNameInput').focus();
+      nameInput.value = 'Custom Printing Service';
+      priceInput.value = '';
+      codeInput.value = 'SRV-CUSTOM';
+      nameInput.focus();
       return;
     }
 
-    const matched = rawStockItems.find(i => i.id == val);
-    if (matched) {
-      document.getElementById('itemCodeInput').value = matched.code || '';
-      document.getElementById('itemNameInput').value = matched.name || '';
-      document.getElementById('itemPriceInput').value = parseFloat(matched.sellingPrice || 0);
-      goToUnitPrice();
+    const item = rawStockItems.find(i => i.id == val);
+    if (item) {
+      nameInput.value = item.name;
+      priceInput.value = parseFloat(item.sellingPrice || 0).toFixed(2);
+      codeInput.value = item.code || '';
     }
   }
 
-  // Handle "+ Add Item"
   function handleAddItemSubmit(e) {
     e.preventDefault();
-
+    const dropdown = document.getElementById('itemSelectDropdown');
+    const selVal = dropdown.value;
     const code = document.getElementById('itemCodeInput').value.trim();
     const name = document.getElementById('itemNameInput').value.trim();
-    const price = parseFloat(document.getElementById('itemPriceInput').value) || 0;
-    const qty = Math.max(0.01, parseFloat(document.getElementById('itemQtyInput').value) || 1);
-    const dropdownVal = document.getElementById('itemSelectDropdown').value;
+    const price = parseFloat(document.getElementById('itemPriceInput').value);
+    const qty = parseFloat(document.getElementById('itemQtyInput').value);
 
-    if (!name) {
-      alert('Please enter an item name or description.');
+    if (!name || isNaN(price) || isNaN(qty) || qty <= 0) {
+      alert('Please enter valid item description, price, and quantity.');
       return;
     }
 
     let stockItemId = null;
-    let unit = 'Pcs';
-
-    if (dropdownVal && dropdownVal !== 'CUSTOM') {
-      const matched = rawStockItems.find(i => i.id == dropdownVal);
-      if (matched) {
-        stockItemId = matched.id;
-        unit = matched.unit || 'Pcs';
-      }
-    } else if (code) {
-      const matched = rawStockItems.find(i => (i.code || '').toUpperCase() === code.toUpperCase());
-      if (matched) {
-        stockItemId = matched.id;
-        unit = matched.unit || 'Pcs';
+    let unit = 'Units';
+    if (selVal && selVal !== 'CUSTOM') {
+      const item = rawStockItems.find(i => i.id == selVal);
+      if (item) {
+        stockItemId = item.id;
+        unit = item.unit || 'Units';
       }
     }
 
-    // Check if this item is already in the cart table
-    const existingIndex = cart.findIndex(c => (stockItemId && c.stockItemId === stockItemId) || (c.itemCode && c.itemCode === code && c.name === name));
-
-    if (existingIndex >= 0) {
-      cart[existingIndex].quantity += qty;
-      cart[existingIndex].unitPrice = price;
-      cart[existingIndex].lineTotal = cart[existingIndex].quantity * price;
+    const existing = cart.find(c => c.stockItemId && c.stockItemId === stockItemId && c.name === name);
+    if (existing) {
+      existing.quantity += qty;
+      existing.lineTotal = existing.quantity * existing.unitPrice;
     } else {
       cart.push({
         id: 'cart_' + Date.now(),
         stockItemId,
-        itemCode: code || (stockItemId ? '' : 'CUSTOM'),
+        itemCode: code || 'ITEM',
         name,
         unitPrice: price,
         quantity: qty,
@@ -955,33 +714,28 @@
       });
     }
 
-    // Reset entry inputs for next scan
+    // Reset Form
     document.getElementById('itemCodeInput').value = '';
     document.getElementById('itemSelectDropdown').value = '';
     document.getElementById('itemNameInput').value = '';
     document.getElementById('itemPriceInput').value = '';
     document.getElementById('itemQtyInput').value = '1';
 
-    lastItemAddedTime = Date.now();
-    document.getElementById('itemCodeInput').focus();
-
     renderCartTable();
+    document.getElementById('itemCodeInput').focus();
   }
 
-  // Render the Cart Table
   function renderCartTable() {
     const tbody = document.getElementById('cartTableBody');
-    const emptyRow = document.getElementById('cartEmptyRow');
-    const countBadge = document.getElementById('cartItemsCountText');
-
-    countBadge.textContent = cart.length;
+    const countText = document.getElementById('cartItemsCountText');
+    countText.textContent = cart.length;
 
     if (cart.length === 0) {
       tbody.innerHTML = `
         <tr id="cartEmptyRow">
-          <td colspan="7" class="text-center text-muted py-5">
-            <i class="bi bi-cart-x fs-1 opacity-25 d-block mb-1"></i>
-            <span>No items added yet. Select an item or enter code above.</span>
+          <td colspan="7" class="text-center py-8 text-[#747686] dark:text-[#8E90A0]">
+            <span class="material-symbols-outlined text-[32px] block mb-1 opacity-40">shopping_cart</span>
+            No items added yet. Select an item or type item code above.
           </td>
         </tr>
       `;
@@ -992,31 +746,26 @@
     let html = '';
     cart.forEach((item, index) => {
       html += `
-        <tr>
-          <td class="text-center text-muted small ps-3">${index + 1}</td>
-          <td class="font-monospace small fw-semibold text-primary">
-            ${escapeHtml(item.itemCode || '-')}
+        <tr class="hover:bg-gray-50/80 dark:hover:bg-[#16263B]/60 transition-colors">
+          <td class="p-2.5 text-center text-[#747686] dark:text-[#8E90A0] font-mono">${index + 1}</td>
+          <td class="p-2.5 font-mono font-bold">${escapeHtml(item.itemCode)}</td>
+          <td class="p-2.5 font-medium">${escapeHtml(item.name)}</td>
+          <td class="p-2.5 text-right tabular-nums">
+            <input type="number" step="any" min="0" value="${item.unitPrice.toFixed(2)}" class="w-20 rounded border border-[#C4C5D7]/60 dark:border-[#434655] bg-transparent text-right text-xs py-1 px-1.5 font-mono" onchange="updateCartItemPrice('${item.id}', this.value)">
           </td>
-          <td>
-            <div class="fw-semibold text-dark">${escapeHtml(item.name)}</div>
-            <small class="text-muted" style="font-size: 0.72rem;">Unit: ${escapeHtml(item.unit || 'Pcs')}</small>
-          </td>
-          <td class="text-end">
-            <input type="number" class="form-control form-control-sm text-end tabular-nums ms-auto py-0 px-1" style="width: 85px; height: 26px;" value="${item.unitPrice}" min="0" step="any" onchange="updateCartItemPrice('${item.id}', this.value)">
-          </td>
-          <td class="text-center">
-            <div class="d-inline-flex align-items-center gap-1">
-              <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="updateCartItemQty('${item.id}', -1)">-</button>
-              <input type="number" class="form-control form-control-sm text-center p-0 tabular-nums fw-bold text-xs" style="width: 50px; height: 26px;" value="${item.quantity}" min="0.01" step="any" onchange="setCartItemQty('${item.id}', this.value)">
-              <button type="button" class="btn btn-xs btn-light border py-0 px-1" onclick="updateCartItemQty('${item.id}', 1)">+</button>
+          <td class="p-2.5 text-center">
+            <div class="inline-flex items-center gap-1">
+              <button type="button" class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-800 text-xs font-bold" onclick="updateCartItemQty('${item.id}', -1)">-</button>
+              <input type="number" step="any" min="0.01" value="${item.quantity}" class="w-14 rounded border border-[#C4C5D7]/60 dark:border-[#434655] bg-transparent text-center text-xs py-1 px-1 font-mono" onchange="setCartItemQty('${item.id}', this.value)">
+              <button type="button" class="w-6 h-6 rounded bg-gray-100 dark:bg-gray-800 text-xs font-bold" onclick="updateCartItemQty('${item.id}', 1)">+</button>
             </div>
           </td>
-          <td class="text-end fw-bold tabular-nums">
+          <td class="p-2.5 text-right font-bold tabular-nums">
             <%= currencySymbol %> ${item.lineTotal.toFixed(2)}
           </td>
-          <td class="text-center pe-3">
-            <button type="button" class="btn btn-link text-danger p-0 text-decoration-none" onclick="removeCartItem('${item.id}')" title="Delete row">
-              <i class="bi bi-trash3"></i>
+          <td class="p-2.5 text-center">
+            <button type="button" class="text-red-600 dark:text-red-400 hover:opacity-75" onclick="removeCartItem('${item.id}')" title="Remove item">
+              <span class="material-symbols-outlined text-[16px]">delete</span>
             </button>
           </td>
         </tr>
@@ -1027,7 +776,6 @@
     calculateTotals();
   }
 
-  // Update item price directly in table
   function updateCartItemPrice(id, val) {
     const item = cart.find(c => c.id === id);
     if (!item) return;
@@ -1036,7 +784,6 @@
     renderCartTable();
   }
 
-  // Step quantity
   function updateCartItemQty(id, delta) {
     const item = cart.find(c => c.id === id);
     if (!item) return;
@@ -1045,7 +792,6 @@
     renderCartTable();
   }
 
-  // Set quantity directly
   function setCartItemQty(id, val) {
     const item = cart.find(c => c.id === id);
     if (!item) return;
@@ -1054,13 +800,11 @@
     renderCartTable();
   }
 
-  // Remove item
   function removeCartItem(id) {
     cart = cart.filter(c => c.id !== id);
     renderCartTable();
   }
 
-  // Clear bill
   function clearCart() {
     if (cart.length > 0 && !confirm('Clear current bill items?')) return;
     cart = [];
@@ -1069,37 +813,28 @@
     renderCartTable();
   }
 
-  // Calculate Subtotal, Discounts, Net Total
   function calculateTotals() {
     currentSubtotal = cart.reduce((sum, item) => sum + item.lineTotal, 0);
     const discountVal = Math.max(0, parseFloat(document.getElementById('billDiscountInput').value) || 0);
     const isPercent = document.getElementById('discountPercent').checked;
 
-    let discountAmount = 0;
-    if (isPercent) {
-      discountAmount = (currentSubtotal * discountVal) / 100;
-    } else {
-      discountAmount = discountVal;
-    }
-
+    let discountAmount = isPercent ? (currentSubtotal * discountVal) / 100 : discountVal;
     if (discountAmount > currentSubtotal) discountAmount = currentSubtotal;
 
     currentNetTotal = Math.max(0, currentSubtotal - discountAmount);
 
     document.getElementById('billSubtotal').textContent = '<%= currencySymbol %> ' + currentSubtotal.toFixed(2);
     document.getElementById('billGrandTotal').textContent = '<%= currencySymbol %> ' + currentNetTotal.toFixed(2);
-
     calculateChange();
   }
 
-  // Payment Method Switching
   function onPaymentMethodChange() {
     const method = document.getElementById('salePaymentMethod').value;
     const cashGroup = document.getElementById('cashTenderedGroup');
     const changeBox = document.getElementById('changeDueBox');
 
     if (method === 'CASH') {
-      cashGroup.style.display = 'block';
+      cashGroup.style.display = 'flex';
       changeBox.style.display = 'flex';
     } else {
       cashGroup.style.display = 'none';
@@ -1113,10 +848,6 @@
     calculateChange();
   }
 
-  function getNetTotalNumber() {
-    return currentNetTotal;
-  }
-
   function calculateChange() {
     const method = document.getElementById('salePaymentMethod').value;
     const changeText = document.getElementById('changeDueText');
@@ -1124,29 +855,22 @@
 
     if (method !== 'CASH') {
       changeText.textContent = '<%= currencySymbol %> 0.00';
-      changeText.className = 'fs-4 fw-bold tabular-nums text-muted';
       return;
     }
 
-    const netTotal = currentNetTotal;
     const tenderedVal = document.getElementById('amountTenderedInput').value;
-
     const tendered = parseFloat(tenderedVal) || 0;
-    const change = tendered - netTotal;
+    const change = tendered - currentNetTotal;
 
     if (tenderedVal === '' || tendered === 0) {
       changeText.textContent = '<%= currencySymbol %> 0.00';
-      changeText.className = 'fs-4 fw-bold tabular-nums text-muted';
     } else if (change >= 0) {
       changeText.textContent = '<%= currencySymbol %> ' + change.toFixed(2);
-      changeText.className = 'fs-4 fw-bold tabular-nums text-success';
     } else {
       changeText.textContent = 'Due: <%= currencySymbol %> ' + Math.abs(change).toFixed(2);
-      changeText.className = 'fs-4 fw-bold tabular-nums text-danger';
     }
   }
 
-  // Core Submit Function: Print or Save
   async function processSale(shouldPrint = false) {
     if (cart.length === 0) {
       alert('Please add at least one item to the bill before saving.');
@@ -1154,7 +878,7 @@
       return;
     }
 
-    const netTotal = getNetTotalNumber();
+    const netTotal = currentNetTotal;
     const method = document.getElementById('salePaymentMethod').value;
     const tendered = parseFloat(document.getElementById('amountTenderedInput').value) || netTotal;
 
@@ -1166,15 +890,8 @@
 
     const saveBtn = document.getElementById('saveSaleOnlyBtn');
     const printBtn = document.getElementById('saveAndPrintBtn');
-
     saveBtn.disabled = true;
     printBtn.disabled = true;
-
-    if (shouldPrint) {
-      printBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Printing...';
-    } else {
-      saveBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Saving...';
-    }
 
     const payload = {
       customerName: 'Walk-in Customer',
@@ -1200,65 +917,48 @@
       });
 
       const data = await res.json();
-      if (!data.success) {
-        throw new Error(data.message || 'Failed to record sale');
-      }
+      if (!data.success) throw new Error(data.message || 'Failed to record sale');
 
       lastCompletedSale = data.data;
 
-      // Reset Bill Form
       cart = [];
       document.getElementById('billDiscountInput').value = '0';
       document.getElementById('amountTenderedInput').value = '';
       renderCartTable();
 
-      // Show Success Toast / Alert
       showPosAlert(`✓ Sale <strong>#${lastCompletedSale.receiptNumber}</strong> saved successfully for Rs. ${parseFloat(lastCompletedSale.totalAmount).toFixed(2)}.`);
-
-      // Update KPI numbers
       refreshDailyStats();
 
-      // If user chose "Print Receipt"
       if (shouldPrint) {
         populateReceiptModal(lastCompletedSale);
         printReceiptFromModal();
       }
 
       document.getElementById('itemCodeInput').focus();
-
     } catch (err) {
       alert('Error recording sale: ' + err.message);
     } finally {
       saveBtn.disabled = false;
       printBtn.disabled = false;
-      saveBtn.innerHTML = '<i class="bi bi-check2-circle fs-5"></i> <span>Save Sale</span>';
-      printBtn.innerHTML = '<i class="bi bi-printer-fill fs-5"></i> <span>Print Receipt</span>';
     }
   }
 
   function showPosAlert(htmlMsg) {
     const c = document.getElementById('posAlertContainer');
     c.innerHTML = `
-      <div class="alert alert-success alert-dismissible fade show d-flex align-items-center justify-content-between py-2 px-3 mb-3 shadow-sm rounded-3">
-        <div><i class="bi bi-check-circle-fill me-2"></i> ${htmlMsg}</div>
-        <button type="button" class="btn-close py-2" data-bs-dismiss="alert" aria-label="Close"></button>
+      <div class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-xs flex justify-between items-center mb-3">
+        <div>${htmlMsg}</div>
+        <button type="button" class="text-xs font-bold" onclick="this.parentElement.remove()">✕</button>
       </div>
     `;
-    setTimeout(() => {
-      const alertEl = c.querySelector('.alert');
-      if (alertEl) {
-        const bsAlert = bootstrap.Alert.getOrCreateInstance(alertEl);
-        bsAlert.close();
-      }
-    }, 5000);
+    setTimeout(() => { if (c) c.innerHTML = ''; }, 5000);
   }
 
-  // Populate Receipt Modal (Official Nirmana Printing Invoice Format)
   function populateReceiptModal(sale) {
     document.getElementById('rcptInvoiceNumber').textContent = sale.receiptNumber;
     const saleDate = new Date(sale.createdAt || sale.saleDate);
     document.getElementById('rcptInvoiceDate').textContent = saleDate.toLocaleDateString('en-GB');
-    document.getElementById('rcptBilledTo').textContent = sale.customerName || (sale.customer ? (sale.customer.name || sale.customer.fullName) : 'Counter Customer');
+    document.getElementById('rcptBilledTo').textContent = sale.customerName || 'Counter Customer';
 
     const fullPageBtn = document.getElementById('rcptFullPageBtn');
     if (fullPageBtn && sale.id) {
@@ -1271,19 +971,18 @@
     items.forEach(item => {
       rowsHtml += `
         <tr>
-          <td style="padding: 8px 12px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; font-weight: 600;">${escapeHtml(item.itemName)}</td>
-          <td style="padding: 8px 12px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; text-align: center;">${parseFloat(item.quantity)}</td>
-          <td style="padding: 8px 12px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; text-align: right;">${parseFloat(item.unitPrice).toFixed(2)}</td>
-          <td style="padding: 8px 12px; border-bottom: 1.5px solid #000; text-align: right; font-weight: bold;">${parseFloat(item.totalPrice).toFixed(2)}</td>
+          <td style="padding: 7px 10px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; font-weight: 600;">${escapeHtml(item.itemName)}</td>
+          <td style="padding: 7px 10px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; text-align: center;">${parseFloat(item.quantity)}</td>
+          <td style="padding: 7px 10px; border-right: 1.5px solid #000; border-bottom: 1.5px solid #000; text-align: right;">${parseFloat(item.unitPrice).toFixed(2)}</td>
+          <td style="padding: 7px 10px; border-bottom: 1.5px solid #000; text-align: right; font-weight: bold;">${parseFloat(item.totalPrice).toFixed(2)}</td>
         </tr>
       `;
     });
 
-    // Add empty pad filler rows to match authentic printed bill look
-    const emptyCount = Math.max(0, 8 - items.length);
+    const emptyCount = Math.max(0, 6 - items.length);
     for (let i = 0; i < emptyCount; i++) {
       rowsHtml += `
-        <tr style="height: 36px;">
+        <tr style="height: 32px;">
           <td style="border-right: 1.5px solid #000; border-bottom: 1.5px solid #000;"></td>
           <td style="border-right: 1.5px solid #000; border-bottom: 1.5px solid #000;"></td>
           <td style="border-right: 1.5px solid #000; border-bottom: 1.5px solid #000;"></td>
@@ -1297,13 +996,11 @@
     document.getElementById('rcptTotalAmount').textContent = '<%= currencySymbol %> ' + parseFloat(finalTotal).toFixed(2);
   }
 
-  // View Receipt from Records Table
   async function viewReceipt(saleId) {
     try {
       const res = await fetch(`/api/pos/sales/${saleId}`);
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
-
       populateReceiptModal(data.data);
       const modal = new bootstrap.Modal(document.getElementById('receiptModal'));
       modal.show();
@@ -1312,48 +1009,28 @@
     }
   }
 
-  // Print Bill / Invoice directly from modal
   function printReceiptFromModal() {
     const content = document.getElementById('receiptPrintableArea').innerHTML;
     const printWindow = window.open('', '_blank', 'width=840,height=900');
-    if (!printWindow) {
-      window.print();
-      return;
-    }
+    if (!printWindow) { window.print(); return; }
 
     printWindow.document.write(`
       <!DOCTYPE html>
       <html>
       <head>
-        <title>Invoice · Nirmana Printing</title>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+        <title>Invoice &bull; Nirmana Printing</title>
         <style>
-          @page {
-            size: A4 portrait;
-            margin: 15mm 15mm 15mm 15mm;
-          }
+          @page { size: A4 portrait; margin: 15mm; }
           * { box-sizing: border-box; margin: 0; padding: 0; }
-          body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: #000;
-            background: #fff;
-            padding: 10px;
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-          }
-          @media print {
-            body { padding: 0; }
-          }
+          body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #000; background: #fff; padding: 10px; }
+          @media print { body { padding: 0; } }
         </style>
       </head>
       <body>
         ${content}
         <script>
           window.onload = function() {
-            setTimeout(function() {
-              window.print();
-              window.close();
-            }, 300);
+            setTimeout(function() { window.print(); window.close(); }, 300);
           };
         <\/script>
       </body>
@@ -1362,17 +1039,14 @@
     printWindow.document.close();
   }
 
-  // Void Sale
   async function confirmVoidSale(saleId, receiptNumber) {
     if (!confirm(`Are you sure you want to VOID sale #${receiptNumber}?\n\nAny deducted inventory will be automatically restored to stock.`)) {
       return;
     }
-
     try {
       const res = await fetch(`/api/pos/sales/${saleId}/void`, { method: 'POST' });
       const data = await res.json();
       if (!data.success) throw new Error(data.message);
-
       alert(data.message);
       window.location.href = '/pos?tab=records';
     } catch (e) {
@@ -1380,18 +1054,14 @@
     }
   }
 
-  // Refresh Stats
   async function refreshDailyStats() {
     try {
       const res = await fetch('/api/pos/stats');
       const data = await res.json();
       if (!data.success) return;
-
       const s = data.data;
       document.getElementById('kpiTodayRevenue').textContent = '<%= currencySymbol %> ' + parseFloat(s.todayRevenue).toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('kpiTodayCount').textContent = s.todaySalesCount;
       document.getElementById('kpiCashRevenue').textContent = '<%= currencySymbol %> ' + parseFloat(s.cashRevenue).toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('kpiCardRevenue').textContent = '<%= currencySymbol %> ' + parseFloat((s.cardRevenue || 0) + (s.bankRevenue || 0)).toLocaleString('en-US', { minimumFractionDigits: 2 });
       document.getElementById('tabSalesCountBadge').textContent = s.todaySalesCount;
     } catch (e) {}
   }

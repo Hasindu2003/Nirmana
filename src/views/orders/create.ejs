@@ -1,562 +1,467 @@
 <%- include('../partials/header') %>
-<%- include('../partials/sidebar') %>
+<%- include('../partials/sidebar', { activePage: (typeof initialType !== 'undefined' && initialType === 'frame') ? 'frames' : 'orders' }) %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
-      <div>
-        <nav aria-label="breadcrumb">
-          <ol class="breadcrumb mb-1 small text-muted">
-            <li class="breadcrumb-item"><a href="/orders<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '?type=frame' : '' %>" class="text-decoration-none text-muted"><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Photo Frames Studio' : 'Orders' %></a></li>
-            <li class="breadcrumb-item active"><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'New Frame Order' : 'New Print Order' %></li>
+<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
+
+  <!-- Operational Top Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Breadcrumb + Mode Pill -->
+      <div class="flex flex-wrap items-center gap-3">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+          <span class="material-symbols-outlined text-[20px]">menu</span>
+        </button>
+
+        <nav aria-label="Breadcrumb">
+          <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
+            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
+              <a href="/orders<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '?type=frame' : '' %>" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">
+                <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Photo Frames Studio' : 'Printing Orders' %>
+              </a>
+              <span class="material-symbols-outlined text-[15px]">chevron_right</span>
+            </li>
+            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+              <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'New Frame Order' : 'New Print Order' %>
+            </li>
           </ol>
         </nav>
-        <h2 class="fs-4 fw-bold mb-0">
-          <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '🖼️ Record New Photo Frame Order' : '📋 Record New Commercial Print Order' %>
-        </h2>
+
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
+          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+          <span>Live Counter - Asia/Colombo</span>
+        </span>
       </div>
-      <div>
-        <a href="/orders<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '?type=frame' : '' %>" class="btn btn-serene-secondary">
-          <i class="bi bi-arrow-left"></i> <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Back to Photo Frames' : 'Back to Orders' %>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <a href="/orders<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '?type=frame' : '' %>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-200 dark:hover:bg-[#26364A] text-decoration-none transition-colors">
+          <span class="material-symbols-outlined text-[16px]">arrow_back</span>
+          <span>Back to <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Frames' : 'Orders' %></span>
         </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <div class="p-4 lg:p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full">
+
+    <!-- Page Title & Draft Header -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] mb-1">
+          <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? '🖼️ Create Photo Frame Order' : '📋 Create Commercial Print Order' %>
+        </h1>
+        <p class="text-xs text-[#747686] dark:text-[#8E90A0] mb-0">
+          Configure job specifications, verify live substrate stock, and record customer billing.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-medium bg-gray-100 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7] border border-[#C4C5D7]/50 dark:border-[#434655]/60">
+          <span class="material-symbols-outlined text-[14px]">receipt</span>
+          <span>Draft Job Intake</span>
+        </span>
       </div>
     </div>
 
-    <style>
-      .order-type-card {
-        border: 1.5px solid var(--serene-border);
-        background: var(--serene-surface);
-        border-radius: var(--serene-radius-lg);
-        padding: 14px 16px;
-        display: block;
-        cursor: pointer;
-        transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        text-decoration: none;
-        color: var(--serene-text-main);
-        position: relative;
-        text-align: left;
-        outline: none;
-        width: 100%;
-      }
-      .order-type-card:hover {
-        border-color: #cbd5e1;
-        background: #f8fafc;
-        transform: translateY(-1px);
-      }
-      .order-type-card.active#btnOrderTypeGeneral {
-        border-color: #2563eb;
-        background: #eff6ff;
-        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
-      }
-      .order-type-card.active#btnOrderTypeFrame {
-        border-color: #d97706;
-        background: #fffbeb;
-        box-shadow: 0 2px 8px rgba(217, 119, 6, 0.1);
-      }
-      .order-type-icon-box {
-        width: 40px;
-        height: 40px;
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: all 0.2s ease;
-      }
-      .order-type-radio-dot {
-        width: 18px;
-        height: 18px;
-        border-radius: 50%;
-        border: 2px solid #cbd5e1;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.2s ease;
-        flex-shrink: 0;
-      }
-      .order-type-card.active#btnOrderTypeGeneral .order-type-radio-dot {
-        border-color: #2563eb;
-        background: #2563eb;
-      }
-      .order-type-card.active#btnOrderTypeFrame .order-type-radio-dot {
-        border-color: #d97706;
-        background: #d97706;
-      }
-      .order-type-card.active .order-type-radio-dot::after {
-        content: '';
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #ffffff;
-      }
-    </style>
-
+    <!-- Main Order Intake Form -->
     <form id="newOrderForm" onsubmit="handleOrderSubmit(event)">
-      <!-- 0. Primary Order Type Banner Card -->
-      <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
-        <!-- Dedicated Photo Frame Studio Workspace Card -->
-        <div class="serene-card mb-4 border-warning shadow-xs" id="orderTypeSelectorCard">
-          <div class="serene-card-header d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#fffbeb;">
-            <div class="d-flex align-items-center gap-2">
-              <span class="p-2 rounded-2 bg-warning text-dark d-inline-flex align-items-center justify-content-center">
-                <i class="bi bi-image fs-5"></i>
-              </span>
-              <div>
-                <h3 class="serene-card-title mb-0 fs-6 fw-bold text-dark">🖼️ Photo Frames Studio Order</h3>
-                <div class="text-muted small" style="font-size: 0.76rem;">
-                  Dedicated studio workspace for custom wooden frames, portrait glass prints, canvas framing, and custom mounts.
-                </div>
-              </div>
+      
+      <!-- Hidden Order Type Input -->
+      <input type="hidden" name="orderType" id="orderTypeHiddenInput" value="<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'PHOTO_FRAME' : 'GENERAL_PRINT' %>">
+
+      <!-- 2-Column Responsive Layout -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+        <!-- Left Column: Customer & Specifications (7 Cols) -->
+        <div class="xl:col-span-7 flex flex-col gap-6">
+
+          <!-- 1. Order Category Segmented Switcher -->
+          <div class="p-4 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Order Category</span>
+              <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Workspace isolation active</span>
             </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">
-                <i class="bi bi-shield-lock me-1"></i> Studio Workspace Active
-              </span>
-              <a href="/orders/new" class="btn btn-sm btn-outline-primary shadow-xs" title="Switch to General Commercial Printing">
-                <i class="bi bi-printer me-1"></i> Switch to Print Order &rarr;
+
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-lg bg-gray-100 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60">
+              <a href="/orders/new" class="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-bold transition-all text-decoration-none <%= (typeof initialType === 'undefined' || initialType !== 'frame') ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] shadow-sm' : 'text-[#747686] dark:text-[#8E90A0] hover:text-[#0B1C30] dark:hover:text-white' %>">
+                <span class="material-symbols-outlined text-[18px]">description</span>
+                <span>Commercial Print Job</span>
+              </a>
+
+              <a href="/orders/new?type=frame" class="inline-flex items-center justify-center gap-2 py-2 px-3 rounded-md text-xs font-bold transition-all text-decoration-none <%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'bg-amber-500 text-slate-900 shadow-sm' : 'text-[#747686] dark:text-[#8E90A0] hover:text-[#0B1C30] dark:hover:text-white' %>">
+                <span class="material-symbols-outlined text-[18px]">filter_frames</span>
+                <span>Photo Frames Studio</span>
               </a>
             </div>
           </div>
-          <input type="hidden" name="orderType" id="orderTypeHiddenInput" value="PHOTO_FRAME">
-        </div>
-      <% } else { %>
-        <!-- Dedicated Ordinary Commercial Print Order Card -->
-        <div class="serene-card mb-4 border-primary shadow-xs" id="orderTypeSelectorCard">
-          <div class="serene-card-header d-flex flex-wrap align-items-center justify-content-between gap-2" style="background:#eff6ff;">
-            <div class="d-flex align-items-center gap-2">
-              <span class="p-2 rounded-2 bg-primary text-white d-inline-flex align-items-center justify-content-center">
-                <i class="bi bi-printer fs-5"></i>
-              </span>
-              <div>
-                <h3 class="serene-card-title mb-0 fs-6 fw-bold text-dark">📋 Commercial & General Printing Order</h3>
-                <div class="text-muted small" style="font-size: 0.76rem;">
-                  Direct print queue for documents, flyers, business cards, brochures, banners, and books. (Photo frame orders isolated to Photo Frames Studio)
-                </div>
-              </div>
-            </div>
-            <div class="d-flex align-items-center gap-2">
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle">
-                <i class="bi bi-shield-check me-1"></i> Print Orders Workspace
-              </span>
-              <a href="/orders/new?type=frame" class="btn btn-sm btn-outline-warning text-dark shadow-xs" title="Need photo framing? Go to Photo Frames Studio">
-                <i class="bi bi-image me-1"></i> Photo Frames Studio &rarr;
-              </a>
-            </div>
-          </div>
-          <input type="hidden" name="orderType" id="orderTypeHiddenInput" value="GENERAL_PRINT">
-        </div>
-      <% } %>
 
-      <div class="row g-4">
-        <!-- Left: Customer Intake & Job Specifications (7 cols) -->
-        <div class="col-lg-7">
-          <!-- Customer Selection Card -->
-          <div class="serene-card mb-4">
-            <div class="serene-card-header d-flex align-items-center justify-content-between">
-              <h3 class="serene-card-title"><i class="bi bi-person me-2 text-muted"></i> Customer Information</h3>
-              <span class="small text-muted">Who placed this order?</span>
+          <!-- 2. Customer Information Card -->
+          <div class="p-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">person</span>
+                <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Customer Information</h2>
+              </div>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Who placed this order?</span>
             </div>
 
-            <div class="serene-card-body">
-              <!-- Redesigned Customer Selection Buttons / Cards -->
-              <div class="customer-mode-selector mb-3">
-                <button type="button" 
-                        class="customer-mode-card <%= customers.length === 0 ? 'disabled' : 'active' %>" 
-                        id="btnModeExisting" 
-                        onclick="toggleCustomerMode('existing')" 
-                        <%= customers.length === 0 ? 'disabled' : '' %>>
-                  <div class="d-flex align-items-center gap-2">
-                    <div class="mode-icon-box">
-                      <i class="bi bi-person-check-fill"></i>
-                    </div>
-                    <div>
-                      <div class="mode-title">Existing Customer</div>
-                      <div class="mode-sub">From directory (<%= customers.length %>)</div>
-                    </div>
-                  </div>
-                  <div class="mode-radio-dot"></div>
-                </button>
+            <!-- Customer Mode Switcher Pills -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" id="btnModeExisting" onclick="toggleCustomerMode('existing')" class="py-2.5 px-3 rounded-lg border text-xs font-bold flex flex-col items-center justify-center text-center gap-1 transition-all <%= customers.length === 0 ? 'opacity-50 cursor-not-allowed border-gray-200 dark:border-gray-800' : 'border-[#0037B0] dark:border-[#B7C4FF] bg-blue-50/60 dark:bg-blue-950/40 text-[#0037B0] dark:text-[#B7C4FF]' %>">
+                <span class="material-symbols-outlined text-[20px]">person_check</span>
+                <span>Existing Customer</span>
+                <span class="text-[10px] font-normal opacity-80">(<%= customers.length %> in dir)</span>
+              </button>
 
-                <button type="button" 
-                        class="customer-mode-card <%= customers.length === 0 ? 'active' : '' %>" 
-                        id="btnModeNew" 
-                        onclick="toggleCustomerMode('new')">
-                  <div class="d-flex align-items-center gap-2">
-                    <div class="mode-icon-box mode-icon-new">
-                      <i class="bi bi-person-plus-fill"></i>
-                    </div>
-                    <div>
-                      <div class="mode-title">+ New Customer</div>
-                      <div class="mode-sub">Auto-creates account</div>
-                    </div>
-                  </div>
-                  <div class="mode-radio-dot"></div>
-                </button>
+              <button type="button" id="btnModeNew" onclick="toggleCustomerMode('new')" class="py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#434655]/60 text-xs font-bold flex flex-col items-center justify-center text-center gap-1 transition-all hover:border-[#0037B0] dark:hover:border-[#B7C4FF] text-[#434655] dark:text-[#C4C5D7]">
+                <span class="material-symbols-outlined text-[20px]">person_add</span>
+                <span>+ New Customer</span>
+                <span class="text-[10px] font-normal opacity-80">Auto-create profile</span>
+              </button>
 
-                <button type="button" 
-                        class="customer-mode-card" 
-                        id="btnModeWalkin" 
-                        onclick="toggleCustomerMode('walkin')">
-                  <div class="d-flex align-items-center gap-2">
-                    <div class="mode-icon-box" style="background:#f1f5f9; color:#475569;">
-                      <i class="bi bi-person-dash"></i>
-                    </div>
-                    <div>
-                      <div class="mode-title">Walk-in Order</div>
-                      <div class="mode-sub">No profile required</div>
-                    </div>
-                  </div>
-                  <div class="mode-radio-dot"></div>
-                </button>
-              </div>
-
-              <!-- Mode 0: Walk-in Customer Info Banner -->
-              <div id="walkinCustomerSection" class="d-none">
-                <div class="alert alert-light border small text-muted mb-0 d-flex align-items-center gap-2 p-3 rounded-3" style="background:#f8fafc;">
-                  <i class="bi bi-check-circle-fill text-success fs-5"></i>
-                  <div>
-                    <strong class="text-dark d-block">Direct Walk-in Order</strong>
-                    <span>Order will be recorded directly without linking or requiring a customer profile.</span>
-                  </div>
-                </div>
-              </div>
-              <!-- Mode 1: Existing Customer Dropdown -->
-              <div id="existingCustomerSection" class="<%= customers.length === 0 ? 'd-none' : '' %>">
-                <label class="form-label">Select Registered Customer *</label>
-                <select name="customerId" id="existingCustomerSelect" class="form-select" onchange="onExistingCustomerSelect(this)" <%= customers.length === 0 ? '' : 'required' %>>
-                  <option value="">-- Choose Customer from Directory --</option>
-                  <% customers.forEach(c => { %>
-                    <option value="<%= c.id %>" data-phone="<%= c.phone %>" data-company="<%= c.companyName || '' %>">
-                      <%= c.name %> &bull; <%= c.phone %> <%= c.companyName ? `(${c.companyName})` : '' %> (<%= c.customerCode %>)
-                    </option>
-                  <% }) %>
-                </select>
-                <div class="form-text small text-muted mt-2">
-                  Can't find the customer? Click <strong>"+ New Customer"</strong> above to enter their details right now.
-                </div>
-              </div>
-
-              <!-- Mode 2: New Customer Form (Auto-created) -->
-              <div id="newCustomerSection" class="<%= customers.length === 0 ? '' : 'd-none' %>">
-                <div class="alert alert-light border small text-muted mb-3 py-2 px-3 rounded-2">
-                  <i class="bi bi-info-circle text-primary me-1"></i> A new customer account will be created automatically with these details.
-                </div>
-
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <label class="form-label">Customer Name *</label>
-                    <input type="text" name="newCustomerName" id="newCustomerName" class="form-control" placeholder="Full Name / Contact Person">
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label">Phone Number *</label>
-                    <input type="tel" name="newCustomerPhone" id="newCustomerPhone" class="form-control" placeholder="0771234567" pattern="0[0-9]{9}" maxlength="10" minlength="10" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
-                  </div>
-                </div>
-
-                <div class="row g-3 mb-3">
-                  <div class="col-md-6">
-                    <label class="form-label">Company / Business Name (Optional)</label>
-                    <input type="text" name="newCustomerCompany" class="form-control" placeholder="Company or brand name">
-                  </div>
-                  <div class="col-md-6">
-                    <label class="form-label">Email Address (Optional)</label>
-                    <input type="email" name="newCustomerEmail" class="form-control" placeholder="client@domain.com">
-                  </div>
-                </div>
-
-                <div>
-                  <label class="form-label">Address / Location (Optional)</label>
-                  <input type="text" name="newCustomerAddress" class="form-control" placeholder="Street, City">
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Job Specifications Card -->
-          <div class="serene-card">
-            <div class="serene-card-header">
-              <h3 class="serene-card-title"><i class="bi bi-sliders me-2 text-muted"></i> Job & Print Specifications</h3>
-            </div>
-            <div class="serene-card-body">
-              <div class="mb-3">
-                <label class="form-label">Job Title / Item Description *</label>
-                <input type="text" name="jobTitle" id="jobTitleInput" class="form-control" placeholder="<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'e.g. 8x10 Wooden Portrait Frame with Glossy Print' : 'e.g. 40x A4 Color Reports, 500x Business Cards' %>" required>
-              </div>
-
-              <!-- Material / Substrate Selector -->
-              <div class="mb-3 p-3 rounded-2" style="background:#fafbfc; border: 1px solid var(--serene-border-subtle);">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label class="form-label fw-semibold mb-0 small text-dark">
-                    <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
-                      <i class="bi bi-aspect-ratio me-1 text-warning"></i> Photo Frame Size & Material
-                    <% } else { %>
-                      <i class="bi bi-layers-half me-1 text-primary"></i> Printing Material / Paper Substrate
-                    <% } %>
-                  </label>
-                  <span class="badge bg-light text-muted border small" style="font-size: 0.7rem;">Live Stock & Prices</span>
-                </div>
-
-                <%
-                  const isQuickSellMat = (item) => {
-                    if (!item || !item.name) return false;
-                    const n = item.name.toLowerCase().trim();
-                    const c = (item.code || '').toLowerCase().trim();
-                    return (
-                      c === 'stk-a4-bw' || c === 'stk-a3-bw' || c === 'stk-a4-clr' || c === 'stk-a3-clr' || c === 'stk-a4-stk' ||
-                      n.includes('a4 black and white') || n.includes('a4 b&w') || n.includes('a4 b/w') || n === 'a4 bw' ||
-                      n.includes('a3 b&w') || n.includes('a3 black and white') || n.includes('a3 b/w') || n === 'a3 bw' ||
-                      n.includes('a4 color') || n.includes('a4 colour') ||
-                      n.includes('a3 color') || n.includes('a3 colour') ||
-                      n.includes('a4 sticker')
-                    );
-                  };
-                %>
-                <select id="stockItemSelector" name="stockItemId" class="form-select form-select-sm mb-2" onchange="onStockItemSelect(this)">
-                  <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
-                    <option value="">-- Choose Photo Frame Size --</option>
-                    <!-- Sized Items & Photo Frames -->
-                    <optgroup label="Photo Frames (Sized Dimensions)">
-                      <% stockItems.filter(i => i.category === 'Photo Frames' || i.width || i.sizeLabel).forEach(item => { %>
-                        <option value="<%= item.id %>" 
-                          data-name="<%= item.name %>"
-                          data-category="<%= item.category %>"
-                          data-width="<%= item.width || '' %>"
-                          data-length="<%= item.length || '' %>"
-                          data-unit="<%= item.dimensionUnit || 'inches' %>"
-                          data-sizelabel="<%= item.sizeLabel || '' %>"
-                          data-price="<%= item.sellingPrice || item.unitCost || 0 %>"
-                          data-stock="<%= item.currentStock %>">
-                          <%= item.name %> &bull; Size: <%= item.sizeLabel || (item.width && item.length ? `${item.width}" x ${item.length}"` : 'Standard') %> &bull; Rs. <%= parseFloat(item.sellingPrice || item.unitCost || 0).toFixed(2) %> (<%= item.currentStock %> in stock)
-                        </option>
-                      <% }) %>
-                    </optgroup>
-                    <option value="CUSTOM_FRAME">+ Custom Frame Size (Enter Width x Length)...</option>
-                  <% } else { %>
-                    <option value="">-- Choose Printing Paper / Material --</option>
-                    <!-- Paper Substrates & Printing Materials Only (NO Photo Frames) (NO Fast Quick-Sell Papers) -->
-                    <optgroup label="Paper / Substrates & Printing Materials">
-                      <% stockItems.filter(i => i.category !== 'Photo Frames' && !i.width && !i.sizeLabel && !isQuickSellMat(i)).forEach(item => { %>
-                        <option value="<%= item.id %>"
-                          data-name="<%= item.name %>"
-                          data-category="<%= item.category %>"
-                          data-unit="<%= item.unit %>"
-                          data-price="<%= item.sellingPrice || item.unitCost || 0 %>"
-                          data-stock="<%= item.currentStock %>">
-                          <%= item.name %> &bull; Rs. <%= parseFloat(item.sellingPrice || item.unitCost || 0).toFixed(2) %> (<%= item.currentStock %> <%= item.unit %> in stock)
-                        </option>
-                      <% }) %>
-                    </optgroup>
-                  <% } %>
-                </select>
-
-                <!-- Inventory Auto-Deduction Notice (Office Use) -->
-                <div id="stockReductionNotice" class="alert alert-info py-2 px-3 small mb-2 d-none d-flex align-items-center gap-2" style="font-size: 0.78rem; background: #eff6ff; border-color: #bfdbfe; color: #1e40af;">
-                  <i class="bi bi-box-arrow-down fs-6 flex-shrink-0"></i>
-                  <span id="stockReductionNoticeText">Selected sheets will automatically reduce from inventory and be recorded as <strong>Office Use</strong>.</span>
-                </div>
-
-                <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
-                  <!-- Custom Photo Frame Dimensions (Studio only) -->
-                  <div id="customFrameDimsRow" class="row g-2 mt-1 mb-2 d-none">
-                    <div class="col-4">
-                      <label class="form-label small text-muted">Width (in)</label>
-                      <input type="number" id="customFrameWidth" class="form-control form-control-sm" placeholder="e.g. 12" step="any" min="1" oninput="onCustomDimensionsChange()">
-                    </div>
-                    <div class="col-4">
-                      <label class="form-label small text-muted">Length (in)</label>
-                      <input type="number" id="customFrameLength" class="form-control form-control-sm" placeholder="e.g. 18" step="any" min="1" oninput="onCustomDimensionsChange()">
-                    </div>
-                    <div class="col-4">
-                      <label class="form-label small text-muted">Frame Price / Unit</label>
-                      <input type="number" id="customFramePrice" class="form-control form-control-sm" placeholder="Rs. 0.00" step="any" min="0" oninput="onCustomDimensionsChange()">
-                    </div>
-                  </div>
-                <% } %>
-
-                <div class="row g-2">
-                  <div class="col-md-7">
-                    <label class="form-label small text-muted"><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Frame Material Name' : 'Paper Substrate / Material Name' %></label>
-                    <input type="text" name="paperMaterial" id="paperMaterialField" list="stockPaperList" class="form-control form-control-sm" placeholder="<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'e.g. 8x10 Wooden Teak Frame with Glass' : 'e.g. 230 GSM Art Board / 100 GSM Bond Paper' %>">
-                    <datalist id="stockPaperList">
-                      <% stockItems.filter(i => (typeof initialType !== 'undefined' && initialType === 'frame') ? (i.category === 'Photo Frames' || i.width) : (i.category !== 'Photo Frames' && !i.width && !isQuickSellMat(i))).forEach(item => { %>
-                        <option value="<%= item.name %> <%= item.sizeLabel ? `(${item.sizeLabel})` : '' %>">
-                      <% }) %>
-                    </datalist>
-                  </div>
-                  <div class="col-md-5">
-                    <label class="form-label small text-muted"><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Frame Quantity *' : 'Print Quantity (Sheets / Units) *' %></label>
-                    <input type="number" name="quantity" id="orderQuantity" class="form-control form-control-sm" value="1" min="1" oninput="onQuantityChange()" required>
-                  </div>
-                </div>
-
-                <!-- Manual Misprint / Wastage Deduction Field -->
-                <div class="mt-2 p-2 rounded border" style="background: #faf5ff; border-color: #e9d5ff !important;">
-                  <div class="d-flex align-items-center justify-content-between mb-1">
-                    <label class="form-label small fw-semibold text-dark mb-0">
-                      <i class="bi bi-trash2 text-secondary me-1"></i> Manual Test / Misprinted Sheets (Optional Wastage)
-                    </label>
-                    <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle small" style="font-size: 0.68rem;">Manual Material Removal</span>
-                  </div>
-                  <div class="row g-2 align-items-center">
-                    <div class="col-sm-4">
-                      <div class="input-group input-group-sm">
-                        <input type="number" name="wastageQty" id="orderWastageQty" class="form-control form-control-sm" value="0" min="0" placeholder="0">
-                        <span class="input-group-text">Sheets</span>
-                      </div>
-                    </div>
-                    <div class="col-sm-8 text-muted" style="font-size: 0.73rem; line-height: 1.3;">
-                      If sheets are not printed well or spoiled during setup, enter quantity here to manually remove them from inventory as wastage.
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label">Specifications (Sides, Colors, Frame Finish)</label>
-                <textarea name="specifications" id="specificationsField" class="form-control" rows="3" style="resize: none;" placeholder="e.g. 8x10 inch Wooden Photo Frame with Glass & Matte Photo Print"></textarea>
-              </div>
-
-              <div class="row g-3">
-                <div class="col-md-6">
-                  <label class="form-label">Order Date</label>
-                  <input type="date" name="orderDate" class="form-control" value="<%= todayDate() %>">
-                </div>
-                <div class="col-md-6">
-                  <label class="form-label">Due Date for Collection</label>
-                  <input type="date" name="dueDate" id="dueDateField" class="form-control">
-                </div>
-              </div>
-
-              <div class="mt-3">
-                <label class="form-label">Internal Production Notes (Optional)</label>
-                <input type="text" name="notes" class="form-control" placeholder="Special client instructions, artwork file location">
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right: Pricing & Confirmation (5 cols) -->
-        <div class="col-lg-5">
-          <div class="serene-card sticky-lg-top" style="top: 80px;">
-            <div class="serene-card-header">
-              <h3 class="serene-card-title">Billing, Discount & Balance</h3>
-            </div>
-            <div class="serene-card-body">
-              <!-- Subtotal -->
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Subtotal Amount (<%= currencySymbol %>) *</label>
-                <input type="number" name="subtotal" id="subtotalInput" class="form-control fs-5 fw-bold" placeholder="0.00" step="any" min="0" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()" required>
-              </div>
-
-              <!-- Manual Discount Input -->
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <label class="form-label fw-semibold mb-0 text-primary">
-                    <i class="bi bi-tag-fill me-1"></i> Manual Discount (<%= currencySymbol %>)
-                  </label>
-                  <span class="badge bg-light text-muted border small" style="font-size: 0.7rem;">Input Manual</span>
-                </div>
-                <input type="number" name="discount" id="discountInput" class="form-control" placeholder="0.00" step="any" min="0" value="0.00" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()">
-                <div class="form-text small text-muted" style="font-size: 0.72rem;">Type manual discount to subtract from subtotal.</div>
-              </div>
-
-              <!-- Total Net Amount -->
-              <div class="mb-3">
-                <label class="form-label fw-semibold">Net Total Job Price (<%= currencySymbol %>) *</label>
-                <input type="number" name="totalAmount" id="totalAmountInput" class="form-control fs-5 fw-bold bg-light" placeholder="0.00" step="any" min="0" readonly required>
-              </div>
-
-              <!-- Given Amount / Advance Paid -->
-              <div class="mb-3">
-                <label class="form-label fw-semibold text-success">
-                  <i class="bi bi-cash-stack me-1"></i> Given Amount / Advance Paid (<%= currencySymbol %>)
-                </label>
-                <input type="number" name="advancePaid" id="advancePaidInput" class="form-control text-success fw-bold fs-6" placeholder="0.00" step="any" min="0" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()">
-              </div>
-
-              <!-- Live Balance Slip Card -->
-              <div class="p-3 mb-4 rounded-2" style="background:#fafbfc; border:1px solid var(--serene-border-subtle);">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span class="text-muted small">Subtotal:</span>
-                  <span class="fw-semibold tabular-nums text-dark" id="calcSubtotal">Rs. 0.00</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mb-1 text-primary">
-                  <span class="small">Manual Discount:</span>
-                  <span class="fw-semibold tabular-nums" id="calcDiscount">-Rs. 0.00</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                  <span class="text-muted small">Net Total:</span>
-                  <span class="fw-bold tabular-nums text-dark" id="calcTotal">Rs. 0.00</span>
-                </div>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="text-success small">Given Amount:</span>
-                  <span class="fw-semibold tabular-nums text-success" id="calcAdvance">Rs. 0.00</span>
-                </div>
-                <hr class="my-2">
-                <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-bold text-danger">Yet to Give (Balance Due):</span>
-                  <span class="fs-5 fw-bold tabular-nums text-danger" id="calcBalance">Rs. 0.00</span>
-                </div>
-              </div>
-
-              <div class="mb-4">
-                <label class="form-label">Initial Status</label>
-                <select name="status" class="form-select">
-                  <option value="RECEIVED" selected>Received (Pending Design / Pre-press)</option>
-                  <option value="PRINTING">Printing (Direct to Press)</option>
-                  <option value="READY">Ready for Collection</option>
-                </select>
-              </div>
-
-              <button type="submit" class="btn btn-serene-primary w-100 py-2 justify-content-center shadow-xs">
-                <i class="bi bi-check2-circle"></i> Save & Record Order
+              <button type="button" id="btnModeWalkin" onclick="toggleCustomerMode('walkin')" class="py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#434655]/60 text-xs font-bold flex flex-col items-center justify-center text-center gap-1 transition-all hover:border-[#0037B0] dark:hover:border-[#B7C4FF] text-[#434655] dark:text-[#C4C5D7]">
+                <span class="material-symbols-outlined text-[20px]">directions_walk</span>
+                <span>Walk-in Order</span>
+                <span class="text-[10px] font-normal opacity-80">No account required</span>
               </button>
             </div>
+
+            <!-- Walk-in Notice -->
+            <div id="walkinCustomerSection" class="hidden">
+              <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center gap-2.5 text-xs text-[#434655] dark:text-[#C4C5D7]">
+                <span class="material-symbols-outlined text-[20px] text-[#006C4A] dark:text-[#68DBA9]">check_circle</span>
+                <div>
+                  <strong class="text-[#0B1C30] dark:text-[#D3E4FE] block">Direct Walk-in Order</strong>
+                  <span>Order will be recorded directly without linking or requiring a customer profile.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Existing Customer Select -->
+            <div id="existingCustomerSection" class="<%= customers.length === 0 ? 'hidden' : '' %> flex flex-col gap-1.5">
+              <label for="existingCustomerSelect" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                Select Registered Customer <span class="text-red-500">*</span>
+              </label>
+              <select name="customerId" id="existingCustomerSelect" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] focus:border-[#0037B0] dark:focus:border-[#B7C4FF] focus:ring-0" <%= customers.length === 0 ? '' : 'required' %>>
+                <option value="">-- Choose Customer from Directory --</option>
+                <% customers.forEach(c => { %>
+                  <option value="<%= c.id %>">
+                    <%= c.name %> • <%= c.phone %> <%= c.companyName ? `(${c.companyName})` : '' %> (<%= c.customerCode %>)
+                  </option>
+                <% }) %>
+              </select>
+            </div>
+
+            <!-- New Customer Form Fields -->
+            <div id="newCustomerSection" class="<%= customers.length === 0 ? '' : 'hidden' %> flex flex-col gap-3">
+              <div class="p-2.5 rounded-md bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200/60 dark:border-blue-900/40 text-xs text-[#0037B0] dark:text-[#B7C4FF] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">info</span>
+                <span>A new customer profile will be auto-created and linked to this order.</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label for="newCustomerName" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Full Name <span class="text-red-500">*</span></label>
+                  <input type="text" name="newCustomerName" id="newCustomerName" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686]" placeholder="Client Name">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label for="newCustomerPhone" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Phone Number (10 digits) <span class="text-red-500">*</span></label>
+                  <input type="tel" name="newCustomerPhone" id="newCustomerPhone" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] font-mono placeholder:text-[#747686]" placeholder="0771234567" pattern="0[0-9]{9}" maxlength="10" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="flex flex-col gap-1">
+                  <label class="text-xs font-medium text-[#747686] dark:text-[#8E90A0]">Company (Optional)</label>
+                  <input type="text" name="newCustomerCompany" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686]" placeholder="Company / Brand">
+                </div>
+                <div class="flex flex-col gap-1">
+                  <label class="text-xs font-medium text-[#747686] dark:text-[#8E90A0]">Email (Optional)</label>
+                  <input type="email" name="newCustomerEmail" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686]" placeholder="client@email.com">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-[#747686] dark:text-[#8E90A0]">Address / Delivery Location (Optional)</label>
+                <input type="text" name="newCustomerAddress" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686]" placeholder="Street address or town">
+              </div>
+            </div>
+
           </div>
+
+          <!-- 3. Job & Print Specifications Card -->
+          <div class="p-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">tune</span>
+                <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Job &amp; Material Specifications</h2>
+              </div>
+              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Stock depletion active</span>
+            </div>
+
+            <!-- Job Title -->
+            <div class="flex flex-col gap-1">
+              <label for="jobTitleInput" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                Job Title / Description <span class="text-red-500">*</span>
+              </label>
+              <input type="text" name="jobTitle" id="jobTitleInput" class="w-full py-2.5 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] focus:border-[#0037B0] dark:focus:border-[#B7C4FF]" placeholder="<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'e.g. 8x10 Wooden Portrait Frame with Glossy Print' : 'e.g. 500x Business Cards, 40x A4 Color Booklets' %>" required>
+            </div>
+
+            <!-- Material / Substrate Selector Box -->
+            <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#102034]/70 border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <label class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE] flex items-center gap-1.5 mb-0">
+                  <span class="material-symbols-outlined text-[16px] text-[#0037B0] dark:text-[#B7C4FF]">inventory_2</span>
+                  <span><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Photo Frame Material & Dimensions' : 'Paper Substrate / Print Material' %></span>
+                </label>
+                <span class="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950/60 text-[#0037B0] dark:text-[#B7C4FF]">
+                  Live Inventory Linked
+                </span>
+              </div>
+
+              <%
+                const isQuickSellMat = (item) => {
+                  if (!item || !item.name) return false;
+                  const n = item.name.toLowerCase().trim();
+                  const c = (item.code || '').toLowerCase().trim();
+                  return (
+                    c === 'stk-a4-bw' || c === 'stk-a3-bw' || c === 'stk-a4-clr' || c === 'stk-a3-clr' || c === 'stk-a4-stk' ||
+                    n.includes('a4 black and white') || n.includes('a4 b&w') || n.includes('a4 b/w') || n === 'a4 bw' ||
+                    n.includes('a3 b&w') || n.includes('a3 black and white') || n.includes('a3 b/w') || n === 'a3 bw' ||
+                    n.includes('a4 color') || n.includes('a4 colour') ||
+                    n.includes('a3 color') || n.includes('a3 colour') ||
+                    n.includes('a4 sticker')
+                  );
+                };
+              %>
+
+              <select id="stockItemSelector" name="stockItemId" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" onchange="onStockItemSelect(this)">
+                <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
+                  <option value="">-- Choose Photo Frame Preset --</option>
+                  <optgroup label="Photo Frames (Sized Dimensions)">
+                    <% stockItems.filter(i => i.category === 'Photo Frames' || i.width || i.sizeLabel).forEach(item => { %>
+                      <option value="<%= item.id %>" 
+                        data-name="<%= item.name %>"
+                        data-category="<%= item.category %>"
+                        data-width="<%= item.width || '' %>"
+                        data-length="<%= item.length || '' %>"
+                        data-unit="<%= item.dimensionUnit || 'inches' %>"
+                        data-sizelabel="<%= item.sizeLabel || '' %>"
+                        data-price="<%= item.sellingPrice || item.unitCost || 0 %>"
+                        data-stock="<%= item.currentStock %>">
+                        <%= item.name %> • Size: <%= item.sizeLabel || (item.width && item.length ? `${item.width}" x ${item.length}"` : 'Standard') %> • Rs. <%= parseFloat(item.sellingPrice || item.unitCost || 0).toFixed(2) %> (<%= item.currentStock %> in stock)
+                      </option>
+                    <% }) %>
+                  </optgroup>
+                  <option value="CUSTOM_FRAME">+ Custom Frame Size (Enter Custom Width x Length)...</option>
+                <% } else { %>
+                  <option value="">-- Choose Printing Paper / Material --</option>
+                  <optgroup label="Paper / Substrates & Printing Materials">
+                    <% stockItems.filter(i => i.category !== 'Photo Frames' && !i.width && !i.sizeLabel && !isQuickSellMat(i)).forEach(item => { %>
+                      <option value="<%= item.id %>"
+                        data-name="<%= item.name %>"
+                        data-category="<%= item.category %>"
+                        data-unit="<%= item.unit %>"
+                        data-price="<%= item.sellingPrice || item.unitCost || 0 %>"
+                        data-stock="<%= item.currentStock %>">
+                        <%= item.name %> • Rs. <%= parseFloat(item.sellingPrice || item.unitCost || 0).toFixed(2) %> (<%= item.currentStock %> <%= item.unit %> in stock)
+                      </option>
+                    <% }) %>
+                  </optgroup>
+                <% } %>
+              </select>
+
+              <!-- Auto-Reduction Warning Banner -->
+              <div id="stockReductionNotice" class="hidden p-2.5 rounded-md bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900/60 text-xs text-blue-900 dark:text-blue-200 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF] shrink-0">inventory</span>
+                <span id="stockReductionNoticeText">Selected sheets will automatically reduce from inventory and be recorded as <strong>Office Use</strong>.</span>
+              </div>
+
+              <% if (typeof initialType !== 'undefined' && initialType === 'frame') { %>
+                <!-- Custom Frame Dimensions Row (Studio only) -->
+                <div id="customFrameDimsRow" class="hidden grid grid-cols-3 gap-2 pt-1">
+                  <div>
+                    <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Width (in)</label>
+                    <input type="number" id="customFrameWidth" class="w-full py-1.5 px-2 rounded bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="e.g. 12" step="any" min="1" oninput="onCustomDimensionsChange()">
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Length (in)</label>
+                    <input type="number" id="customFrameLength" class="w-full py-1.5 px-2 rounded bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="e.g. 18" step="any" min="1" oninput="onCustomDimensionsChange()">
+                  </div>
+                  <div>
+                    <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Unit Rate (<%= currencySymbol %>)</label>
+                    <input type="number" id="customFramePrice" class="w-full py-1.5 px-2 rounded bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="0.00" step="any" min="0" oninput="onCustomDimensionsChange()">
+                  </div>
+                </div>
+              <% } %>
+
+              <!-- Material Display Name & Quantity -->
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+                <div class="sm:col-span-8 flex flex-col gap-1">
+                  <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]"><%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'Frame Material Name' : 'Paper Substrate / Material Name' %></label>
+                  <input type="text" name="paperMaterial" id="paperMaterialField" list="stockPaperList" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" placeholder="<%= (typeof initialType !== 'undefined' && initialType === 'frame') ? 'e.g. 8x10 Wooden Teak Frame' : 'e.g. 300 GSM Art Card Matte' %>">
+                  <datalist id="stockPaperList">
+                    <% stockItems.filter(i => (typeof initialType !== 'undefined' && initialType === 'frame') ? (i.category === 'Photo Frames' || i.width) : (i.category !== 'Photo Frames' && !i.width && !isQuickSellMat(i))).forEach(item => { %>
+                      <option value="<%= item.name %> <%= item.sizeLabel ? `(${item.sizeLabel})` : '' %>">
+                    <% }) %>
+                  </datalist>
+                </div>
+
+                <div class="sm:col-span-4 flex flex-col gap-1">
+                  <label class="text-[11px] font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Quantity <span class="text-red-500">*</span></label>
+                  <input type="number" name="quantity" id="orderQuantity" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs font-mono font-bold text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" value="1" min="1" oninput="onQuantityChange()" required>
+                </div>
+              </div>
+
+              <!-- Manual Misprint / Wastage Box -->
+              <div class="p-3 rounded-md bg-amber-50/60 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-2">
+                  <span class="material-symbols-outlined text-[18px] text-amber-600 dark:text-amber-400 shrink-0 mt-0.5">delete_sweep</span>
+                  <div>
+                    <span class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE] block">Misprint / Setup Wastage (Optional)</span>
+                    <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Sheets ruined during test run to deduct from inventory</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0">
+                  <input type="number" name="wastageQty" id="orderWastageQty" class="w-20 py-1 px-2 rounded bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs font-mono text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" value="0" min="0" placeholder="0">
+                  <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Sheets</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Specifications & Finishing -->
+            <div class="flex flex-col gap-1">
+              <label for="specificationsField" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Specifications (Colors, Lamination, Framing Finish)</label>
+              <textarea name="specifications" id="specificationsField" rows="2" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] focus:border-[#0037B0] dark:focus:border-[#B7C4FF]" placeholder="e.g. Double-sided CMYK, Matte Lamination, 3mm bleed trim"></textarea>
+            </div>
+
+            <!-- Production Scheduling (Dates) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="flex flex-col gap-1">
+                <label class="text-xs font-medium text-[#747686] dark:text-[#8E90A0]">Order Intake Date</label>
+                <input type="date" name="orderDate" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]" value="<%= todayDate() %>">
+              </div>
+
+              <div class="flex flex-col gap-1">
+                <label for="dueDateField" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Due Date for Collection</label>
+                <input type="date" name="dueDate" id="dueDateField" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]">
+              </div>
+            </div>
+
+            <!-- Internal Notes -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-medium text-[#747686] dark:text-[#8E90A0]">Internal Production Notes (Optional)</label>
+              <input type="text" name="notes" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686]" placeholder="Artwork file location, special client instructions">
+            </div>
+
+          </div>
+
         </div>
+
+        <!-- Right Column: Financial Breakdown & Billing (5 Cols) -->
+        <div class="xl:col-span-5 flex flex-col gap-6 sticky top-20">
+
+          <div class="p-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-4">
+            <div class="flex items-center gap-2 border-b border-[#C4C5D7]/30 dark:border-[#434655]/50 pb-3">
+              <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">receipt_long</span>
+              <h2 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Financial Breakdown &amp; Billing</h2>
+            </div>
+
+            <!-- Subtotal Input -->
+            <div class="flex flex-col gap-1">
+              <label for="subtotalInput" class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                Subtotal Amount (<%= currencySymbol %>) <span class="text-red-500">*</span>
+              </label>
+              <input type="number" name="subtotal" id="subtotalInput" class="w-full py-2.5 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-sm font-mono font-bold text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" placeholder="0.00" step="any" min="0" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()" required>
+            </div>
+
+            <!-- Manual Discount Input -->
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <label for="discountInput" class="text-xs font-bold text-[#0037B0] dark:text-[#B7C4FF] flex items-center gap-1 mb-0">
+                  <span class="material-symbols-outlined text-[15px]">sell</span>
+                  <span>Manual Discount (<%= currencySymbol %>)</span>
+                </label>
+                <span class="text-[10px] text-[#747686] dark:text-[#8E90A0]">Subtracted from subtotal</span>
+              </div>
+              <input type="number" name="discount" id="discountInput" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs font-mono text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" placeholder="0.00" step="any" min="0" value="0.00" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()">
+            </div>
+
+            <!-- Net Total Job Price -->
+            <div class="p-3.5 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex flex-col gap-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Net Total Job Price</span>
+              <div class="flex items-baseline justify-between">
+                <span class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" id="calcTotal">Rs. 0.00</span>
+                <input type="hidden" name="totalAmount" id="totalAmountInput" value="0.00" required>
+              </div>
+            </div>
+
+            <!-- Given Amount / Advance Paid -->
+            <div class="flex flex-col gap-1">
+              <label for="advancePaidInput" class="text-xs font-bold text-[#006C4A] dark:text-[#68DBA9] flex items-center gap-1">
+                <span class="material-symbols-outlined text-[15px]">payments</span>
+                <span>Advance Paid / Given Amount (<%= currencySymbol %>)</span>
+              </label>
+              <input type="number" name="advancePaid" id="advancePaidInput" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-sm font-mono font-bold text-[#006C4A] dark:text-[#68DBA9] tabular-nums" placeholder="0.00" step="any" min="0" onfocus="clearIfZero(this)" onclick="clearIfZero(this)" oninput="updateBalanceCalc()">
+            </div>
+
+            <!-- Live Calculation Summary Breakdown -->
+            <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#102034]/70 border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex flex-col gap-2 text-xs">
+              <div class="flex justify-between items-center text-[#747686] dark:text-[#8E90A0]">
+                <span>Subtotal:</span>
+                <span class="font-mono font-semibold text-[#0B1C30] dark:text-[#D3E4FE]" id="calcSubtotal">Rs. 0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-[#0037B0] dark:text-[#B7C4FF]">
+                <span>Discount Applied:</span>
+                <span class="font-mono font-semibold" id="calcDiscount">-Rs. 0.00</span>
+              </div>
+              <div class="flex justify-between items-center text-[#006C4A] dark:text-[#68DBA9]">
+                <span>Advance Received:</span>
+                <span class="font-mono font-semibold" id="calcAdvance">Rs. 0.00</span>
+              </div>
+              <div class="border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 pt-2 flex justify-between items-center">
+                <span class="font-bold text-red-600 dark:text-red-400">Yet to Give (Balance Due):</span>
+                <span class="text-base font-bold font-headline text-red-600 dark:text-red-400 tabular-nums" id="calcBalance">Rs. 0.00</span>
+              </div>
+            </div>
+
+            <!-- Initial Status Selector -->
+            <div class="flex flex-col gap-1">
+              <label class="text-xs font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Initial Production Status</label>
+              <select name="status" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs text-[#0B1C30] dark:text-[#D3E4FE]">
+                <option value="RECEIVED" selected>Received (Pre-press / Design Queue)</option>
+                <option value="PRINTING">Printing (Direct to Production)</option>
+                <option value="READY">Ready for Collection</option>
+              </select>
+            </div>
+
+            <!-- Primary Action Button -->
+            <button type="submit" class="w-full py-3 px-4 rounded-lg bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] font-bold text-xs uppercase tracking-wider hover:opacity-95 transition-opacity flex items-center justify-center gap-2 shadow-sm">
+              <span class="material-symbols-outlined text-[18px]">check_circle</span>
+              <span>Save &amp; Record Order</span>
+            </button>
+
+          </div>
+
+        </div>
+
       </div>
+
     </form>
+
   </div>
+
 </main>
 
 <%- include('../partials/footer') %>
 
 <script>
 var currentMode = '<%= customers.length === 0 ? "new" : "existing" %>';
-
-function selectOrderType(type) {
-  const hiddenInput = document.getElementById('orderTypeHiddenInput');
-  const btnGeneral = document.getElementById('btnOrderTypeGeneral');
-  const btnFrame = document.getElementById('btnOrderTypeFrame');
-  const frameHintBanner = document.getElementById('photoFrameStudioHint');
-  const generalHintBanner = document.getElementById('generalPrintHint');
-  const stockSelector = document.getElementById('stockItemSelector');
-
-  hiddenInput.value = type;
-
-  if (type === 'PHOTO_FRAME') {
-    btnGeneral.classList.remove('active');
-    btnFrame.classList.add('active');
-    if (frameHintBanner) frameHintBanner.classList.remove('d-none');
-    if (generalHintBanner) generalHintBanner.classList.add('d-none');
-
-    const jobTitleInput = document.getElementById('jobTitleInput');
-    if (jobTitleInput && (!jobTitleInput.value || jobTitleInput.value.includes('Business Cards') || jobTitleInput.value.includes('Brochures'))) {
-      jobTitleInput.placeholder = "e.g. 8x10 Wooden Portrait Frame with Glossy Photo Print";
-    }
-  } else {
-    btnFrame.classList.remove('active');
-    btnGeneral.classList.add('active');
-    if (frameHintBanner) frameHintBanner.classList.add('d-none');
-    if (generalHintBanner) generalHintBanner.classList.remove('d-none');
-
-    const jobTitleInput = document.getElementById('jobTitleInput');
-    if (jobTitleInput && (!jobTitleInput.value || jobTitleInput.value.includes('Photo Frame'))) {
-      jobTitleInput.placeholder = "e.g. 500x Business Cards, 2x Custom Mugs, A4 Color Brochures";
-    }
-  }
-}
 
 function clearIfZero(input) {
   if (input.value === '0' || input.value === '0.00' || parseFloat(input.value) === 0) {
@@ -576,38 +481,45 @@ function toggleCustomerMode(mode) {
   const btnNew = document.getElementById('btnModeNew');
   const btnWalkin = document.getElementById('btnModeWalkin');
 
+  // Reset button styles
+  [btnExisting, btnNew, btnWalkin].forEach(b => {
+    if (b) {
+      b.className = 'py-2.5 px-3 rounded-lg border border-gray-200 dark:border-[#434655]/60 text-xs font-bold flex flex-col items-center justify-center text-center gap-1 transition-all text-[#434655] dark:text-[#C4C5D7] hover:border-[#0037B0] dark:hover:border-[#B7C4FF]';
+    }
+  });
+
+  const activeClass = 'py-2.5 px-3 rounded-lg border border-[#0037B0] dark:border-[#B7C4FF] bg-blue-50/60 dark:bg-blue-950/40 text-[#0037B0] dark:text-[#B7C4FF] text-xs font-bold flex flex-col items-center justify-center text-center gap-1 transition-all';
+
   if (mode === 'walkin') {
-    if (btnExisting) btnExisting.classList.remove('active');
-    if (btnNew) btnNew.classList.remove('active');
-    if (btnWalkin) btnWalkin.classList.add('active');
-    existingSec.classList.add('d-none');
-    newSec.classList.add('d-none');
-    walkinSec.classList.remove('d-none');
-    existingSelect.removeAttribute('required');
-    newName.removeAttribute('required');
-    newPhone.removeAttribute('required');
+    if (btnWalkin) btnWalkin.className = activeClass;
+    existingSec.classList.add('hidden');
+    newSec.classList.add('hidden');
+    walkinSec.classList.remove('hidden');
+    if (existingSelect) existingSelect.removeAttribute('required');
+    if (newName) newName.removeAttribute('required');
+    if (newPhone) newPhone.removeAttribute('required');
   } else if (mode === 'new') {
-    if (btnExisting) btnExisting.classList.remove('active');
-    if (btnWalkin) btnWalkin.classList.remove('active');
-    if (btnNew) btnNew.classList.add('active');
-    existingSec.classList.add('d-none');
-    walkinSec.classList.add('d-none');
-    newSec.classList.remove('d-none');
-    existingSelect.removeAttribute('required');
-    newName.setAttribute('required', 'required');
-    newPhone.setAttribute('required', 'required');
-    newName.focus();
+    if (btnNew) btnNew.className = activeClass;
+    existingSec.classList.add('hidden');
+    walkinSec.classList.add('hidden');
+    newSec.classList.remove('hidden');
+    if (existingSelect) existingSelect.removeAttribute('required');
+    if (newName) {
+      newName.setAttribute('required', 'required');
+      newName.focus();
+    }
+    if (newPhone) newPhone.setAttribute('required', 'required');
   } else {
-    if (btnNew) btnNew.classList.remove('active');
-    if (btnWalkin) btnWalkin.classList.remove('active');
-    if (btnExisting) btnExisting.classList.add('active');
-    newSec.classList.add('d-none');
-    walkinSec.classList.add('d-none');
-    existingSec.classList.remove('d-none');
-    existingSelect.setAttribute('required', 'required');
-    newName.removeAttribute('required');
-    newPhone.removeAttribute('required');
-    existingSelect.focus();
+    if (btnExisting) btnExisting.className = activeClass;
+    newSec.classList.add('hidden');
+    walkinSec.classList.add('hidden');
+    existingSec.classList.remove('hidden');
+    if (existingSelect) {
+      existingSelect.setAttribute('required', 'required');
+      existingSelect.focus();
+    }
+    if (newName) newName.removeAttribute('required');
+    if (newPhone) newPhone.removeAttribute('required');
   }
 }
 
@@ -620,19 +532,20 @@ function onStockItemSelect(selectEl) {
   const noticeText = document.getElementById('stockReductionNoticeText');
 
   if (!selectedOpt || !selectEl.value) {
-    if (customRow) customRow.classList.add('d-none');
-    if (noticeEl) noticeEl.classList.add('d-none');
+    if (customRow) customRow.classList.add('hidden');
+    if (noticeEl) noticeEl.classList.add('hidden');
     return;
   }
 
   if (selectEl.value === 'CUSTOM_FRAME') {
-    if (customRow) customRow.classList.remove('d-none');
-    if (noticeEl) noticeEl.classList.add('d-none');
-    document.getElementById('customFrameWidth').focus();
+    if (customRow) customRow.classList.remove('hidden');
+    if (noticeEl) noticeEl.classList.add('hidden');
+    const widthInput = document.getElementById('customFrameWidth');
+    if (widthInput) widthInput.focus();
     return;
   }
 
-  if (customRow) customRow.classList.add('d-none');
+  if (customRow) customRow.classList.add('hidden');
 
   const name = selectedOpt.dataset.name || '';
   const price = parseFloat(selectedOpt.dataset.price) || 0;
@@ -642,10 +555,9 @@ function onStockItemSelect(selectEl) {
   const stock = selectedOpt.dataset.stock || '0';
   const sizeLabel = selectedOpt.dataset.sizelabel || (width && length ? `${width}" x ${length}"` : '');
 
-  // Show auto-reduction notice for office use
   const qty = parseInt(document.getElementById('orderQuantity').value, 10) || 1;
   if (noticeEl && noticeText) {
-    noticeEl.classList.remove('d-none');
+    noticeEl.classList.remove('hidden');
     noticeText.innerHTML = `<strong>Auto-Inventory Reduction:</strong> ${qty} ${unit} of <strong>${name}</strong> will automatically reduce from inventory (Current stock: ${stock} ${unit}) and be recorded as <strong>Office Use</strong>.`;
   }
 
@@ -655,7 +567,7 @@ function onStockItemSelect(selectEl) {
   }
 
   const jobInput = document.getElementById('jobTitleInput');
-  if (jobInput && (!jobInput.value || jobInput.value.includes('Photo Frame') || jobInput.value.includes('Business Cards') || jobInput.value.includes('Color Reports'))) {
+  if (jobInput && (!jobInput.value || jobInput.value.includes('Photo Frame') || jobInput.value.includes('Business Cards') || jobInput.value.includes('Reports'))) {
     jobInput.value = name + (sizeLabel ? ` - ${sizeLabel}` : ` (${qty} ${unit})`);
   }
 
@@ -673,9 +585,14 @@ function onStockItemSelect(selectEl) {
 }
 
 function onCustomDimensionsChange() {
-  const w = document.getElementById('customFrameWidth').value;
-  const l = document.getElementById('customFrameLength').value;
-  const p = parseFloat(document.getElementById('customFramePrice').value) || 0;
+  const wEl = document.getElementById('customFrameWidth');
+  const lEl = document.getElementById('customFrameLength');
+  const pEl = document.getElementById('customFramePrice');
+  if (!wEl || !lEl || !pEl) return;
+
+  const w = wEl.value;
+  const l = lEl.value;
+  const p = parseFloat(pEl.value) || 0;
   window.selectedStockUnitPrice = p;
 
   if (w && l) {
@@ -699,7 +616,6 @@ function onQuantityChange() {
     document.getElementById('subtotalInput').value = (window.selectedStockUnitPrice * qty).toFixed(2);
   }
 
-  // Update dynamic reduction notice text
   const selectEl = document.getElementById('stockItemSelector');
   if (selectEl && selectEl.selectedIndex > 0) {
     const selectedOpt = selectEl.options[selectEl.selectedIndex];
@@ -709,7 +625,7 @@ function onQuantityChange() {
     const noticeEl = document.getElementById('stockReductionNotice');
     const noticeText = document.getElementById('stockReductionNoticeText');
     if (noticeEl && noticeText && selectEl.value && selectEl.value !== 'CUSTOM_FRAME') {
-      noticeEl.classList.remove('d-none');
+      noticeEl.classList.remove('hidden');
       noticeText.innerHTML = `<strong>Auto-Inventory Reduction:</strong> ${qty} ${unit} of <strong>${name}</strong> will automatically reduce from inventory (Current stock: ${stock} ${unit}) and be recorded as <strong>Office Use</strong>.`;
     }
   }
@@ -728,20 +644,22 @@ function updateBalanceCalc() {
   const advance = advanceVal !== '' ? (parseFloat(advanceVal) || 0) : 0;
   const balance = Math.max(0, total - advance);
 
+  const formatCurr = (n) => 'Rs. ' + n.toLocaleString('en-LK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
   document.getElementById('totalAmountInput').value = total.toFixed(2);
-  document.getElementById('calcSubtotal').innerText = formatCurrency(subtotal);
-  document.getElementById('calcDiscount').innerText = (discount > 0 ? '-' : '') + formatCurrency(discount);
-  document.getElementById('calcTotal').innerText = formatCurrency(total);
-  document.getElementById('calcAdvance').innerText = formatCurrency(advance);
-  document.getElementById('calcBalance').innerText = formatCurrency(balance);
+  document.getElementById('calcSubtotal').innerText = formatCurr(subtotal);
+  document.getElementById('calcDiscount').innerText = (discount > 0 ? '-' : '') + formatCurr(discount);
+  document.getElementById('calcTotal').innerText = formatCurr(total);
+  document.getElementById('calcAdvance').innerText = formatCurr(advance);
+  document.getElementById('calcBalance').innerText = formatCurr(balance);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Set default due date to 2 days from today in Sri Lanka
   const d = new Date();
   d.setDate(d.getDate() + 2);
   const dueStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Colombo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
-  document.getElementById('dueDateField').value = dueStr;
+  const dueField = document.getElementById('dueDateField');
+  if (dueField) dueField.value = dueStr;
   updateBalanceCalc();
 
   <% if (customers.length === 0) { %>
@@ -767,18 +685,18 @@ async function handleOrderSubmit(e) {
     payload.isWalkIn = true;
   } else if (currentMode === 'existing') {
     if (!payload.customerId) {
-      toast.warning('Please select an existing customer or switch to "+ New Customer" or "Walk-in".');
+      alert('Please select an existing customer or switch to "+ New Customer" or "Walk-in".');
       return;
     }
   } else if (currentMode === 'new') {
-    delete payload.customerId; // Ensure customerId is empty so backend creates new customer
+    delete payload.customerId;
     const phone = (payload.newCustomerPhone || '').trim();
     if (!phone) {
-      toast.warning('Please enter a phone number for the new customer.');
+      alert('Please enter a phone number for the new customer.');
       return;
     }
     if (!/^0\d{9}$/.test(phone)) {
-      toast.warning('Customer phone number must be exactly 10 digits starting with 0 (e.g. 0771234567).');
+      alert('Customer phone number must be exactly 10 digits starting with 0 (e.g. 0771234567).');
       return;
     }
   }
@@ -800,13 +718,12 @@ async function handleOrderSubmit(e) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast(result.message, 'success');
       window.location.href = `/orders/${result.data.id}`;
     } else {
-      toast.error('Failed to create order: ' + result.message);
+      alert('Failed to create order: ' + result.message);
     }
   } catch (err) {
-    toast.error('Network error: ' + err.message);
+    alert('Network error: ' + err.message);
   }
 }
 </script>

@@ -1,99 +1,365 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link rel="stylesheet" href="/css/serene-theme.css">
+  <title><%= title || 'Nirmana Printing — Sign In' %></title>
+  
+  <!-- Tailwind CSS CDN with forms & typography -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#006C4A',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#82F5C1',
+            'light-on-secondary-container': '#003825',
+            'light-tertiary': '#7F2500',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDBCF',
+            'light-on-tertiary-container': '#5C1900',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8F9FF',
+            'light-on-background': '#0B1C30',
+            'light-surface': '#F8F9FF',
+            'light-surface-dim': '#CBDBF5',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#EFF4FF',
+            'light-surface-container': '#E5EEFF',
+            'light-surface-container-high': '#DCE9FF',
+            'light-surface-container-highest': '#D3E4FE',
+            'light-on-surface': '#0B1C30',
+            'light-surface-variant': '#E0E1F4',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#747686',
+            'light-outline-variant': '#C4C5D7',
+            'light-inverse-surface': '#213145',
+            'light-inverse-on-surface': '#EAF1FF',
+            'light-inverse-primary': '#B7C4FF',
+            'dark-primary': '#B7C4FF',
+            'dark-on-primary': '#002682',
+            'dark-primary-container': '#1D4ED8',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#68DBA9',
+            'dark-on-secondary': '#003825',
+            'dark-secondary-container': '#005137',
+            'dark-on-secondary-container': '#BEFFDC',
+            'dark-tertiary': '#FFB59C',
+            'dark-on-tertiary': '#5C1900',
+            'dark-tertiary-container': '#832700',
+            'dark-on-tertiary-container': '#FFDBCF',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#031427',
+            'dark-on-background': '#D3E4FE',
+            'dark-surface': '#031427',
+            'dark-surface-dim': '#000F21',
+            'dark-surface-bright': '#2A3A4F',
+            'dark-surface-container-lowest': '#000F21',
+            'dark-surface-container-low': '#0B1C30',
+            'dark-surface-container': '#102034',
+            'dark-surface-container-high': '#1B2B3F',
+            'dark-surface-container-highest': '#26364A',
+            'dark-on-surface': '#D3E4FE',
+            'dark-surface-variant': '#434655',
+            'dark-on-surface-variant': '#C4C5D7',
+            'dark-outline': '#8E90A0',
+            'dark-outline-variant': '#434655',
+            'dark-inverse-surface': '#D3E4FE',
+            'dark-inverse-on-surface': '#213145',
+            'dark-inverse-primary': '#2151DA',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '10px',
+            'xl': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts & Material Symbols -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
   <style>
-    body {
-      background: #f8fafc;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      vertical-align: middle;
     }
-    .login-container {
-      width: 100%;
-      max-width: 440px;
-    }
-    .login-card {
-      background: #ffffff;
-      border: 1px solid var(--serene-border);
-      border-radius: var(--serene-radius-xl);
-      box-shadow: var(--serene-shadow-card);
-      padding: 2.5rem 2rem;
+    .print-grid-texture {
+      background-image: radial-gradient(rgba(104, 219, 169, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
     }
   </style>
+
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem('nirmana_theme') || 'dark';
+        document.documentElement.setAttribute('data-bs-theme', saved);
+        document.documentElement.setAttribute('data-theme', saved);
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch(e) {}
+    })();
+  </script>
 </head>
-<body>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased min-h-screen">
 
-<div class="login-container">
-  <div class="text-center mb-4">
-    <div class="d-inline-flex align-items-center justify-content-center p-3 rounded-3 mb-2" style="background: var(--serene-primary); color:#fff;">
-      <i class="bi bi-printer fs-2"></i>
-    </div>
-    <h2 class="fs-4 fw-bold mb-1">Nirmana Printing</h2>
-    <p class="text-muted small">Internal Stock & Order Management System</p>
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+
+    <!-- Left Side: Brand Showcase -->
+    <section aria-label="Nirmana Printing Brand Showcase" class="relative overflow-hidden bg-gradient-to-br from-[#000F21] via-[#031427] to-[#102034] text-[#D3E4FE] px-gutter-xl py-section lg:px-14 lg:py-16 flex flex-col justify-between">
+      <div class="absolute inset-0 print-grid-texture pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#68DBA9]/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#B7C4FF]/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+      <!-- Top Brand Emblem -->
+      <div class="relative z-10 flex items-center gap-gutter-md">
+        <div class="w-11 h-11 rounded-xl bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0 shadow-md">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9V3h12v6"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="7" rx="1"></rect>
+            <circle cx="17.5" cy="11.5" r="0.75" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-white font-bold leading-tight">Nirmana Printing</span>
+          <span class="font-label text-label-sm text-[#68DBA9] uppercase tracking-wider font-semibold">Management System</span>
+        </div>
+      </div>
+
+      <!-- Center Headline & Highlights -->
+      <div class="relative z-10 my-section lg:my-0 flex flex-col gap-gutter-xl max-w-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <h1 class="font-display text-2xl lg:text-4xl font-bold text-white text-balance leading-tight">
+            Precision Print Shop &amp; Studio Management
+          </h1>
+          <p class="font-body text-base text-[#C4C5D7] text-pretty">
+            Unified counter POS, commercial print production, custom framing workflows, and real-time substrate control.
+          </p>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-lg" aria-label="Platform Highlights">
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded-lg bg-[#1B2B3F] border border-[#434655] flex items-center justify-center text-[#68DBA9] shrink-0">
+              <span class="material-symbols-outlined text-[20px]">bolt</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md font-semibold text-white">Instant Counter Quick Sell</span>
+              <span class="font-body text-body-sm text-[#C4C5D7]">Rapid walk-in billing, QR print pickup, and automatic inventory depletion.</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded-lg bg-[#1B2B3F] border border-[#434655] flex items-center justify-center text-[#68DBA9] shrink-0">
+              <span class="material-symbols-outlined text-[20px]">inventory_2</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md font-semibold text-white">Live Substrate Inventory Tracking</span>
+              <span class="font-body text-body-sm text-[#C4C5D7]">Real-time sheet, roll, ink, and moulding stock levels with instant reorder alerts.</span>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-gutter-md">
+            <span class="w-9 h-9 rounded-lg bg-[#1B2B3F] border border-[#434655] flex items-center justify-center text-[#68DBA9] shrink-0">
+              <span class="material-symbols-outlined text-[20px]">filter_frames</span>
+            </span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-title text-title-md font-semibold text-white">Photo Frames Studio</span>
+              <span class="font-body text-body-sm text-[#C4C5D7]">Custom frame sizing, matboard specifications, and studio job-ticket routing.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Bottom Operational Note -->
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-lg border-t border-[#434655]/60 text-body-sm text-[#C4C5D7]">
+        <span>Colombo Main Counter &amp; Framing Studio</span>
+        <span class="font-mono text-mono-sm text-[#68DBA9] font-medium tabular-nums">Asia/Colombo +05:30</span>
+      </div>
+    </section>
+
+    <!-- Right Side: Centered Login Card -->
+    <main class="relative bg-light-background dark:bg-dark-background px-gutter-lg py-section sm:px-gutter-xl flex flex-col items-center justify-center">
+
+      <!-- Top Right Theme Toggle -->
+      <div class="w-full max-w-lg flex justify-end mb-gutter-lg lg:absolute lg:top-6 lg:right-6 lg:w-auto lg:mb-0">
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme" class="inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]">light_mode</span>
+        </button>
+      </div>
+
+      <div class="w-full max-w-lg flex flex-col gap-gutter-lg">
+
+        <!-- Login Card -->
+        <div class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl flex flex-col gap-gutter-xl shadow-lg">
+
+          <!-- Card Header -->
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md font-bold text-light-on-surface dark:text-dark-on-surface">
+              Terminal &amp; Workspace Sign In
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Enter your credentials to access the production counter.
+            </p>
+          </div>
+
+          <!-- Error Alert Banner -->
+          <% if (typeof error !== 'undefined' && error) { %>
+            <div class="p-gutter-md rounded-lg bg-red-100 dark:bg-red-950/50 border border-red-300 dark:border-red-900 text-red-700 dark:text-red-400 flex items-center gap-gutter-sm text-body-sm font-semibold">
+              <span class="material-symbols-outlined text-[20px]">error</span>
+              <span><%= error %></span>
+            </div>
+          <% } %>
+
+          <!-- Login Form -->
+          <form action="/login" method="POST" class="flex flex-col gap-gutter-lg">
+            
+            <!-- Username or Email -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="usernameInput" class="font-label text-label-md font-semibold text-light-on-surface dark:text-dark-on-surface">
+                Username or Email
+              </label>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">person</span>
+                <input id="usernameInput" name="username" type="text" autocomplete="username" value="<%= (typeof username !== 'undefined' && username) ? username : 'admin' %>" placeholder="admin or email" class="w-full pl-10 pr-3 py-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" required autofocus>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <label for="passwordInput" class="font-label text-label-md font-semibold text-light-on-surface dark:text-dark-on-surface">
+                  Password
+                </label>
+              </div>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+                <input id="passwordInput" name="password" type="password" autocomplete="current-password" value="Password123!" placeholder="••••••••••••" class="w-full pl-10 pr-11 py-2.5 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant/70 dark:placeholder:text-dark-on-surface-variant/70 focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary" required>
+                <button type="button" id="togglePasswordBtn" aria-label="Toggle password visibility" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                  <span id="togglePasswordIcon" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="flex items-center justify-between">
+              <label for="rememberMe" class="inline-flex items-center gap-gutter-sm cursor-pointer">
+                <input id="rememberMe" type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-primary dark:text-dark-primary focus:ring-light-primary">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Remember this workstation</span>
+              </label>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">v2.0 Stitch</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg font-bold shadow-md transition-colors">
+              <span>Sign In to Workspace</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+
+            <!-- Links to Customer Self-Service & Upload -->
+            <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span>Are you a customer?</span>
+              <div class="flex items-center gap-gutter-md">
+                <a href="/upload" class="font-semibold text-light-primary dark:text-dark-primary hover:underline flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">cloud_upload</span> Upload Print
+                </a>
+                <a href="/register" class="font-semibold text-light-primary dark:text-dark-primary hover:underline">
+                  Create Account
+                </a>
+              </div>
+            </div>
+
+          </form>
+
+        </div>
+
+        <div class="text-center font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          &copy; <%= new Date().getFullYear() %> Nirmana Printing (Pvt) Ltd. All rights reserved.
+        </div>
+
+      </div>
+    </main>
+
   </div>
 
-  <div class="login-card">
-    <% if (error) { %>
-      <div class="alert alert-danger py-2 px-3 small rounded-3 mb-3 d-flex align-items-center gap-2">
-        <i class="bi bi-exclamation-circle-fill"></i>
-        <span><%= error %></span>
-      </div>
-    <% } %>
+  <script>
+    (function() {
+      const toggleBtn = document.getElementById('togglePasswordBtn');
+      const passInput = document.getElementById('passwordInput');
+      const toggleIcon = document.getElementById('togglePasswordIcon');
+      if (toggleBtn && passInput) {
+        toggleBtn.addEventListener('click', function() {
+          const isPass = passInput.getAttribute('type') === 'password';
+          passInput.setAttribute('type', isPass ? 'text' : 'password');
+          if (toggleIcon) toggleIcon.textContent = isPass ? 'visibility_off' : 'visibility';
+        });
+      }
 
-    <form action="/login" method="POST">
-      <div class="mb-3">
-        <label class="form-label">Username or Email</label>
-        <div class="input-group">
-          <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
-          <input type="text" name="username" id="usernameInput" class="form-control border-start-0" placeholder="admin@nirmana.lk" value="<%= username || 'admin' %>" required autofocus>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <div class="d-flex justify-content-between align-items-center mb-1">
-          <label class="form-label mb-0">Password</label>
-        </div>
-        <div class="input-group">
-          <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
-          <input type="password" name="password" id="passwordInput" class="form-control border-start-0" placeholder="••••••••••••" value="Password123!" required>
-        </div>
-      </div>
-
-      <div class="mb-4 d-flex justify-content-between align-items-center">
-        <div class="form-check">
-          <input type="checkbox" class="form-check-input" id="rememberMe" checked>
-          <label class="form-check-label small text-muted" for="rememberMe">Remember me</label>
-        </div>
-        <span class="small text-muted">Phase 1 MVP</span>
-      </div>
-
-      <button type="submit" class="btn btn-serene-primary w-100 justify-content-center py-2 mb-3">
-        <span>Sign In to Workspace</span>
-        <i class="bi bi-arrow-right"></i>
-      </button>
-
-      <div class="text-center small pt-2 border-top">
-        <span class="text-muted">Are you a client?</span>
-        <a href="/register" class="text-decoration-none fw-semibold text-primary ms-1">Create Account / Register</a>
-      </div>
-    </form>
-  </div>
-
-  <div class="text-center mt-3 text-muted small">
-    &copy; <%= new Date().getFullYear() %> Nirmana Printing (Pvt) Ltd. All rights reserved.
-  </div>
-</div>
-
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-toggle-icon');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function() {
+          const isDark = document.documentElement.classList.contains('dark');
+          const next = isDark ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-bs-theme', next);
+          document.documentElement.setAttribute('data-theme', next);
+          if (next === 'dark') {
+            document.documentElement.classList.add('dark');
+            if (themeIcon) themeIcon.textContent = 'light_mode';
+          } else {
+            document.documentElement.classList.remove('dark');
+            if (themeIcon) themeIcon.textContent = 'dark_mode';
+          }
+          try {
+            localStorage.setItem('nirmana_theme', next);
+          } catch(e) {}
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

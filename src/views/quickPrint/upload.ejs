@@ -36,38 +36,78 @@
   <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+      background: #F8F9FF;
+      color: #0B1C30;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       padding-bottom: 2rem;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
-    [data-bs-theme="dark"] body {
-      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
-      color: #f8fafc;
+    html.dark body,
+    html[data-bs-theme="dark"] body,
+    html[data-theme="dark"] body {
+      background: #031427 !important;
+      color: #D3E4FE !important;
     }
-    [data-bs-theme="dark"] .kiosk-card {
-      background: #131c31;
-      border-color: #243049;
+    html.dark .kiosk-card,
+    html[data-bs-theme="dark"] .kiosk-card,
+    html[data-theme="dark"] .kiosk-card {
+      background: #0B1C30 !important;
+      border-color: #434655 !important;
+      color: #D3E4FE !important;
     }
-    [data-bs-theme="dark"] .pill-radio-group label {
-      background: #0f172a;
-      border-color: #334155;
-      color: #e2e8f0;
+    html.dark .pill-radio-group label,
+    html[data-bs-theme="dark"] .pill-radio-group label {
+      background: #102034 !important;
+      border-color: #434655 !important;
+      color: #C4C5D7 !important;
     }
-    [data-bs-theme="dark"] .pill-radio-group input[type="radio"]:checked + label {
-      background: #2d6a68;
-      border-color: #2d6a68;
-      color: #ffffff;
+    html.dark .pill-radio-group input[type="radio"]:checked + label,
+    html[data-bs-theme="dark"] .pill-radio-group input[type="radio"]:checked + label {
+      background: #0037B0 !important;
+      border-color: #0037B0 !important;
+      color: #ffffff !important;
     }
-    [data-bs-theme="dark"] #btnTypeGeneral {
-      background: #131c31 !important;
-      border-color: #334155 !important;
+    html.dark .dropzone-box,
+    html[data-bs-theme="dark"] .dropzone-box {
+      background: #102034 !important;
+      border-color: #434655 !important;
+      color: #D3E4FE !important;
     }
-    [data-bs-theme="dark"] #btnTypePhoto {
-      background: #1f1b0c !important;
-      border-color: #d97706 !important;
+    html.dark .dropzone-box:hover,
+    html[data-bs-theme="dark"] .dropzone-box:hover,
+    html.dark .dropzone-box.dragover,
+    html[data-bs-theme="dark"] .dropzone-box.dragover {
+      background: #16263B !important;
+      border-color: #B7C4FF !important;
+    }
+    html.dark .file-preview-item,
+    html[data-bs-theme="dark"] .file-preview-item {
+      background: #102034 !important;
+      border-color: #434655 !important;
+      color: #D3E4FE !important;
+    }
+    html.dark .file-preview-name,
+    html[data-bs-theme="dark"] .file-preview-name {
+      color: #D3E4FE !important;
+    }
+    html.dark .form-control,
+    html[data-bs-theme="dark"] .form-control,
+    html.dark .form-select,
+    html[data-bs-theme="dark"] .form-select {
+      background-color: #102034 !important;
+      border-color: #434655 !important;
+      color: #D3E4FE !important;
+    }
+    html.dark .text-dark,
+    html[data-bs-theme="dark"] .text-dark {
+      color: #D3E4FE !important;
+    }
+    html.dark .bg-light,
+    html[data-bs-theme="dark"] .bg-light {
+      background-color: #16263B !important;
+      color: #D3E4FE !important;
     }
     .mobile-upload-container {
       max-width: 560px;

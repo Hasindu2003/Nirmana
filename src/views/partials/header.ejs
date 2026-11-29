@@ -5,24 +5,167 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof title !== 'undefined' ? title : 'Nirmana Printing Management System' %></title>
 
-  <!-- Preconnect & DNS-Prefetch for Fast CDN Asset Loading -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+  <!-- Google Fonts: Plus Jakarta Sans (Headlines), Instrument Sans (Body/Labels), Source Code Pro (Monospace/Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Google Material Symbols Outlined -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 & Icons -->
+  <!-- Bootstrap 5.3 & Bootstrap Icons (for existing interactive components & modals) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-  <!-- Serene Workshop Studio Design System -->
+  <!-- Tailwind CSS CDN with Custom Stitch Design System Tokens -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      corePlugins: {
+        preflight: false
+      },
+      theme: {
+        extend: {
+          colors: {
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#FFFFFF',
+            'light-secondary': '#006C4A',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#82F5C1',
+            'light-on-secondary-container': '#003825',
+            'light-tertiary': '#7F2500',
+            'light-on-tertiary': '#FFFFFF',
+            'light-tertiary-container': '#FFDBCF',
+            'light-on-tertiary-container': '#5C1900',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+            'light-error-container': '#FFDAD6',
+            'light-on-error-container': '#93000A',
+            'light-background': '#F8F9FF',
+            'light-on-background': '#0B1C30',
+            'light-surface': '#F8F9FF',
+            'light-surface-dim': '#CBDBF5',
+            'light-surface-bright': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#EFF4FF',
+            'light-surface-container': '#E5EEFF',
+            'light-surface-container-high': '#DCE9FF',
+            'light-surface-container-highest': '#D3E4FE',
+            'light-on-surface': '#0B1C30',
+            'light-surface-variant': '#E0E1F4',
+            'light-on-surface-variant': '#434655',
+            'light-outline': '#747686',
+            'light-outline-variant': '#C4C5D7',
+            'light-inverse-surface': '#213145',
+            'light-inverse-on-surface': '#EAF1FF',
+            'light-inverse-primary': '#B7C4FF',
+            'dark-primary': '#B7C4FF',
+            'dark-on-primary': '#002682',
+            'dark-primary-container': '#1D4ED8',
+            'dark-on-primary-container': '#FFFFFF',
+            'dark-secondary': '#68DBA9',
+            'dark-on-secondary': '#003825',
+            'dark-secondary-container': '#005137',
+            'dark-on-secondary-container': '#BEFFDC',
+            'dark-tertiary': '#FFB59C',
+            'dark-on-tertiary': '#5C1900',
+            'dark-tertiary-container': '#832700',
+            'dark-on-tertiary-container': '#FFDBCF',
+            'dark-error': '#FFB4AB',
+            'dark-on-error': '#690005',
+            'dark-error-container': '#93000A',
+            'dark-on-error-container': '#FFDAD6',
+            'dark-background': '#031427',
+            'dark-on-background': '#D3E4FE',
+            'dark-surface': '#031427',
+            'dark-surface-dim': '#000F21',
+            'dark-surface-bright': '#2A3A4F',
+            'dark-surface-container-lowest': '#000F21',
+            'dark-surface-container-low': '#0B1C30',
+            'dark-surface-container': '#102034',
+            'dark-surface-container-high': '#1B2B3F',
+            'dark-surface-container-highest': '#26364A',
+            'dark-on-surface': '#D3E4FE',
+            'dark-surface-variant': '#434655',
+            'dark-on-surface-variant': '#C4C5D7',
+            'dark-outline': '#8E90A0',
+            'dark-outline-variant': '#434655',
+            'dark-inverse-surface': '#D3E4FE',
+            'dark-inverse-on-surface': '#213145',
+            'dark-inverse-primary': '#2151DA',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '6px',
+            'md': '8px',
+            'lg': '10px',
+            'xl': '12px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '32px',
+            'sidebar-w': '260px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+            'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.4px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+            'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '100ms',
+            'drawer-enter': '200ms',
+            'drawer-exit': '150ms',
+          },
+          transitionDelay: {
+            'state-change': '0ms',
+            'drawer-enter': '0ms',
+            'drawer-exit': '0ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+            'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Serene Theme Stylesheet -->
   <link rel="stylesheet" href="/css/serene-theme.css?v=<%= Date.now() %>">
 
   <!-- Favicons: Crisp Modern SVG with PNG Fallback -->
   <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
   <link rel="alternate icon" type="image/png" href="/images/favicon.png">
-  <!-- Hotwire Turbo Drive (Seamless Fast SPA Navigation) -->
+
+  <!-- Hotwire Turbo Drive -->
   <meta name="turbo-cache-control" content="no-preview">
   <script defer src="/js/turbo.min.js"></script>
 
@@ -33,99 +176,207 @@
         var saved = localStorage.getItem('nirmana_theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         document.documentElement.setAttribute('data-bs-theme', saved);
         document.documentElement.setAttribute('data-theme', saved);
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
       } catch(e) {}
     })();
   </script>
 
-  <!-- Inlined Guaranteed Dark Mode Contrast Protections -->
+  <!-- Stitch Base Typography & Material Symbols Styles -->
   <style>
-    /* Immediate Dark Mode Table & Card Protection (Bypasses external cache) */
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+
+    /* Stitch Guaranteed High-Contrast Dark Mode Overrides */
+    html.dark body,
+    html[data-bs-theme="dark"] body,
+    html[data-theme="dark"] body {
+      background-color: #031427 !important;
+      color: #D3E4FE !important;
+    }
+
+    html.dark .card,
+    html[data-bs-theme="dark"] .card,
+    html[data-theme="dark"] .card,
+    html.dark .serene-card,
     html[data-bs-theme="dark"] .serene-card,
     html[data-theme="dark"] .serene-card,
-    [data-bs-theme="dark"] .serene-card {
-      background-color: #131c31 !important;
-      border-color: #243049 !important;
+    html.dark .kpi-card,
+    html[data-bs-theme="dark"] .kpi-card,
+    html[data-theme="dark"] .kpi-card,
+    html.dark .kpi-card-compact,
+    html[data-bs-theme="dark"] .kpi-card-compact,
+    html[data-theme="dark"] .kpi-card-compact {
+      background-color: #0B1C30 !important;
+      border-color: #434655 !important;
+      color: #D3E4FE !important;
     }
 
-    html[data-bs-theme="dark"] .serene-table,
-    html[data-theme="dark"] .serene-table,
-    [data-bs-theme="dark"] .serene-table,
+    /* Bulletproof Table Overrides (Neutralizes Bootstrap .table & .table-light defaults) */
+    html.dark table,
+    html[data-bs-theme="dark"] table,
+    html[data-theme="dark"] table,
+    html.dark .table,
     html[data-bs-theme="dark"] .table,
     html[data-theme="dark"] .table,
-    [data-bs-theme="dark"] .table {
-      background-color: #131c31 !important;
-      color: #f8fafc !important;
-      border-color: #243049 !important;
+    html.dark .serene-table,
+    html[data-bs-theme="dark"] .serene-table,
+    html[data-theme="dark"] .serene-table {
+      --bs-table-bg: #0B1C30 !important;
+      --bs-table-color: #D3E4FE !important;
+      --bs-table-border-color: #1B2B3F !important;
+      --bs-table-hover-bg: #16263B !important;
+      --bs-table-hover-color: #FFFFFF !important;
+      background-color: #0B1C30 !important;
+      color: #D3E4FE !important;
+      border-color: #434655 !important;
     }
 
-    html[data-bs-theme="dark"] .serene-table th,
-    html[data-theme="dark"] .serene-table th,
-    [data-bs-theme="dark"] .serene-table th,
+    html.dark thead,
+    html[data-bs-theme="dark"] thead,
+    html[data-theme="dark"] thead,
+    html.dark thead tr,
+    html[data-bs-theme="dark"] thead tr,
+    html[data-theme="dark"] thead tr,
+    html.dark thead th,
+    html[data-bs-theme="dark"] thead th,
+    html[data-theme="dark"] thead th,
+    html.dark th,
+    html[data-bs-theme="dark"] th,
+    html[data-theme="dark"] th,
+    html.dark .table thead th,
     html[data-bs-theme="dark"] .table thead th,
     html[data-theme="dark"] .table thead th,
-    [data-bs-theme="dark"] .table thead th,
+    html.dark .serene-table th,
+    html[data-bs-theme="dark"] .serene-table th,
+    html[data-theme="dark"] .serene-table th,
+    html.dark .table-light,
     html[data-bs-theme="dark"] .table-light,
     html[data-theme="dark"] .table-light,
-    [data-bs-theme="dark"] .table-light,
+    html.dark .table-light th,
     html[data-bs-theme="dark"] .table-light th,
-    html[data-theme="dark"] .table-light td {
-      background-color: #162036 !important;
-      color: #94a3b8 !important;
-      border-color: #243049 !important;
+    html[data-theme="dark"] .table-light th {
+      background-color: #102034 !important;
+      color: #C4C5D7 !important;
+      border-color: #434655 !important;
     }
 
-    html[data-bs-theme="dark"] .serene-table tr,
-    html[data-theme="dark"] .serene-table tr,
-    [data-bs-theme="dark"] .serene-table tr,
+    html.dark tbody,
+    html[data-bs-theme="dark"] tbody,
+    html[data-theme="dark"] tbody,
+    html.dark tbody tr,
+    html[data-bs-theme="dark"] tbody tr,
+    html[data-theme="dark"] tbody tr,
+    html.dark tbody td,
+    html[data-bs-theme="dark"] tbody td,
+    html[data-theme="dark"] tbody td,
+    html.dark td,
+    html[data-bs-theme="dark"] td,
+    html[data-theme="dark"] td,
+    html.dark .table tbody td,
+    html[data-bs-theme="dark"] .table tbody td,
+    html[data-theme="dark"] .table tbody td,
+    html.dark .serene-table td,
     html[data-bs-theme="dark"] .serene-table td,
     html[data-theme="dark"] .serene-table td,
-    [data-bs-theme="dark"] .serene-table td,
-    html[data-bs-theme="dark"] .table tr,
-    html[data-theme="dark"] .table tr,
-    [data-bs-theme="dark"] .table tr,
-    html[data-bs-theme="dark"] .table td,
-    html[data-theme="dark"] .table td,
-    [data-bs-theme="dark"] .table td {
-      background-color: #131c31 !important;
-      color: #f8fafc !important;
-      border-color: #1a253c !important;
+    html.dark .table-light td,
+    html[data-bs-theme="dark"] .table-light td,
+    html[data-theme="dark"] .table-light td {
+      background-color: #0B1C30 !important;
+      color: #D3E4FE !important;
+      border-color: #1B2B3F !important;
     }
 
+    html.dark .table-striped>tbody>tr:nth-of-type(odd)>*,
+    html[data-bs-theme="dark"] .table-striped>tbody>tr:nth-of-type(odd)>*,
+    html[data-theme="dark"] .table-striped>tbody>tr:nth-of-type(odd)>*,
+    html.dark .table-striped>tbody>tr:nth-of-type(even)>*,
+    html[data-bs-theme="dark"] .table-striped>tbody>tr:nth-of-type(even)>*,
+    html[data-theme="dark"] .table-striped>tbody>tr:nth-of-type(even)>* {
+      --bs-table-accent-bg: #0B1C30 !important;
+      --bs-table-striped-bg: #0B1C30 !important;
+      --bs-table-bg: #0B1C30 !important;
+      --bs-table-color: #D3E4FE !important;
+      background-color: #0B1C30 !important;
+      color: #D3E4FE !important;
+    }
+
+    html.dark tbody tr:hover,
+    html[data-bs-theme="dark"] tbody tr:hover,
+    html[data-theme="dark"] tbody tr:hover,
+    html.dark tbody tr:hover td,
+    html[data-bs-theme="dark"] tbody tr:hover td,
+    html[data-theme="dark"] tbody tr:hover td,
+    html.dark .table tbody tr:hover td,
+    html[data-bs-theme="dark"] .table tbody tr:hover td,
+    html[data-theme="dark"] .table tbody tr:hover td,
+    html.dark .serene-table tbody tr:hover td,
     html[data-bs-theme="dark"] .serene-table tbody tr:hover td,
-    html[data-theme="dark"] .serene-table tbody tr:hover td,
-    [data-bs-theme="dark"] .serene-table tbody tr:hover td,
-    html[data-bs-theme="dark"] .table-hover tbody tr:hover td,
-    html[data-theme="dark"] .table-hover tbody tr:hover td,
-    [data-bs-theme="dark"] .table-hover tbody tr:hover td {
-      background-color: #1e293b !important;
-      color: #ffffff !important;
+    html[data-theme="dark"] .serene-table tbody tr:hover td {
+      background-color: #16263B !important;
+      color: #FFFFFF !important;
     }
 
-    html[data-bs-theme="dark"] .serene-table td a,
-    html[data-theme="dark"] .serene-table td a,
-    html[data-bs-theme="dark"] .serene-table td div,
-    html[data-theme="dark"] .serene-table td div,
-    html[data-bs-theme="dark"] .serene-table td .text-dark,
-    html[data-theme="dark"] .serene-table td .text-dark,
-    html[data-bs-theme="dark"] .table td a,
-    html[data-theme="dark"] .table td a,
-    html[data-bs-theme="dark"] .table td div,
-    html[data-theme="dark"] .table td div,
-    html[data-bs-theme="dark"] .table td .text-dark,
-    html[data-theme="dark"] .table td .text-dark {
-      color: #f8fafc !important;
-    }
-
-    html[data-bs-theme="dark"] .serene-table td .text-muted,
-    html[data-theme="dark"] .serene-table td .text-muted,
-    html[data-bs-theme="dark"] .table td .text-muted,
-    html[data-theme="dark"] .table td .text-muted,
+    html.dark #noOrdersRow td,
     html[data-bs-theme="dark"] #noOrdersRow td,
     html[data-theme="dark"] #noOrdersRow td {
-      color: #94a3b8 !important;
-      background-color: #131c31 !important;
+      background-color: #0B1C30 !important;
+      color: #8E90A0 !important;
+    }
+
+    html.dark .modal-content,
+    html[data-bs-theme="dark"] .modal-content,
+    html[data-theme="dark"] .modal-content {
+      background-color: #0B1C30 !important;
+      color: #D3E4FE !important;
+      border-color: #434655 !important;
+    }
+
+    html.dark .modal-header,
+    html[data-bs-theme="dark"] .modal-header,
+    html[data-theme="dark"] .modal-header,
+    html.dark .modal-footer,
+    html[data-bs-theme="dark"] .modal-footer,
+    html[data-theme="dark"] .modal-footer {
+      background-color: #102034 !important;
+      border-color: #434655 !important;
+    }
+
+    html.dark .form-control,
+    html[data-bs-theme="dark"] .form-control,
+    html[data-theme="dark"] .form-control,
+    html.dark .form-select,
+    html[data-bs-theme="dark"] .form-select,
+    html[data-theme="dark"] .form-select {
+      background-color: #102034 !important;
+      color: #D3E4FE !important;
+      border-color: #434655 !important;
+    }
+
+    html.dark .form-control:focus,
+    html[data-bs-theme="dark"] .form-control:focus,
+    html[data-theme="dark"] .form-control:focus,
+    html.dark .form-select:focus,
+    html[data-bs-theme="dark"] .form-select:focus,
+    html[data-theme="dark"] .form-select:focus {
+      background-color: #102034 !important;
+      color: #FFFFFF !important;
+      border-color: #B7C4FF !important;
+      box-shadow: 0 0 0 0.25rem rgba(183, 196, 255, 0.25) !important;
     }
   </style>
 </head>
-<body>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/25 min-h-screen">
 <div class="app-container">

@@ -1,134 +1,226 @@
 <%- include('../partials/header') %>
 <%- include('../partials/sidebar') %>
 
-<main class="main-wrapper">
-  <div class="content-body">
-    <!-- Header -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
-      <div>
-        <h2 class="fs-4 fw-bold mb-1">User & Role Administration</h2>
-        <div class="text-muted small">Manage staff logins, role-based access control (RBAC), and user status</div>
-      </div>
-      <div class="mt-2 mt-sm-0">
-        <button class="btn btn-serene-primary" data-bs-toggle="modal" data-bs-target="#newUserModal">
-          <i class="bi bi-person-plus"></i> Create New User
+<main class="main-wrapper flex-1 min-w-0 flex flex-col min-h-screen bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background">
+  <div class="content-body flex-1 p-gutter-lg lg:p-gutter-xl pb-24 flex flex-col gap-gutter-xl">
+    
+    <!-- 1. Header & Stat Chips -->
+    <section aria-label="User Administration Header" class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-md lg:text-headline-lg font-bold text-light-on-surface dark:text-dark-on-surface">
+            User &amp; Employee Administration
+          </h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Manage staff accounts, counter terminal logins, and role-based permissions (RBAC).
+          </p>
+        </div>
+
+        <button type="button" data-bs-toggle="modal" data-bs-target="#newUserModal" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg shadow-sm transition-colors shrink-0">
+          <span class="material-symbols-outlined text-[18px]">person_add</span>
+          <span>+ Create Staff Account</span>
         </button>
       </div>
-    </div>
 
-    <!-- Users Table Card -->
-    <div class="serene-card">
-      <div class="table-responsive">
-        <table class="serene-table">
+      <!-- Stat Chips Row -->
+      <%
+        const userList = (typeof users !== 'undefined' && users) ? users : [];
+        const totalStaff = userList.length;
+        const adminCount = userList.filter(u => u.role === 'ADMIN' || u.role === 'OWNER').length;
+        const activeCount = userList.filter(u => u.isActive).length;
+      %>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant tabular-nums shadow-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">badge</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Staff:</span>
+          <span class="font-label text-label-lg font-bold text-light-on-surface dark:text-dark-on-surface"><%= totalStaff %></span>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant tabular-nums shadow-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-secondary dark:text-dark-secondary">point_of_sale</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Active Accounts:</span>
+          <span class="font-label text-label-lg font-bold text-light-secondary dark:text-dark-secondary"><%= activeCount %></span>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant tabular-nums shadow-xs">
+          <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary">shield_person</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Administrators:</span>
+          <span class="font-label text-label-lg font-bold text-light-on-surface dark:text-dark-on-surface"><%= adminCount %></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Staff & RBAC Table -->
+    <section aria-label="Staff and User Accounts Table" class="rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse serene-table">
           <thead>
-            <tr>
-              <th>Full Name</th>
-              <th>Username</th>
-              <th>Email</th>
-              <th>Role (RBAC)</th>
-              <th>Status</th>
-              <th>Last Active</th>
-              <th>Actions</th>
+            <tr class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <th scope="col" class="px-gutter-lg py-gutter-md min-w-[220px] whitespace-nowrap font-label text-label-md uppercase tracking-wider">User</th>
+              <th scope="col" class="px-gutter-lg py-gutter-md min-w-[210px] whitespace-nowrap font-label text-label-md uppercase tracking-wider">Contact</th>
+              <th scope="col" class="px-gutter-lg py-gutter-md min-w-[200px] whitespace-nowrap font-label text-label-md uppercase tracking-wider">Role (RBAC)</th>
+              <th scope="col" class="px-gutter-lg py-gutter-md whitespace-nowrap font-label text-label-md uppercase tracking-wider">Status</th>
+              <th scope="col" class="px-gutter-lg py-gutter-md whitespace-nowrap font-label text-label-md uppercase tracking-wider">Last Login</th>
+              <th scope="col" class="px-gutter-lg py-gutter-md text-right whitespace-nowrap font-label text-label-md uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
-          <tbody>
-            <% if (users && users.length > 0) { %>
-              <% users.forEach(u => { %>
-                <tr>
-                  <td>
-                    <div class="fw-semibold text-dark"><%= u.fullName %></div>
-                    <div class="text-muted small"><%= u.phone || 'No phone' %></div>
+          <tbody id="staff-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#0B1C30]">
+            <% if (userList.length > 0) { %>
+              <% userList.forEach(u => { %>
+                <%
+                  const initials = (u.fullName || u.username || 'U')
+                    .split(' ')
+                    .map(n => n[0])
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase();
+                  const isAdmin = u.role === 'ADMIN' || u.role === 'OWNER';
+                %>
+                <tr class="hover:bg-light-surface-container-low/50 dark:hover:bg-[#16263B] transition-colors">
+                  <!-- User Avatar & Username -->
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex items-center gap-gutter-md">
+                      <div class="inline-flex items-center justify-center w-9 h-9 rounded-full <%= isAdmin ? 'bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container' : 'bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary' %> font-label text-label-md font-bold shrink-0">
+                        <span><%= initials %></span>
+                      </div>
+                      <div class="flex flex-col">
+                        <span class="font-label text-label-lg font-bold text-light-on-surface dark:text-dark-on-surface"><%= u.fullName %></span>
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@<%= u.username %></span>
+                      </div>
+                    </div>
                   </td>
-                  <td class="font-monospace small"><%= u.username %></td>
-                  <td class="text-muted small"><%= u.email %></td>
-                  <td>
-                    <% if (u.role === 'ADMIN' || u.role === 'OWNER') { %>
-                      <span class="badge bg-danger-subtle text-danger border border-danger-subtle"><i class="bi bi-shield-check me-1"></i>Owner / Admin</span>
-                    <% } else if (u.role === 'CUSTOMER') { %>
-                      <span class="badge bg-success-subtle text-success border border-success-subtle"><i class="bi bi-person me-1"></i>Regular Customer</span>
-                    <% } else { %>
-                      <span class="badge bg-primary-subtle text-primary border border-primary-subtle"><i class="bi bi-person-badge me-1"></i>Store Worker</span>
-                    <% } %>
+
+                  <!-- Contact -->
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface"><%= u.email %></span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums"><%= u.phone || 'No phone' %></span>
+                    </div>
                   </td>
-                  <td>
+
+                  <!-- Role (RBAC) -->
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
+                    <div class="flex flex-col gap-0.5">
+                      <% if (isAdmin) { %>
+                        <span class="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container text-label-sm font-semibold border border-light-tertiary/20">
+                          <span class="material-symbols-outlined text-[14px] mr-1">shield</span> ADMIN / OWNER
+                        </span>
+                        <span class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Access &amp; Config</span>
+                      <% } else if (u.role === 'CUSTOMER') { %>
+                        <span class="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-label-sm font-semibold border border-emerald-300 dark:border-emerald-800">
+                          <span class="material-symbols-outlined text-[14px] mr-1">person</span> Customer Account
+                        </span>
+                        <span class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Self-service portal</span>
+                      <% } else { %>
+                        <span class="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary text-label-sm font-semibold border border-light-primary/20">
+                          <span class="material-symbols-outlined text-[14px] mr-1">badge</span> STORE WORKER
+                        </span>
+                        <span class="font-body text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">Counter POS, Orders, Stock</span>
+                      <% } %>
+                    </div>
+                  </td>
+
+                  <!-- Status -->
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
                     <% if (u.isActive) { %>
-                      <span class="status-badge status-ready"><span class="status-dot"></span> Active</span>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400 text-label-sm font-semibold border border-emerald-300 dark:border-emerald-800">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Active
+                      </span>
                     <% } else { %>
-                      <span class="status-badge status-cancelled"><span class="status-dot"></span> Inactive</span>
+                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-400 text-label-sm font-semibold border border-rose-300 dark:border-rose-800">
+                        <span class="w-2 h-2 rounded-full bg-rose-500"></span> Inactive
+                      </span>
                     <% } %>
                   </td>
-                  <td class="text-muted small">
+
+                  <!-- Last Login -->
+                  <td class="px-gutter-lg py-gutter-md whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                     <%= u.lastLoginAt ? formatDateTime(u.lastLoginAt) : 'Never' %>
                   </td>
-                  <td>
-                    <div class="d-flex align-items-center gap-1">
+
+                  <!-- Actions -->
+                  <td class="px-gutter-lg py-gutter-md text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-gutter-xs">
+                      <button type="button" onclick="resetUserPassword(<%= u.id %>, '<%= u.username %>')" title="Reset Password" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors text-label-md font-semibold">
+                        <span class="material-symbols-outlined text-[16px]">key</span>
+                        <span>Reset PW</span>
+                      </button>
+
                       <% if (typeof currentUser !== 'undefined' && currentUser && currentUser.id !== u.id) { %>
-                        <button class="btn btn-serene-ghost py-1 px-2 small" onclick="toggleUserStatus(<%= u.id %>)">
+                        <button type="button" onclick="toggleUserStatus(<%= u.id %>)" class="px-2.5 py-1.5 rounded-md border <%= u.isActive ? 'border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40' : 'border-emerald-300 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40' %> transition-colors text-label-md font-semibold">
                           <%= u.isActive ? 'Deactivate' : 'Activate' %>
                         </button>
                       <% } %>
-                      <button class="btn btn-serene-ghost py-1 px-2 small" onclick="resetUserPassword(<%= u.id %>, '<%= u.username %>')">
-                        Reset Password
-                      </button>
                     </div>
                   </td>
                 </tr>
               <% }) %>
             <% } else { %>
               <tr>
-                <td colspan="7" class="text-center py-4 text-muted">No staff users found.</td>
+                <td colspan="6" class="text-center py-8 text-light-on-surface-variant dark:text-dark-on-surface-variant font-body text-body-md">
+                  No staff users found.
+                </td>
               </tr>
             <% } %>
           </tbody>
         </table>
       </div>
-    </div>
+    </section>
+
   </div>
 </main>
 
-<!-- Modal: Add New User -->
+<!-- Modal: Add New Staff User -->
 <div class="modal fade" id="newUserModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content" style="border-radius: var(--serene-radius-lg); border: 1px solid var(--serene-border);">
-      <div class="modal-header border-bottom" style="background:#fafbfc;">
-        <h5 class="modal-title fs-6 fw-semibold">Create Staff User</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-content rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant shadow-lg text-light-on-surface dark:text-dark-on-surface">
+      <div class="modal-header border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-lg py-gutter-md">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">person_add</span>
+          <h2 class="font-headline text-headline-sm font-bold text-light-on-surface dark:text-dark-on-surface mb-0">Create Staff Account</h2>
+        </div>
+        <button type="button" class="btn-close dark:invert" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
+
       <form onsubmit="handleCreateUser(event)">
-        <div class="modal-body p-4">
-          <div class="mb-3">
-            <label class="form-label">Full Name *</label>
+        <div class="modal-body p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full Name *</label>
             <input type="text" name="fullName" class="form-control" placeholder="e.g. Ruwan Wickramasinghe" required>
           </div>
-          <div class="row g-2 mb-3">
-            <div class="col-6">
-              <label class="form-label">Username *</label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Username *</label>
               <input type="text" name="username" class="form-control" placeholder="e.g. rwickrama" required>
             </div>
-            <div class="col-6">
-              <label class="form-label">System Role *</label>
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">System Role *</label>
               <select name="role" class="form-select" required>
-                <option value="WORKER" selected>Store Worker (Counter, POS, Orders & Stock)</option>
-                <option value="ADMIN">Owner / Admin (Full Access & User Management)</option>
+                <option value="WORKER" selected>Store Worker</option>
+                <option value="ADMIN">Owner / Admin</option>
               </select>
             </div>
           </div>
-          <div class="mb-3">
-            <label class="form-label">Email Address *</label>
+
+          <div class="flex flex-col gap-1">
+            <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email Address *</label>
             <input type="email" name="email" class="form-control" placeholder="user@nirmana.lk" required>
           </div>
-          <div class="row g-2 mb-3">
-            <div class="col-6">
-              <label class="form-label">Phone Number</label>
+
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Phone Number</label>
               <input type="tel" name="phone" class="form-control" placeholder="0771234567" pattern="0[0-9]{9}" maxlength="10" minlength="10" oninput="this.value = this.value.replace(/\D/g, '').slice(0, 10)">
             </div>
-            <div class="col-6">
-              <label class="form-label">Initial Password *</label>
+            <div class="flex flex-col gap-1">
+              <label class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Initial Password *</label>
               <input type="password" name="password" class="form-control" value="Password123!" required>
             </div>
           </div>
         </div>
-        <div class="modal-footer border-top bg-light">
+
+        <div class="modal-footer border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-lg py-gutter-sm flex items-center justify-end gap-gutter-sm">
           <button type="button" class="btn btn-serene-secondary" data-bs-dismiss="modal">Cancel</button>
           <button type="submit" class="btn btn-serene-primary">Create User</button>
         </div>
@@ -149,7 +241,7 @@ async function handleCreateUser(e) {
   if (data.phone && data.phone.trim()) {
     data.phone = data.phone.trim();
     if (!/^0\d{9}$/.test(data.phone)) {
-      toast.warning('Phone number must be exactly 10 digits starting with 0 (e.g. 0771234567).');
+      if (typeof toast !== 'undefined') toast.warning('Phone number must be exactly 10 digits starting with 0 (e.g. 0771234567).');
       return;
     }
   } else {
@@ -164,23 +256,27 @@ async function handleCreateUser(e) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast('User created successfully: ' + result.data.username, 'success');
+      if (typeof setPendingToast === 'function') {
+        setPendingToast('User created successfully: ' + result.data.username, 'success');
+      }
       window.location.reload();
     } else {
-      toast.error('Error: ' + result.message);
+      if (typeof toast !== 'undefined') toast.error('Error: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    if (typeof toast !== 'undefined') toast.error('Request failed: ' + err.message);
   }
 }
 
 async function toggleUserStatus(userId) {
-  const confirmed = await window.sereneConfirm({
-    title: 'Change User Status',
-    message: 'Are you sure you want to toggle this user status?',
-    confirmText: 'Change Status',
-    cancelText: 'Cancel',
-  });
+  const confirmed = typeof window.sereneConfirm === 'function'
+    ? await window.sereneConfirm({
+        title: 'Change User Status',
+        message: 'Are you sure you want to toggle this user status?',
+        confirmText: 'Change Status',
+        cancelText: 'Cancel',
+      })
+    : confirm('Are you sure you want to toggle this user status?');
   if (!confirmed) return;
 
   try {
@@ -189,26 +285,30 @@ async function toggleUserStatus(userId) {
     });
     const result = await res.json();
     if (result.success) {
-      setPendingToast('User status updated successfully', 'success');
+      if (typeof setPendingToast === 'function') {
+        setPendingToast('User status updated successfully', 'success');
+      }
       window.location.reload();
     } else {
-      toast.error('Error: ' + result.message);
+      if (typeof toast !== 'undefined') toast.error('Error: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    if (typeof toast !== 'undefined') toast.error('Request failed: ' + err.message);
   }
 }
 
 async function resetUserPassword(userId, username) {
-  const newPass = await window.serenePrompt({
-    title: 'Reset Password',
-    message: `Enter new password for user <strong>${username}</strong>:`,
-    label: 'New Password:',
-    defaultValue: 'Password123!',
-    type: 'text',
-    confirmText: 'Update Password',
-    cancelText: 'Cancel',
-  });
+  const newPass = typeof window.serenePrompt === 'function'
+    ? await window.serenePrompt({
+        title: 'Reset Password',
+        message: `Enter new password for user <strong>${username}</strong>:`,
+        label: 'New Password:',
+        defaultValue: 'Password123!',
+        type: 'text',
+        confirmText: 'Update Password',
+        cancelText: 'Cancel',
+      })
+    : prompt(`Enter new password for user ${username}:`, 'Password123!');
   if (!newPass) return;
 
   try {
@@ -219,12 +319,12 @@ async function resetUserPassword(userId, username) {
     });
     const result = await res.json();
     if (result.success) {
-      toast.success(`Password reset for ${username} successfully!`);
+      if (typeof toast !== 'undefined') toast.success(`Password reset for ${username} successfully!`);
     } else {
-      toast.error('Error: ' + result.message);
+      if (typeof toast !== 'undefined') toast.error('Error: ' + result.message);
     }
   } catch (err) {
-    toast.error('Request failed: ' + err.message);
+    if (typeof toast !== 'undefined') toast.error('Request failed: ' + err.message);
   }
 }
 </script>
