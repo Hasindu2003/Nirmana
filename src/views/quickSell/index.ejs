@@ -91,28 +91,26 @@
           </span>
           <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Auto-depleted from paper stock</span>
         </div>
+        <% const quickItems = (stats.quickSellItems || []).filter(i => i.id !== null); %>
         <div class="flex flex-col gap-1">
           <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Active Print Substrates</span>
           <span class="text-2xl font-bold font-headline text-[#0037B0] dark:text-[#B7C4FF] tabular-nums">
-            <%= (stats.quickSellItems || []).length || 5 %> presets
+            <%= quickItems.length %> presets
           </span>
           <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Monitored live inventory</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. Main Interactive Product Grid (5 Touch-Friendly Stitch Substrate Cards) -->
+    <!-- 2. Main Interactive Product Grid (Touch-Friendly Stitch Substrate Cards) -->
     <section aria-label="Quick Sell Substrates" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
-      <% 
-        const fallbackItems = [
-          { name: 'A4 black and white', code: 'STK-A4-BW', price: 8, unit: 'Sheets', currentStock: 500 },
-          { name: 'A3 b&w', code: 'STK-A3-BW', price: 15, unit: 'Sheets', currentStock: 300 },
-          { name: 'A4 color', code: 'STK-A4-CLR', price: 20, unit: 'Sheets', currentStock: 500 },
-          { name: 'A3 color', code: 'STK-A3-CLR', price: 40, unit: 'Sheets', currentStock: 300 },
-          { name: 'A4 sticker', code: 'STK-A4-STK', price: 120, unit: 'Sheets', currentStock: 200 }
-        ];
-        const quickItems = (stats.quickSellItems && stats.quickSellItems.length > 0) ? stats.quickSellItems : fallbackItems;
-      %>
+      <% if (quickItems.length === 0) { %>
+        <div class="col-span-full rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-8 text-center">
+          <span class="material-symbols-outlined text-3xl text-[#747686] dark:text-[#8E90A0] mb-2">inventory_2</span>
+          <p class="text-sm font-semibold text-[#0B1C30] dark:text-[#D3E4FE] m-0">No Quick Sell materials found in database</p>
+          <p class="text-xs text-[#747686] dark:text-[#8E90A0] mt-1 mb-0">Add materials in Stock Management to enable instant counter sales.</p>
+        </div>
+      <% } %>
 
       <% quickItems.forEach((item) => { %>
         <article class="h-full rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 flex flex-col justify-between gap-4 shadow-sm hover:border-[#006C4A] dark:hover:border-[#68DBA9] transition-all">

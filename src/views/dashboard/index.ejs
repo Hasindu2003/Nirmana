@@ -253,46 +253,41 @@
         </div>
 
         <ul class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 m-0 p-0 list-unstyled">
-          <% 
-            const defaultSubstrates = [
-              { id: 1, name: 'A4 Black and White', price: 8.00, stock: 500, unit: 'Sheets' },
-              { id: 2, name: 'A3 B&W', price: 15.00, stock: 300, unit: 'Sheets' },
-              { id: 3, name: 'A4 Color', price: 20.00, stock: 450, unit: 'Sheets' },
-              { id: 4, name: 'A3 Color', price: 40.00, stock: 200, unit: 'Sheets' },
-              { id: 5, name: 'A4 Sticker', price: 120.00, stock: 150, unit: 'Sheets' }
-            ];
-            const substratesList = (stats.allStockItems && stats.allStockItems.length > 0) 
-              ? stats.allStockItems.slice(0, 5) 
-              : defaultSubstrates;
-          %>
+          <% const substratesList = (stats.allStockItems || []).slice(0, 5); %>
 
-          <% substratesList.forEach(item => { %>
-            <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-gray-50/80 dark:hover:bg-[#102034]/50 transition-colors">
-              <div class="flex flex-col gap-1 min-w-0">
-                <span class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] truncate font-headline">
-                  <%= item.name %>
-                </span>
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] tabular-nums">
-                    <%= parseFloat(item.currentStock || item.stock || 0) %> <%= item.unit || 'Sheets' %> in stock
+          <% if (substratesList.length > 0) { %>
+            <% substratesList.forEach(item => { %>
+              <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-gray-50/80 dark:hover:bg-[#102034]/50 transition-colors">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <span class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] truncate font-headline">
+                    <%= item.name %>
                   </span>
-                  <span class="text-xs font-mono font-medium text-[#747686] dark:text-[#8E90A0] tabular-nums">
-                    <%= currencySymbol %> <%= parseFloat(item.sellingPrice || item.price || 0).toFixed(2) %>
-                  </span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] tabular-nums">
+                      <%= parseFloat(item.currentStock || 0) %> <%= item.unit || 'Sheets' %> in stock
+                    </span>
+                    <span class="text-xs font-mono font-medium text-[#747686] dark:text-[#8E90A0] tabular-nums">
+                      <%= currencySymbol %> <%= parseFloat(item.sellingPrice || 0).toFixed(2) %>
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-90 shadow-sm transition-opacity" data-bs-toggle="modal" data-bs-target="#quickTransactionModal">
-                  <span class="material-symbols-outlined text-[15px]">bolt</span>
-                  <span>Quick Sell</span>
-                </button>
-                <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" data-bs-toggle="modal" data-bs-target="#officeUseModal" title="Log wastage or damage">
-                  <span class="material-symbols-outlined text-[16px]">delete</span>
-                </button>
-              </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-90 shadow-sm transition-opacity" onclick="triggerQuickSell(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.sellingPrice || 0) %>, '<%= item.unit || 'Sheets' %>', <%= parseFloat(item.currentStock || 0) %>)">
+                    <span class="material-symbols-outlined text-[15px]">bolt</span>
+                    <span>Quick Sell</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="window.quickStockRemove(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.currentStock || 0) %>, '<%= item.unit || 'Sheets' %>')" title="Log wastage or damage">
+                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                  </button>
+                </div>
+              </li>
+            <% }) %>
+          <% } else { %>
+            <li class="px-4 py-8 text-center text-sm text-[#747686] dark:text-[#8E90A0]">
+              No materials registered yet.
             </li>
-          <% }) %>
+          <% } %>
         </ul>
         
         <div class="p-3 border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50/40 dark:bg-[#102034]/40 text-center">
