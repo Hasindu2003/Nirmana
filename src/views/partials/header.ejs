@@ -376,6 +376,13 @@
       border-color: #B7C4FF !important;
       box-shadow: 0 0 0 0.25rem rgba(183, 196, 255, 0.25) !important;
     }
+
+    /* Adaptive Nirmana Logo for Light & Dark Backgrounds */
+    html.dark .nirmana-logo-adaptive,
+    html[data-bs-theme="dark"] .nirmana-logo-adaptive,
+    html[data-theme="dark"] .nirmana-logo-adaptive {
+      filter: brightness(0) invert(1) !important;
+    }
   </style>
 </head>
 <body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased selection:bg-light-primary/20 dark:selection:bg-dark-primary/25 min-h-screen">

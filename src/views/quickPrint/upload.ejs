@@ -109,6 +109,11 @@
       background-color: #16263B !important;
       color: #D3E4FE !important;
     }
+    html.dark .kiosk-logo,
+    html[data-bs-theme="dark"] .kiosk-logo,
+    html[data-theme="dark"] .kiosk-logo {
+      filter: brightness(0) invert(1) !important;
+    }
     .mobile-upload-container {
       max-width: 560px;
       margin: 0 auto;
