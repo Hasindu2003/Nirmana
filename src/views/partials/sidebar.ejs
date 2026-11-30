@@ -2,16 +2,16 @@
 <div id="sidebar-backdrop" class="fixed inset-0 z-40 bg-black/40 dark:bg-black/70 hidden lg:hidden transition-opacity duration-200" aria-hidden="true" onclick="closeSidebarDrawer()"></div>
 
 <!-- Left Sidebar Navigation (260px fixed desktop, collapsible drawer mobile) -->
-<aside id="app-sidebar" aria-label="Primary Sidebar Navigation" class="fixed inset-y-0 left-0 z-50 w-[260px] h-screen flex flex-col bg-white dark:bg-[#0B1C30] border-r border-[#C4C5D7]/50 dark:border-[#434655]/60 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out select-none">
+<aside id="app-sidebar" aria-label="Primary Sidebar Navigation" class="fixed inset-y-0 left-0 z-50 w-[260px] h-screen flex flex-col bg-white dark:bg-[#03045E] border-r border-[#90E0EF]/50 dark:border-[#0077B6]/60 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out select-none">
   
   <!-- Sidebar Brand Header -->
-  <div class="px-4 py-3 flex items-center justify-between border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 shrink-0">
+  <div class="px-4 py-3 flex items-center justify-between border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 shrink-0">
     <a href="<%= (currentUser && currentUser.role === 'CUSTOMER') ? '/portal' : '/dashboard' %>" class="flex-1 flex items-center justify-center text-decoration-none group focus:outline-none" title="Nirmana Printing — When quality really matters">
       <img src="/images/logo.png" alt="Nirmana Printing — When quality really matters" class="h-12 w-auto max-w-full object-contain transition-transform duration-200 group-hover:scale-[1.02] nirmana-logo-adaptive">
     </a>
 
     <!-- Mobile Close Button -->
-    <button type="button" aria-label="Close navigation menu" onclick="closeSidebarDrawer()" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#747686] dark:text-[#8E90A0] hover:bg-gray-100 dark:hover:bg-[#102034] transition-colors shrink-0 ml-2">
+    <button type="button" aria-label="Close navigation menu" onclick="closeSidebarDrawer()" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3A6A8C] dark:text-[#74C7DE] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] transition-colors shrink-0 ml-2">
       <span class="material-symbols-outlined text-[20px]">close</span>
     </button>
   </div>
@@ -22,26 +22,26 @@
     <% if (currentUser && currentUser.role === 'CUSTOMER') { %>
       <!-- CUSTOMER WORKSPACES -->
       <div class="flex flex-col gap-1">
-        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">
+        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">
           Customer Portal
         </div>
         
-        <a href="/portal" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'portal') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/portal" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'portal') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">grid_view</span>
           <span>My Dashboard</span>
         </a>
 
-        <a href="/portal#ordersSection" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white">
+        <a href="/portal#ordersSection" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white">
           <span class="material-symbols-outlined text-[19px]">receipt_long</span>
           <span>My Orders &amp; Slips</span>
         </a>
 
-        <a href="/products" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'products') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/products" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'products') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">sell</span>
           <span>Products &amp; Rates</span>
         </a>
 
-        <a href="/upload" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'guest-upload') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/upload" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'guest-upload') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">cloud_upload</span>
           <span>Upload Print Files</span>
         </a>
@@ -49,23 +49,23 @@
     <% } else { %>
       <!-- SECTION 1: CORE WORKSPACES -->
       <div class="flex flex-col gap-1">
-        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">
+        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">
           Core Workspaces
         </div>
 
-        <a href="/dashboard" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'dashboard') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/dashboard" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'dashboard') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="flex items-center gap-3">
             <span class="material-symbols-outlined text-[19px]">grid_view</span>
             <span>Dashboard</span>
           </span>
         </a>
 
-        <a href="/quick-sell" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-sell') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/quick-sell" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-sell') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-[19px] text-[#006C4A] dark:text-[#68DBA9]">bolt</span>
+            <span class="material-symbols-outlined text-[19px] text-[#0077B6] dark:text-[#00B4D8]">bolt</span>
             <span>Quick Sell</span>
           </span>
-          <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#82F5C1]/50 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] uppercase tracking-wider">
+          <span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#CAF0F8]/50 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] uppercase tracking-wider">
             COUNTER
           </span>
         </a>
@@ -73,23 +73,23 @@
 
       <!-- SECTION 2: PRINT PRODUCTION -->
       <div class="flex flex-col gap-1">
-        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">
+        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">
           Print Production
         </div>
 
-        <a href="/orders" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'orders') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/orders" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'orders') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">description</span>
           <span>Printing Orders</span>
         </a>
 
-        <a href="/orders?type=frame" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'frames') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/orders?type=frame" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'frames') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px] text-amber-500">filter_frames</span>
           <span>Photo Frames Studio</span>
         </a>
 
-        <a href="/quick-print" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-print') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/quick-print" data-turbo="false" class="flex items-center justify-between px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-print') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-[19px] text-[#006C4A] dark:text-[#68DBA9]">qr_code_2</span>
+            <span class="material-symbols-outlined text-[19px] text-[#0077B6] dark:text-[#00B4D8]">qr_code_2</span>
             <span>Quick Print (QR)</span>
           </span>
           <span class="badge bg-danger rounded-pill px-1.5 py-0.5 text-[10px]" id="sidebarQuickBadge" style="display: none;">NEW</span>
@@ -98,26 +98,26 @@
 
       <!-- SECTION 3: SALES & INVENTORY -->
       <div class="flex flex-col gap-1">
-        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">
+        <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">
           Sales &amp; Inventory
         </div>
 
-        <a href="/pos" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'pos') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/pos" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'pos') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">point_of_sale</span>
           <span>Point of Sale (POS)</span>
         </a>
 
-        <a href="/stock" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'stock') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/stock" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'stock') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">inventory_2</span>
           <span>Stock Management</span>
         </a>
 
-        <a href="/products" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'products') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/products" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'products') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">sell</span>
           <span>Products &amp; Catalog</span>
         </a>
 
-        <a href="/customers" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'customers') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/customers" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'customers') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
           <span class="material-symbols-outlined text-[19px]">group</span>
           <span>Customers &amp; Accounts</span>
         </a>
@@ -126,11 +126,11 @@
       <!-- SECTION 4: ADMINISTRATION -->
       <% if (currentUser && (currentUser.role === 'ADMIN' || currentUser.role === 'OWNER')) { %>
         <div class="flex flex-col gap-1">
-          <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">
+          <div class="px-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">
             Administration
           </div>
 
-          <a href="/users" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'users') ? 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] font-semibold border-l-2 border-[#0037B0] dark:border-[#B7C4FF]' : 'text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-100 dark:hover:bg-[#102034] hover:text-[#0B1C30] dark:hover:text-white' %>">
+          <a href="/users" data-turbo="false" class="flex items-center gap-3 px-3 py-2 rounded-md transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'users') ? 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] font-semibold border-l-2 border-[#0077B6] dark:border-[#90E0EF]' : 'text-[#16325C] dark:text-[#90E0EF] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F] hover:text-[#03045E] dark:hover:text-white' %>">
             <span class="material-symbols-outlined text-[19px]">admin_panel_settings</span>
             <span>User Administration</span>
           </a>
@@ -141,7 +141,7 @@
   </nav>
 
   <!-- Bottom Profile Footer -->
-  <div class="p-3 border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50/70 dark:bg-[#0B1C30] shrink-0">
+  <div class="p-3 border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/70 dark:bg-[#03045E] shrink-0">
     <div class="flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <!-- Initials Avatar -->
@@ -157,14 +157,14 @@
             }
           }
         %>
-        <div class="w-8 h-8 rounded-full bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] font-semibold text-[12px] flex items-center justify-center shrink-0">
+        <div class="w-8 h-8 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] font-semibold text-[12px] flex items-center justify-center shrink-0">
           <%= initials %>
         </div>
         <div class="flex flex-col min-w-0">
-          <span class="text-[13px] font-semibold text-[#0B1C30] dark:text-[#D3E4FE] truncate font-headline leading-tight">
+          <span class="text-[13px] font-semibold text-[#03045E] dark:text-[#CAF0F8] truncate font-headline leading-tight">
             <%= currentUser ? (currentUser.fullName || currentUser.username) : 'Nirmana Staff' %>
           </span>
-          <span class="text-[10px] font-medium text-[#747686] dark:text-[#8E90A0] truncate">
+          <span class="text-[10px] font-medium text-[#3A6A8C] dark:text-[#74C7DE] truncate">
             <%= currentUser ? (currentUser.role === 'ADMIN' || currentUser.role === 'OWNER' ? 'Owner / Admin' : (currentUser.role === 'CUSTOMER' ? 'Customer' : 'Store Staff')) : 'Operations Desk' %>
           </span>
         </div>
@@ -172,10 +172,10 @@
 
       <!-- Theme Toggle & Logout -->
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" class="theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-[#747686] dark:text-[#8E90A0] hover:bg-gray-200/60 dark:hover:bg-[#102034] transition-colors" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
+        <button type="button" class="theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3A6A8C] dark:text-[#74C7DE] hover:bg-[#90E0EF]/70/60 dark:hover:bg-[#06186F] transition-colors" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">
           <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px]">dark_mode</span>
         </button>
-        <a href="/logout" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#747686] dark:text-[#8E90A0] hover:bg-red-100 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors text-decoration-none" title="Log out" aria-label="Log out">
+        <a href="/logout" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3A6A8C] dark:text-[#74C7DE] hover:bg-red-100 dark:hover:bg-red-950/40 hover:text-red-600 dark:hover:text-red-400 transition-colors text-decoration-none" title="Log out" aria-label="Log out">
           <span class="material-symbols-outlined text-[18px]">logout</span>
         </a>
       </div>
@@ -185,18 +185,18 @@
 </aside>
 
 <!-- Mobile Top Header Bar (lg:hidden) -->
-<header class="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white dark:bg-[#0B1C30] border-b border-[#C4C5D7]/50 dark:border-[#434655]/60">
-  <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+<header class="lg:hidden sticky top-0 z-30 flex items-center justify-between h-14 px-4 bg-white dark:bg-[#03045E] border-b border-[#90E0EF]/50 dark:border-[#0077B6]/60">
+  <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]">
     <span class="material-symbols-outlined text-[22px]">menu</span>
   </button>
   <a href="<%= (currentUser && currentUser.role === 'CUSTOMER') ? '/portal' : '/dashboard' %>" class="flex items-center text-decoration-none" title="Nirmana Printing">
     <img src="/images/logo.png" alt="Nirmana Printing" class="h-10 w-auto max-w-[160px] object-contain nirmana-logo-adaptive">
   </a>
   <div class="flex items-center gap-1">
-    <button type="button" class="theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-[#747686] dark:text-[#8E90A0] hover:bg-gray-100 dark:hover:bg-[#102034]" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">
+    <button type="button" class="theme-toggle-btn inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3A6A8C] dark:text-[#74C7DE] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">
       <span class="material-symbols-outlined text-[18px]">dark_mode</span>
     </button>
-    <a href="/logout" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#747686] dark:text-[#8E90A0] hover:text-red-500" title="Log out">
+    <a href="/logout" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-[#3A6A8C] dark:text-[#74C7DE] hover:text-red-500" title="Log out">
       <span class="material-symbols-outlined text-[18px]">logout</span>
     </a>
   </div>

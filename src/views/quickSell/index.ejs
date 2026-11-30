@@ -4,29 +4,29 @@
 <main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
   
   <!-- Operational Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#03045E]/95 backdrop-blur-sm border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 px-4 lg:px-6 py-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
       
       <!-- Breadcrumb + Live Operational Status Pill -->
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
         <nav aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
-            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
-              <a href="/dashboard" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">Dashboard</a>
+            <li class="flex items-center gap-1.5 text-[#3A6A8C] dark:text-[#74C7DE]">
+              <a href="/dashboard" class="text-decoration-none text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#0077B6] dark:hover:text-[#90E0EF]">Dashboard</a>
               <span class="material-symbols-outlined text-[15px]">chevron_right</span>
             </li>
-            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+            <li aria-current="page" class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
               Quick Sell Counter
             </li>
           </ol>
         </nav>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
-          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20 dark:border-[#00B4D8]/30">
+          <span class="w-2 h-2 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] animate-pulse shrink-0"></span>
           <span>Live Counter &bull; Today, <%= formatDateTime(new Date(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) %></span>
         </span>
       </div>
@@ -37,12 +37,12 @@
           <span class="material-symbols-outlined text-[16px]">delete</span>
           <span>Manual Wastage Removal</span>
         </button>
-        <a href="/pos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-[#102034] text-[#0B1C30] dark:text-[#D3E4FE] border border-[#C4C5D7]/60 dark:border-[#434655] hover:bg-gray-50 dark:hover:bg-[#1B2B3F] text-decoration-none transition-colors">
-          <span class="material-symbols-outlined text-[16px] text-[#006C4A] dark:text-[#68DBA9]">point_of_sale</span>
+        <a href="/pos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/60 dark:border-[#0077B6] hover:bg-[#E4F6FC] dark:hover:bg-[#0A2B8A] text-decoration-none transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-[#0077B6] dark:text-[#00B4D8]">point_of_sale</span>
           <span>Full POS Register</span>
         </a>
-        <a href="/stock" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-[#102034] text-[#0B1C30] dark:text-[#D3E4FE] border border-[#C4C5D7]/60 dark:border-[#434655] hover:bg-gray-50 dark:hover:bg-[#1B2B3F] text-decoration-none transition-colors">
-          <span class="material-symbols-outlined text-[16px] text-[#0037B0] dark:text-[#B7C4FF]">inventory_2</span>
+        <a href="/stock" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/60 dark:border-[#0077B6] hover:bg-[#E4F6FC] dark:hover:bg-[#0A2B8A] text-decoration-none transition-colors">
+          <span class="material-symbols-outlined text-[16px] text-[#0077B6] dark:text-[#90E0EF]">inventory_2</span>
           <span>Stock Management</span>
         </a>
       </div>
@@ -54,50 +54,50 @@
   <div class="p-4 lg:p-6 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
 
     <!-- 1. Top Stat Banner (Stitch Layout) -->
-    <section aria-label="Quick Sell Counter Summary" class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col gap-4">
+    <section aria-label="Quick Sell Counter Summary" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-col gap-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-3">
-          <div class="w-10 h-10 rounded-lg bg-[#006C4A]/10 dark:bg-[#68DBA9]/15 text-[#006C4A] dark:text-[#68DBA9] flex items-center justify-center shrink-0">
+          <div class="w-10 h-10 rounded-lg bg-[#0077B6]/10 dark:bg-[#00B4D8]/15 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-[24px]">bolt</span>
           </div>
           <div>
-            <h1 class="text-lg font-bold text-[#0B1C30] dark:text-[#D3E4FE] m-0 font-headline">
+            <h1 class="text-lg font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
               Quick Sell Counter
             </h1>
-            <p class="text-xs text-[#747686] dark:text-[#8E90A0] m-0">
+            <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] m-0">
               High-frequency counter sales with <strong>automatic inventory depletion (Office Use)</strong> and <strong>manual wastage tracking</strong>.
             </p>
           </div>
         </div>
 
-        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
-          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] shrink-0"></span>
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8]">
+          <span class="w-2 h-2 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] shrink-0"></span>
           <span>Auto Stock Depletion Active</span>
         </span>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[#C4C5D7]/30 dark:border-[#434655]/40">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3 border-t border-[#90E0EF]/30 dark:border-[#0077B6]/40">
         <div class="flex flex-col gap-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Total Today Quick Revenue</span>
-          <span class="text-2xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Today Quick Revenue</span>
+          <span class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
             <%= currencySymbol %> <%= (stats.dailyBusiness.posQuickPrintRevenue !== undefined ? stats.dailyBusiness.posQuickPrintRevenue : (stats.dailyBusiness.posTotalRevenue || 0)).toFixed(2) %>
           </span>
-          <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]"><%= stats.dailyBusiness.posSalesCount || 0 %> sales transactions today</span>
+          <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]"><%= stats.dailyBusiness.posSalesCount || 0 %> sales transactions today</span>
         </div>
         <div class="flex flex-col gap-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Consumed Sheets (Office Use)</span>
-          <span class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Consumed Sheets (Office Use)</span>
+          <span class="text-2xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
             <%= (stats.dailyBusiness.officeUseTotalQty || 0).toFixed(0) %> Sheets
           </span>
-          <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Auto-depleted from paper stock</span>
+          <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]">Auto-depleted from paper stock</span>
         </div>
         <% const quickItems = (stats.quickSellItems || []).filter(i => i.id !== null); %>
         <div class="flex flex-col gap-1">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Active Print Substrates</span>
-          <span class="text-2xl font-bold font-headline text-[#0037B0] dark:text-[#B7C4FF] tabular-nums">
+          <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Active Print Substrates</span>
+          <span class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#90E0EF] tabular-nums">
             <%= quickItems.length %> presets
           </span>
-          <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Monitored live inventory</span>
+          <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]">Monitored live inventory</span>
         </div>
       </div>
     </section>
@@ -105,41 +105,41 @@
     <!-- 2. Main Interactive Product Grid (Touch-Friendly Stitch Substrate Cards) -->
     <section aria-label="Quick Sell Substrates" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
       <% if (quickItems.length === 0) { %>
-        <div class="col-span-full rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-8 text-center">
-          <span class="material-symbols-outlined text-3xl text-[#747686] dark:text-[#8E90A0] mb-2">inventory_2</span>
-          <p class="text-sm font-semibold text-[#0B1C30] dark:text-[#D3E4FE] m-0">No Quick Sell materials found in database</p>
-          <p class="text-xs text-[#747686] dark:text-[#8E90A0] mt-1 mb-0">Add materials in Stock Management to enable instant counter sales.</p>
+        <div class="col-span-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-8 text-center">
+          <span class="material-symbols-outlined text-3xl text-[#3A6A8C] dark:text-[#74C7DE] mb-2">inventory_2</span>
+          <p class="text-sm font-semibold text-[#03045E] dark:text-[#CAF0F8] m-0">No Quick Sell materials found in database</p>
+          <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] mt-1 mb-0">Add materials in Stock Management to enable instant counter sales.</p>
         </div>
       <% } %>
 
       <% quickItems.forEach((item) => { %>
-        <article class="h-full rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 flex flex-col justify-between gap-4 shadow-sm hover:border-[#006C4A] dark:hover:border-[#68DBA9] transition-all">
+        <article class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-4 shadow-sm hover:border-[#0077B6] dark:hover:border-[#00B4D8] transition-all">
           <div class="flex flex-col gap-3">
             <div class="flex items-start justify-between gap-2">
               <div class="flex flex-col">
-                <h2 class="text-base font-bold text-[#0B1C30] dark:text-[#D3E4FE] m-0 font-headline capitalize">
+                <h2 class="text-base font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline capitalize">
                   <%= item.name %>
                 </h2>
-                <span class="text-xs text-[#747686] dark:text-[#8E90A0] font-mono mt-0.5">
+                <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] font-mono mt-0.5">
                   <%= item.code || 'RAW-STOCK' %> &bull; Unit: <%= item.unit || 'Sheets' %> &bull; Office Use: Auto -1
                 </span>
               </div>
-              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold <%= item.currentStock > 30 ? 'bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]' : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300' %> shrink-0 tabular-nums">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold <%= item.currentStock > 30 ? 'bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8]' : 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300' %> shrink-0 tabular-nums">
                 <%= parseFloat(item.currentStock) %> <%= item.unit || 'Sheets' %>
               </span>
             </div>
 
             <div class="flex items-baseline gap-1">
-              <span class="text-2xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums">
+              <span class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
                 <%= currencySymbol %> <%= parseFloat(item.price).toFixed(2) %>
               </span>
-              <span class="text-xs text-[#747686] dark:text-[#8E90A0]">/ <%= item.unit ? item.unit.toLowerCase() : 'sheet' %></span>
+              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">/ <%= item.unit ? item.unit.toLowerCase() : 'sheet' %></span>
             </div>
           </div>
 
-          <div class="flex flex-col gap-2 pt-2 border-t border-[#C4C5D7]/30 dark:border-[#434655]/40">
+          <div class="flex flex-col gap-2 pt-2 border-t border-[#90E0EF]/30 dark:border-[#0077B6]/40">
             <!-- 1-Click Quick Sell Button -->
-            <button type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md text-sm font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] hover:opacity-90 shadow-sm transition-opacity" onclick="triggerQuickSell(<%= item.id ? item.id : 'null' %>, '<%= escape(item.name) %>', <%= item.price %>, '<%= item.unit %>', <%= item.currentStock %>)">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-md text-sm font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity" onclick="triggerQuickSell(<%= item.id ? item.id : 'null' %>, '<%= escape(item.name) %>', <%= item.price %>, '<%= item.unit %>', <%= item.currentStock %>)">
               <span class="material-symbols-outlined text-[18px]">bolt</span>
               <span>Quick Sell</span>
             </button>
@@ -158,20 +158,20 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       
       <!-- Custom Stock Sale Box -->
-      <div class="lg:col-span-5 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col gap-3">
+      <div class="lg:col-span-5 rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-col gap-3">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">tune</span>
-          <h3 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] m-0 font-headline">
+          <span class="material-symbols-outlined text-[20px] text-[#0077B6] dark:text-[#90E0EF]">tune</span>
+          <h3 class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
             Custom Stock Sale / Deplete
           </h3>
         </div>
-        <p class="text-xs text-[#747686] dark:text-[#8E90A0] m-0">
+        <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] m-0">
           Sell or log wastage for any other registered paper substrate or raw material:
         </p>
 
         <div class="flex flex-col gap-1">
-          <label class="text-xs font-semibold text-[#0B1C30] dark:text-[#D3E4FE]">Choose Material</label>
-          <select class="w-full rounded-md border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50/60 dark:bg-[#102034] text-xs py-2 px-2.5 text-[#0B1C30] dark:text-[#D3E4FE] focus:ring-1 focus:ring-[#0037B0]" id="customStockSelector" onchange="onCustomStockSelectChange(this)">
+          <label class="text-xs font-semibold text-[#03045E] dark:text-[#CAF0F8]">Choose Material</label>
+          <select class="w-full rounded-md border border-[#90E0EF]/60 dark:border-[#0077B6] bg-[#E4F6FC]/60 dark:bg-[#06186F] text-xs py-2 px-2.5 text-[#03045E] dark:text-[#CAF0F8] focus:ring-1 focus:ring-[#0077B6]" id="customStockSelector" onchange="onCustomStockSelectChange(this)">
             <option value="">-- Choose item from store inventory --</option>
             <% if (stats.allStockItems && stats.allStockItems.length > 0) { %>
               <% stats.allStockItems.forEach(stk => { %>
@@ -189,21 +189,21 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2" id="customStockDetailsBox" style="display: none;">
-          <div class="p-2.5 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]">
-            <span class="text-[11px] text-[#747686] dark:text-[#8E90A0] block">In Stock:</span>
-            <span class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums" id="customStockQtyDisplay">0</span>
-            <span class="text-xs text-[#747686] dark:text-[#8E90A0]" id="customStockUnitDisplay">Units</span>
+          <div class="p-2.5 rounded-lg bg-[#E4F6FC] dark:bg-[#06186F] border border-[#90E0EF]/40 dark:border-[#0077B6]">
+            <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] block">In Stock:</span>
+            <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] tabular-nums" id="customStockQtyDisplay">0</span>
+            <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]" id="customStockUnitDisplay">Units</span>
           </div>
-          <div class="p-2.5 rounded-lg bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]">
-            <span class="text-[11px] text-[#747686] dark:text-[#8E90A0] block">Selling Price:</span>
-            <span class="text-sm font-bold text-[#006C4A] dark:text-[#68DBA9] tabular-nums">
+          <div class="p-2.5 rounded-lg bg-[#E4F6FC] dark:bg-[#06186F] border border-[#90E0EF]/40 dark:border-[#0077B6]">
+            <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] block">Selling Price:</span>
+            <span class="text-sm font-bold text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
               <%= currencySymbol %> <span id="customStockPriceDisplay">0.00</span>
             </span>
           </div>
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-semibold bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] disabled:opacity-50 transition-opacity" id="customQuickSellBtn" onclick="triggerCustomStockSell()" disabled>
+          <button type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-md text-xs font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E] disabled:opacity-50 transition-opacity" id="customQuickSellBtn" onclick="triggerCustomStockSell()" disabled>
             <span class="material-symbols-outlined text-[16px]">bolt</span>
             <span>Quick Sell</span>
           </button>
@@ -215,23 +215,23 @@
       </div>
 
       <!-- Live Counter Activity Table -->
-      <div class="lg:col-span-7 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-col gap-3">
+      <div class="lg:col-span-7 rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[20px] text-[#006C4A] dark:text-[#68DBA9]">receipt_long</span>
-            <h3 class="text-sm font-bold text-[#0B1C30] dark:text-[#D3E4FE] m-0 font-headline">
+            <span class="material-symbols-outlined text-[20px] text-[#0077B6] dark:text-[#00B4D8]">receipt_long</span>
+            <h3 class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
               Today's Counter Activity
             </h3>
           </div>
-          <a href="/pos" class="text-xs font-semibold text-[#0037B0] dark:text-[#B7C4FF] text-decoration-none">
+          <a href="/pos" class="text-xs font-semibold text-[#0077B6] dark:text-[#90E0EF] text-decoration-none">
             View POS &rarr;
           </a>
         </div>
 
         <% if (stats.recentTransactions && stats.recentTransactions.length > 0) { %>
-          <div class="overflow-x-auto border border-[#C4C5D7]/40 dark:border-[#434655]/60 rounded-lg">
+          <div class="overflow-x-auto border border-[#90E0EF]/40 dark:border-[#0077B6]/60 rounded-lg">
             <table class="w-full text-left text-xs">
-              <thead class="bg-gray-50 dark:bg-[#102034] text-[#747686] dark:text-[#8E90A0] uppercase font-bold">
+              <thead class="bg-[#E4F6FC] dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold">
                 <tr>
                   <th class="p-2.5">Time</th>
                   <th class="p-2.5">Type</th>
@@ -240,10 +240,10 @@
                   <th class="p-2.5 text-right">Staff</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE]">
+              <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
                 <% stats.recentTransactions.slice(0, 7).forEach(t => { %>
-                  <tr class="hover:bg-gray-50/80 dark:hover:bg-[#16263B]/60 transition-colors">
-                    <td class="p-2.5 text-[#747686] dark:text-[#8E90A0] tabular-nums">
+                  <tr class="hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A]/60 transition-colors">
+                    <td class="p-2.5 text-[#3A6A8C] dark:text-[#74C7DE] tabular-nums">
                       <%= formatDateTime(t.createdAt, { hour: '2-digit', minute: '2-digit' }) %>
                     </td>
                     <td class="p-2.5">
@@ -254,16 +254,16 @@
                       <% } else if (t.notes && (t.notes.toLowerCase().includes('waste') || t.notes.toLowerCase().includes('misprint'))) { %>
                         <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300">Wastage</span>
                       <% } else { %>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200"><%= t.type %></span>
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#CAF0F8]/60 dark:bg-gray-800 text-gray-800 dark:text-gray-200"><%= t.type %></span>
                       <% } %>
                     </td>
                     <td class="p-2.5 font-bold truncate max-w-[150px]">
                       <%= t.stockItem ? t.stockItem.name : 'Material' %>
                     </td>
-                    <td class="p-2.5 text-center font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-red-600 dark:text-red-400' %>">
+                    <td class="p-2.5 text-center font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#0077B6] dark:text-[#00B4D8]' : 'text-red-600 dark:text-red-400' %>">
                       <%= t.type === 'IN' ? '+' : '-' %><%= parseFloat(t.quantity) %>
                     </td>
-                    <td class="p-2.5 text-right text-[#747686] dark:text-[#8E90A0]">
+                    <td class="p-2.5 text-right text-[#3A6A8C] dark:text-[#74C7DE]">
                       <%= t.createdBy ? (t.createdBy.fullName || t.createdBy.username) : 'Staff' %>
                     </td>
                   </tr>
@@ -272,7 +272,7 @@
             </table>
           </div>
         <% } else { %>
-          <div class="text-center py-6 text-xs text-[#747686] dark:text-[#8E90A0]">
+          <div class="text-center py-6 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
             No counter transactions recorded yet today. Click any material card above to start selling!
           </div>
         <% } %>

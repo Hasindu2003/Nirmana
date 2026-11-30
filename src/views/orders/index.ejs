@@ -4,29 +4,29 @@
 <main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
 
   <!-- Operational Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#03045E]/95 backdrop-blur-sm border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 px-4 lg:px-6 py-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
       
       <!-- Breadcrumb + Live Operational Status Pill -->
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
         <nav aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
-            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
-              <a href="/dashboard" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">Dashboard</a>
+            <li class="flex items-center gap-1.5 text-[#3A6A8C] dark:text-[#74C7DE]">
+              <a href="/dashboard" class="text-decoration-none text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#0077B6] dark:hover:text-[#90E0EF]">Dashboard</a>
               <span class="material-symbols-outlined text-[15px]">chevron_right</span>
             </li>
-            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+            <li aria-current="page" class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
               <%= typeFilter === 'frame' ? 'Photo Frames Studio' : 'Commercial Printing Orders' %>
             </li>
           </ol>
         </nav>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
-          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20 dark:border-[#00B4D8]/30">
+          <span class="w-2 h-2 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] animate-pulse shrink-0"></span>
           <span>Live Operations</span>
         </span>
       </div>
@@ -47,7 +47,7 @@
             <span>New Frame Order</span>
           </a>
         <% } else { %>
-          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
+          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
             <span class="material-symbols-outlined text-[16px]">add</span>
             <span>New Print Order</span>
           </a>
@@ -61,27 +61,27 @@
   <div class="p-4 lg:p-6 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
 
     <!-- 1. Workspace Header & Partition Switcher -->
-    <section aria-label="Orders Workspace Switcher" class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+    <section aria-label="Orders Workspace Switcher" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg <%= typeFilter === 'frame' ? 'bg-amber-500/10 text-amber-500' : 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF]' %> flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-lg <%= typeFilter === 'frame' ? 'bg-amber-500/10 text-amber-500' : 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF]' %> flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-[22px]"><%= typeFilter === 'frame' ? 'filter_frames' : 'description' %></span>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-[#0B1C30] dark:text-[#D3E4FE] m-0 font-headline">
+          <h1 class="text-lg font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
             <%= typeFilter === 'frame' ? 'Photo Frames Studio Queue' : 'Commercial & General Printing Orders' %>
           </h1>
-          <p class="text-xs text-[#747686] dark:text-[#8E90A0] m-0">
+          <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] m-0">
             <%= typeFilter === 'frame' ? 'Custom wooden moulding, portrait mounts & canvas glass frames' : 'Production queue for mugs, books, flyers, cards, and documents' %>
           </p>
         </div>
       </div>
 
       <!-- Segmented Workspace Switcher -->
-      <div class="inline-flex p-1 rounded-lg bg-gray-100 dark:bg-[#102034] border border-[#C4C5D7]/40 dark:border-[#434655]/60" role="group">
-        <a href="/orders" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter !== 'frame' ? 'bg-white dark:bg-[#1B2B3F] text-[#0037B0] dark:text-[#B7C4FF] shadow-xs' : 'text-[#747686] dark:text-[#8E90A0] hover:text-[#0B1C30] dark:hover:text-white' %>">
+      <div class="inline-flex p-1 rounded-lg bg-[#CAF0F8]/60 dark:bg-[#06186F] border border-[#90E0EF]/40 dark:border-[#0077B6]/60" role="group">
+        <a href="/orders" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter !== 'frame' ? 'bg-white dark:bg-[#0A2B8A] text-[#0077B6] dark:text-[#90E0EF] shadow-xs' : 'text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#03045E] dark:hover:text-white' %>">
           Commercial Orders (<%= typeof totalGeneralCount !== 'undefined' ? totalGeneralCount : 0 %>)
         </a>
-        <a href="/orders?type=frame" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter === 'frame' ? 'bg-white dark:bg-[#1B2B3F] text-amber-500 shadow-xs' : 'text-[#747686] dark:text-[#8E90A0] hover:text-[#0B1C30] dark:hover:text-white' %>">
+        <a href="/orders?type=frame" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter === 'frame' ? 'bg-white dark:bg-[#0A2B8A] text-amber-500 shadow-xs' : 'text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#03045E] dark:hover:text-white' %>">
           Photo Frames Studio (<%= typeof totalFrameCount !== 'undefined' ? totalFrameCount : 0 %>)
         </a>
       </div>
@@ -92,68 +92,68 @@
       <section aria-label="Orders Financial Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
         
         <!-- Total Orders -->
-        <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Total Orders</span>
-            <span class="w-8 h-8 rounded-lg bg-gray-100 dark:bg-[#102034] text-[#747686] dark:text-[#8E90A0] flex items-center justify-center shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Orders</span>
+            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">receipt</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums">
+            <span class="text-3xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
               <%= ordersSummary.totalOrders %>
             </span>
-            <span class="text-xs text-[#006C4A] dark:text-[#68DBA9] font-medium">
+            <span class="text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">
               <%= ordersSummary.completedCount %> completed
             </span>
           </div>
         </div>
 
         <!-- Total Billed Value -->
-        <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Total Billed Value</span>
-            <span class="w-8 h-8 rounded-lg bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] flex items-center justify-center shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Billed Value</span>
+            <span class="w-8 h-8 rounded-lg bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">sell</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums">
+            <span class="text-2xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
               <%= currencySymbol %> <%= ordersSummary.totalBilled.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-xs text-[#747686] dark:text-[#8E90A0]">Gross order sales</span>
+            <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Gross order sales</span>
           </div>
         </div>
 
         <!-- Total Collected -->
-        <div class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Total Collected</span>
-            <span class="w-8 h-8 rounded-lg bg-[#82F5C1]/40 dark:bg-[#005137] text-[#006C4A] dark:text-[#68DBA9] flex items-center justify-center shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Collected</span>
+            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">payments</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums">
+            <span class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
               <%= currencySymbol %> <%= ordersSummary.totalGiven.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-xs text-[#006C4A] dark:text-[#68DBA9] font-medium">Advances &amp; Settled</span>
+            <span class="text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">Advances &amp; Settled</span>
           </div>
         </div>
 
         <!-- Yet to Give (Due) -->
-        <div class="rounded-xl bg-white dark:bg-[#0B1C30] border <%= ordersSummary.totalDue > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#C4C5D7]/50 dark:border-[#434655]/60' %> p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="rounded-xl bg-white dark:bg-[#03045E] border <%= ordersSummary.totalDue > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#90E0EF]/50 dark:border-[#0077B6]/60' %> p-4 flex flex-col justify-between gap-3 shadow-sm">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Yet To Collect (Due)</span>
-            <span class="w-8 h-8 rounded-lg <%= ordersSummary.totalDue > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-gray-100 dark:bg-[#102034] text-[#747686] dark:text-[#8E90A0]' %> flex items-center justify-center shrink-0">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Yet To Collect (Due)</span>
+            <span class="w-8 h-8 rounded-lg <%= ordersSummary.totalDue > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE]' %> flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]"><%= ordersSummary.totalDue > 0 ? 'hourglass_bottom' : 'check_circle' %></span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#006C4A] dark:text-[#68DBA9]' %> tabular-nums">
+            <span class="text-2xl font-bold font-headline <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#0077B6] dark:text-[#00B4D8]' %> tabular-nums">
               <%= currencySymbol %> <%= ordersSummary.totalDue.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-xs <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#006C4A] dark:text-[#68DBA9]' %>">
+            <span class="text-xs <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#0077B6] dark:text-[#00B4D8]' %>">
               <%= ordersSummary.totalDue > 0 ? 'Uncollected balance' : 'All settled' %>
             </span>
           </div>
@@ -163,44 +163,44 @@
     <% } %>
 
     <!-- 3. Status Tabs Filter & High-Contrast Orders Data Table -->
-    <section aria-label="Orders Data Table" class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm overflow-hidden flex flex-col">
+    <section aria-label="Orders Data Table" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 shadow-sm overflow-hidden flex flex-col">
       
       <!-- Table Header & Controls Bar -->
-      <div class="p-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 flex flex-wrap items-center justify-between gap-3 bg-gray-50/60 dark:bg-[#102034]/60">
+      <div class="p-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 flex flex-wrap items-center justify-between gap-3 bg-[#E4F6FC]/60 dark:bg-[#06186F]/60">
         
         <!-- Status Filter Pills -->
         <div class="flex flex-wrap items-center gap-1.5" id="orderStatusTabs" role="tablist">
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'ALL' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="ALL" onclick="switchOrderStatusTab('ALL')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'ALL' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="ALL" onclick="switchOrderStatusTab('ALL')">
             <span>All</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 dark:bg-black/20" id="allOrdersCount"><%= orders.length %></span>
           </button>
           
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'RECEIVED' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="RECEIVED" onclick="switchOrderStatusTab('RECEIVED')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'RECEIVED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="RECEIVED" onclick="switchOrderStatusTab('RECEIVED')">
             <span>Received</span>
           </button>
 
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'PRINTING' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="PRINTING" onclick="switchOrderStatusTab('PRINTING')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'PRINTING' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="PRINTING" onclick="switchOrderStatusTab('PRINTING')">
             <span>Printing</span>
           </button>
 
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'READY' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="READY" onclick="switchOrderStatusTab('READY')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'READY' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="READY" onclick="switchOrderStatusTab('READY')">
             <span>Ready</span>
           </button>
 
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'COMPLETED' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="COMPLETED" onclick="switchOrderStatusTab('COMPLETED')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'COMPLETED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="COMPLETED" onclick="switchOrderStatusTab('COMPLETED')">
             <span>Completed</span>
           </button>
 
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'CANCELLED' ? 'bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682]' : 'bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white' %> transition-colors" data-status="CANCELLED" onclick="switchOrderStatusTab('CANCELLED')">
+          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'CANCELLED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="CANCELLED" onclick="switchOrderStatusTab('CANCELLED')">
             <span>Cancelled (<span id="cancelledOrdersCount"><%= orders.filter(o => o.status === 'CANCELLED').length %></span>)</span>
           </button>
         </div>
 
         <!-- Real-Time Search Box -->
-        <div class="relative flex items-center w-full sm:w-72 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] focus-within:border-[#0037B0] dark:focus-within:border-[#B7C4FF]">
-          <span class="material-symbols-outlined text-[18px] text-[#747686] dark:text-[#8E90A0] pl-2.5 pointer-events-none">search</span>
-          <input type="text" id="orderSearchInput" value="<%= search %>" class="w-full bg-transparent border-0 py-1.5 pl-2 pr-7 text-xs text-[#0B1C30] dark:text-[#D3E4FE] placeholder:text-[#747686] dark:placeholder:text-[#8E90A0] focus:ring-0" placeholder="Search order #, job, client..." autocomplete="off">
-          <button type="button" id="clearOrderSearchBtn" class="absolute right-2 text-[#747686] dark:text-[#8E90A0] hover:text-red-500" style="display: none;" title="Clear search">
+        <div class="relative flex items-center w-full sm:w-72 rounded-md bg-white dark:bg-[#06186F] border border-[#90E0EF]/60 dark:border-[#0077B6] focus-within:border-[#0077B6] dark:focus-within:border-[#90E0EF]">
+          <span class="material-symbols-outlined text-[18px] text-[#3A6A8C] dark:text-[#74C7DE] pl-2.5 pointer-events-none">search</span>
+          <input type="text" id="orderSearchInput" value="<%= search %>" class="w-full bg-transparent border-0 py-1.5 pl-2 pr-7 text-xs text-[#03045E] dark:text-[#CAF0F8] placeholder:text-[#3A6A8C] dark:placeholder:text-[#74C7DE] focus:ring-0" placeholder="Search order #, job, client..." autocomplete="off">
+          <button type="button" id="clearOrderSearchBtn" class="absolute right-2 text-[#3A6A8C] dark:text-[#74C7DE] hover:text-red-500" style="display: none;" title="Clear search">
             <span class="material-symbols-outlined text-[16px]">cancel</span>
           </button>
         </div>
@@ -211,23 +211,23 @@
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs table mb-0">
           <thead>
-            <tr class="bg-gray-50 dark:bg-[#102034] border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 text-[#747686] dark:text-[#8E90A0] font-label uppercase tracking-wider">
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Order #</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Customer</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Job Description</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Amount &amp; Balance</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Status</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap text-right bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Actions</th>
+            <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] font-label uppercase tracking-wider">
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Order #</th>
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Customer</th>
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Job Description</th>
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Amount &amp; Balance</th>
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Status</th>
+              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap text-right bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE] bg-white dark:bg-[#0B1C30]">
+          <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8] bg-white dark:bg-[#03045E]">
             <% if (orders && orders.length > 0) { %>
               <% orders.forEach(o => { %>
                 <% 
                   const isFrame = /frame|රාමු|fream|framing/i.test([o.jobTitle||'', o.paperMaterial||'', o.specifications||'', o.notes||''].join(' ')); 
                   const isInitiallyActive = (currentStatus === 'FRAME' ? isFrame : (currentStatus === 'ALL' || o.status === currentStatus));
                 %>
-                <tr class="order-table-row bg-white dark:bg-[#0B1C30] hover:bg-gray-50/80 dark:hover:bg-[#16263B] transition-colors" 
+                <tr class="order-table-row bg-white dark:bg-[#03045E] hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A] transition-colors" 
                     data-status="<%= o.status %>"
                     data-is-frame="<%= isFrame ? 'true' : 'false' %>"
                     data-search="<%= [o.orderNumber, o.customer ? o.customer.name : '', o.customer ? o.customer.phone : '', o.jobTitle, o.paperMaterial || ''].join(' ').toLowerCase() %>"
@@ -235,29 +235,29 @@
                   
                   <!-- Order Number -->
                   <td class="px-4 py-3 font-mono font-bold whitespace-nowrap">
-                    <a href="/orders/<%= o.id %>" class="text-[#0037B0] dark:text-[#B7C4FF] text-decoration-none hover:underline">
+                    <a href="/orders/<%= o.id %>" class="text-[#0077B6] dark:text-[#90E0EF] text-decoration-none hover:underline">
                       <%= o.orderNumber %>
                     </a>
                   </td>
 
                   <!-- Customer Info -->
                   <td class="px-4 py-3 whitespace-nowrap">
-                    <div class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]"><%= o.customer ? o.customer.name : 'Unknown' %></div>
+                    <div class="font-bold text-[#03045E] dark:text-[#CAF0F8]"><%= o.customer ? o.customer.name : 'Unknown' %></div>
                     <% if (o.customer && o.customer.phone) { %>
-                      <div class="text-[11px] text-[#747686] dark:text-[#8E90A0] font-mono"><%= o.customer.phone %></div>
+                      <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] font-mono"><%= o.customer.phone %></div>
                     <% } %>
                   </td>
 
                   <!-- Job Description -->
                   <td class="px-4 py-3">
-                    <div class="flex items-center gap-1.5 font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                    <div class="flex items-center gap-1.5 font-bold text-[#03045E] dark:text-[#CAF0F8]">
                       <% if (isFrame) { %>
                         <span class="material-symbols-outlined text-[16px] text-amber-500">filter_frames</span>
                       <% } %>
                       <span><%= o.jobTitle %></span>
                     </div>
                     <div class="flex items-center flex-wrap gap-1 mt-1">
-                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 dark:bg-gray-800 text-[#434655] dark:text-[#C4C5D7] tabular-nums">
+                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#CAF0F8]/60 dark:bg-gray-800 text-[#16325C] dark:text-[#90E0EF] tabular-nums">
                         <%= o.quantity %> units
                       </span>
                       <% if (o.paperMaterial) { %>
@@ -270,11 +270,11 @@
 
                   <!-- Amount & Balance -->
                   <td class="px-4 py-3 whitespace-nowrap tabular-nums">
-                    <div class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                    <div class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
                       <%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                     </div>
                     <% if (parseFloat(o.balanceAmount) <= 0) { %>
-                      <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
+                      <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8]">
                         Paid in Full
                       </span>
                     <% } else { %>
@@ -287,11 +287,11 @@
                   <!-- Status Chip -->
                   <td class="px-4 py-3 whitespace-nowrap">
                     <% 
-                      let statusBadge = 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
+                      let statusBadge = 'bg-[#CAF0F8]/60 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
                       if (o.status === 'RECEIVED') statusBadge = 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800';
-                      else if (o.status === 'PRINTING') statusBadge = 'bg-[#0037B0]/10 dark:bg-[#B7C4FF]/15 text-[#0037B0] dark:text-[#B7C4FF] border border-[#0037B0]/20';
+                      else if (o.status === 'PRINTING') statusBadge = 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] border border-[#0077B6]/20';
                       else if (o.status === 'READY') statusBadge = 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
-                      else if (o.status === 'COMPLETED') statusBadge = 'bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20';
+                      else if (o.status === 'COMPLETED') statusBadge = 'bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20';
                       else if (o.status === 'CANCELLED') statusBadge = 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800';
                     %>
                     <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold <%= statusBadge %>">
@@ -310,7 +310,7 @@
                   <!-- Action Buttons -->
                   <td class="px-4 py-3 whitespace-nowrap text-right">
                     <div class="inline-flex items-center gap-1.5">
-                      <a href="/orders/<%= o.id %>" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-200 dark:hover:bg-[#26364A] text-decoration-none transition-colors" title="View Details">
+                      <a href="/orders/<%= o.id %>" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#90E0EF]/70 dark:hover:bg-[#004E7A] text-decoration-none transition-colors" title="View Details">
                         <span class="material-symbols-outlined text-[15px]">visibility</span>
                         <span>View</span>
                       </a>
@@ -332,11 +332,11 @@
               <% }) %>
             <% } %>
 
-            <tr id="noOrdersRow" class="bg-white dark:bg-[#0B1C30]" style="display: none;">
-              <td colspan="6" class="text-center py-12 text-xs bg-white dark:bg-[#0B1C30] text-[#747686] dark:text-[#8E90A0]">
-                <span class="material-symbols-outlined text-[36px] text-[#747686]/40 dark:text-[#8E90A0]/40 mb-2 block mx-auto">inbox</span>
-                <p class="font-semibold text-sm mb-1 text-[#0B1C30] dark:text-[#D3E4FE]">No orders match this filter</p>
-                <p class="text-xs text-[#747686] dark:text-[#8E90A0]">Click "+ New Order" to record an order.</p>
+            <tr id="noOrdersRow" class="bg-white dark:bg-[#03045E]" style="display: none;">
+              <td colspan="6" class="text-center py-12 text-xs bg-white dark:bg-[#03045E] text-[#3A6A8C] dark:text-[#74C7DE]">
+                <span class="material-symbols-outlined text-[36px] text-[#3A6A8C]/40 dark:text-[#74C7DE]/40 mb-2 block mx-auto">inbox</span>
+                <p class="font-semibold text-sm mb-1 text-[#03045E] dark:text-[#CAF0F8]">No orders match this filter</p>
+                <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Click "+ New Order" to record an order.</p>
               </td>
             </tr>
           </tbody>
@@ -344,7 +344,7 @@
       </div>
 
       <% if (pagination && pagination.totalPages > 1) { %>
-        <div class="p-3 border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50/50 dark:bg-[#102034]/50">
+        <div class="p-3 border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/50 dark:bg-[#06186F]/50">
           <%- include('../partials/pagination', { pagination, baseUrl: '/orders', queryParams: { status: currentStatus !== 'ALL' ? currentStatus : undefined, search: search || undefined, customerId: typeof customerId !== 'undefined' && customerId ? customerId : undefined } }) %>
         </div>
       <% } %>
@@ -357,11 +357,11 @@
 <!-- MODAL: Remove Order from Queue -->
 <div class="modal fade" id="orderCancelModal" tabindex="-1" aria-labelledby="orderCancelModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#C4C5D7]/50 dark:border-[#434655] rounded-xl bg-white dark:bg-[#0B1C30]">
-      <div class="modal-header py-3 px-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034]">
+    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
+      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F]">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[20px] text-red-600 dark:text-red-400">warning</span>
-          <h5 class="modal-title font-bold text-sm text-[#0B1C30] dark:text-[#D3E4FE] m-0" id="orderCancelModalLabel">Remove Order from Queue</h5>
+          <h5 class="modal-title font-bold text-sm text-[#03045E] dark:text-[#CAF0F8] m-0" id="orderCancelModalLabel">Remove Order from Queue</h5>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -374,8 +374,8 @@
         <input type="hidden" id="orderCancelModalId" value="">
 
         <div class="mb-3">
-          <label class="font-semibold block mb-1 text-[#0B1C30] dark:text-[#D3E4FE]">Cancellation Reason</label>
-          <select class="w-full rounded border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50 dark:bg-[#102034] py-1.5 px-2 text-xs text-[#0B1C30] dark:text-[#D3E4FE]" id="orderCancelReasonSelect" onchange="window.handleOrderCancelReasonChange(this.value)">
+          <label class="font-semibold block mb-1 text-[#03045E] dark:text-[#CAF0F8]">Cancellation Reason</label>
+          <select class="w-full rounded border border-[#90E0EF]/60 dark:border-[#0077B6] bg-[#E4F6FC] dark:bg-[#06186F] py-1.5 px-2 text-xs text-[#03045E] dark:text-[#CAF0F8]" id="orderCancelReasonSelect" onchange="window.handleOrderCancelReasonChange(this.value)">
             <option value="Customer requested cancellation / changed mind" selected>Customer requested cancellation / changed mind</option>
             <option value="Raw material / substrate currently out of stock">Raw material / substrate currently out of stock</option>
             <option value="Customer walked out / did not confirm specifications">Customer walked out / did not confirm specifications</option>
@@ -386,12 +386,12 @@
         </div>
 
         <div class="mb-3 d-none" id="orderCancelCustomReasonGroup">
-          <label class="font-semibold block mb-1 text-[#0B1C30] dark:text-[#D3E4FE]">Specify Details</label>
-          <textarea class="w-full rounded border border-[#C4C5D7]/60 dark:border-[#434655] bg-gray-50 dark:bg-[#102034] p-2 text-xs text-[#0B1C30] dark:text-[#D3E4FE]" id="orderCancelCustomReason" rows="2" placeholder="Explain reason..."></textarea>
+          <label class="font-semibold block mb-1 text-[#03045E] dark:text-[#CAF0F8]">Specify Details</label>
+          <textarea class="w-full rounded border border-[#90E0EF]/60 dark:border-[#0077B6] bg-[#E4F6FC] dark:bg-[#06186F] p-2 text-xs text-[#03045E] dark:text-[#CAF0F8]" id="orderCancelCustomReason" rows="2" placeholder="Explain reason..."></textarea>
         </div>
       </div>
 
-      <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] py-2 px-4 flex justify-between">
+      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Keep in Queue</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderCancelBtn" onclick="window.submitOrderCancel()">
           Confirm &amp; Remove
@@ -404,8 +404,8 @@
 <!-- MODAL: Permanently Delete Cancelled Order -->
 <div class="modal fade" id="orderDeleteModal" tabindex="-1" aria-labelledby="orderDeleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#C4C5D7]/50 dark:border-[#434655] rounded-xl bg-white dark:bg-[#0B1C30]">
-      <div class="modal-header py-3 px-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-red-600 text-white">
+    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
+      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-red-600 text-white">
         <h5 class="modal-title font-bold text-sm m-0" id="orderDeleteModalLabel">Permanently Delete Order</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -417,7 +417,7 @@
         <input type="hidden" id="orderDeleteModalId" value="">
       </div>
 
-      <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] py-2 px-4 flex justify-between">
+      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderDeleteBtn" onclick="window.submitOrderDelete()">
           Permanently Delete
@@ -430,8 +430,8 @@
 <!-- MODAL: Bulk Clean Cancelled Orders -->
 <div class="modal fade" id="cleanCancelledOrdersModal" tabindex="-1" aria-labelledby="cleanCancelledOrdersModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#C4C5D7]/50 dark:border-[#434655] rounded-xl bg-white dark:bg-[#0B1C30]">
-      <div class="modal-header py-3 px-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-red-600 text-white">
+    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
+      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-red-600 text-white">
         <h5 class="modal-title font-bold text-sm m-0" id="cleanCancelledOrdersModalLabel">Clean Cancelled Orders</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -443,7 +443,7 @@
         <input type="hidden" id="cleanCancelledTargetType" value="">
       </div>
 
-      <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] py-2 px-4 flex justify-between">
+      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmCleanCancelledBtn" onclick="window.submitCleanCancelledOrders()">
           Purge All Cancelled
@@ -506,9 +506,9 @@
     tabButtons.forEach(btn => {
       const isTarget = btn.getAttribute('data-status') === status;
       if (isTarget) {
-        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] transition-colors';
+        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] transition-colors';
       } else {
-        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:text-[#0B1C30] dark:hover:text-white transition-colors';
+        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white transition-colors';
       }
     });
 
