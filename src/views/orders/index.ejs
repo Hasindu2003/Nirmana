@@ -1,53 +1,48 @@
 <%- include('../partials/header') %>
 <%- include('../partials/sidebar', { activePage: typeFilter === 'frame' ? 'frames' : 'orders' }) %>
 
-<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
+<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-[#F6F7F9] dark:bg-[#0C0E12] min-h-screen">
 
-  <!-- Operational Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#03045E]/95 backdrop-blur-sm border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 px-4 lg:px-6 py-3">
+  <!-- Operational Top Header (Videos 1 & 3 Segmented Navigation) -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#111419]/90 backdrop-blur-md border-b border-[#E5E7EB] dark:border-white/[0.08] px-4 lg:px-6 py-2.5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- Breadcrumb + Live Operational Status Pill -->
+
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
-        <nav aria-label="Breadcrumb">
-          <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
-            <li class="flex items-center gap-1.5 text-[#3A6A8C] dark:text-[#74C7DE]">
-              <a href="/dashboard" class="text-decoration-none text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#0077B6] dark:hover:text-[#90E0EF]">Dashboard</a>
-              <span class="material-symbols-outlined text-[15px]">chevron_right</span>
-            </li>
-            <li aria-current="page" class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
-              <%= typeFilter === 'frame' ? 'Photo Frames Studio' : 'Commercial Printing Orders' %>
-            </li>
-          </ol>
+        <nav class="ui-pill-track hidden md:inline-flex" aria-label="Workspace Switcher">
+          <a href="/dashboard" class="ui-pill-tab">Overview</a>
+          <a href="/quick-sell" class="ui-pill-tab">Quick Sell</a>
+          <a href="/orders" class="ui-pill-tab <%= typeFilter !== 'frame' ? 'active' : '' %>">Orders</a>
+          <a href="/orders?type=frame" class="ui-pill-tab <%= typeFilter === 'frame' ? 'active' : '' %>">Frames</a>
+          <a href="/pos" class="ui-pill-tab">POS</a>
+          <a href="/stock" class="ui-pill-tab">Stock</a>
         </nav>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20 dark:border-[#00B4D8]/30">
-          <span class="w-2 h-2 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] animate-pulse shrink-0"></span>
-          <span>Live Operations</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399] border border-[#059669]/20 dark:border-[#10B981]/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
+          <span><%= typeFilter === 'frame' ? 'Photo Frames Studio' : 'Commercial Orders' %></span>
         </span>
       </div>
 
-      <!-- Header Workspace Switcher + Top Primary Action -->
-      <div class="flex flex-wrap items-center gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
         <% const cancelledListCount = orders.filter(o => o.status === 'CANCELLED').length; %>
         <% if (cancelledListCount > 0) { %>
-          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-300/60 dark:border-red-800 hover:bg-red-100/60 transition-colors" onclick="openCleanCancelledModal('<%= typeFilter === 'frame' ? 'PHOTO_FRAME' : 'GENERAL_PRINT' %>')">
-            <span class="material-symbols-outlined text-[16px]">delete_sweep</span>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-300/60 dark:border-red-800 hover:bg-red-100/60 transition-colors" onclick="openCleanCancelledModal('<%= typeFilter === 'frame' ? 'PHOTO_FRAME' : 'GENERAL_PRINT' %>')">
+            <span class="material-symbols-outlined text-[15px]">delete_sweep</span>
             <span>Clean Cancelled (<%= cancelledListCount %>)</span>
           </button>
         <% } %>
 
         <% if (typeFilter === 'frame') { %>
-          <a href="/orders/new?type=frame" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-amber-500 text-slate-900 hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
+          <a href="/orders/new?type=frame" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F97316] text-white hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
             <span class="material-symbols-outlined text-[16px]">add</span>
             <span>New Frame Order</span>
           </a>
         <% } else { %>
-          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
+          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
             <span class="material-symbols-outlined text-[16px]">add</span>
             <span>New Print Order</span>
           </a>
@@ -60,291 +55,314 @@
   <!-- Workspace Content -->
   <div class="p-4 lg:p-6 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
 
-    <!-- 1. Workspace Header & Partition Switcher -->
-    <section aria-label="Orders Workspace Switcher" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+    <!-- 1. Partition Header + List / Kanban Board Switcher (Videos 1 & 3) -->
+    <section aria-label="Orders Workspace Switcher" class="ui-card p-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-lg <%= typeFilter === 'frame' ? 'bg-amber-500/10 text-amber-500' : 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF]' %> flex items-center justify-center shrink-0">
+        <div class="w-10 h-10 rounded-xl <%= typeFilter === 'frame' ? 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C]' : 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399]' %> flex items-center justify-center shrink-0">
           <span class="material-symbols-outlined text-[22px]"><%= typeFilter === 'frame' ? 'filter_frames' : 'description' %></span>
         </div>
         <div>
-          <h1 class="text-lg font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
+          <h1 class="text-lg font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline">
             <%= typeFilter === 'frame' ? 'Photo Frames Studio Queue' : 'Commercial & General Printing Orders' %>
           </h1>
-          <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] m-0">
+          <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] m-0">
             <%= typeFilter === 'frame' ? 'Custom wooden moulding, portrait mounts & canvas glass frames' : 'Production queue for mugs, books, flyers, cards, and documents' %>
           </p>
         </div>
       </div>
 
-      <!-- Segmented Workspace Switcher -->
-      <div class="inline-flex p-1 rounded-lg bg-[#CAF0F8]/60 dark:bg-[#06186F] border border-[#90E0EF]/40 dark:border-[#0077B6]/60" role="group">
-        <a href="/orders" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter !== 'frame' ? 'bg-white dark:bg-[#0A2B8A] text-[#0077B6] dark:text-[#90E0EF] shadow-xs' : 'text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#03045E] dark:hover:text-white' %>">
-          Commercial Orders (<%= typeof totalGeneralCount !== 'undefined' ? totalGeneralCount : 0 %>)
-        </a>
-        <a href="/orders?type=frame" class="px-3 py-1.5 rounded-md text-xs font-semibold text-decoration-none transition-colors <%= typeFilter === 'frame' ? 'bg-white dark:bg-[#0A2B8A] text-amber-500 shadow-xs' : 'text-[#3A6A8C] dark:text-[#74C7DE] hover:text-[#03045E] dark:hover:text-white' %>">
-          Photo Frames Studio (<%= typeof totalFrameCount !== 'undefined' ? totalFrameCount : 0 %>)
-        </a>
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Segmented Partition Switcher -->
+        <div class="ui-pill-track" role="group">
+          <a href="/orders" class="ui-pill-tab <%= typeFilter !== 'frame' ? 'active' : '' %>">
+            Commercial (<%= typeof totalGeneralCount !== 'undefined' ? totalGeneralCount : 0 %>)
+          </a>
+          <a href="/orders?type=frame" class="ui-pill-tab <%= typeFilter === 'frame' ? 'active' : '' %>">
+            Frames Studio (<%= typeof totalFrameCount !== 'undefined' ? totalFrameCount : 0 %>)
+          </a>
+        </div>
+
+        <!-- List View | Board View Toggle (Videos 1 & 3 Kanban) -->
+        <div class="ui-pill-track" role="group" aria-label="Toggle List or Kanban Board">
+          <button type="button" id="ordersListModeBtn" onclick="setOrdersViewMode('list')" class="ui-pill-tab active inline-flex items-center gap-1 border-0">
+            <span class="material-symbols-outlined text-[14px]">table_rows</span> List
+          </button>
+          <button type="button" id="ordersBoardModeBtn" onclick="setOrdersViewMode('board')" class="ui-pill-tab inline-flex items-center gap-1 border-0">
+            <span class="material-symbols-outlined text-[14px]">view_kanban</span> Board
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- 2. Financial Summary Cards (4 Stitch KPI cards) -->
+    <!-- 2. Financial Summary Cards (4 KPI cards) -->
     <% if (locals.ordersSummary) { %>
       <section aria-label="Orders Financial Summary" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
-        
-        <!-- Total Orders -->
-        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="ui-card p-4 flex flex-col justify-between gap-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Orders</span>
-            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE] flex items-center justify-center shrink-0">
+            <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Total Orders</span>
+            <span class="w-8 h-8 rounded-lg bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">receipt</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
-              <%= ordersSummary.totalOrders %>
-            </span>
-            <span class="text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">
-              <%= ordersSummary.completedCount %> completed
-            </span>
+            <span class="text-2xl font-bold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums"><%= ordersSummary.totalOrders %></span>
+            <span class="text-xs text-[#059669] dark:text-[#34D399] font-semibold"><%= ordersSummary.completedCount %> completed</span>
           </div>
         </div>
 
-        <!-- Total Billed Value -->
-        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="ui-card p-4 flex flex-col justify-between gap-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Billed Value</span>
-            <span class="w-8 h-8 rounded-lg bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
+            <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Total Billed Value</span>
+            <span class="w-8 h-8 rounded-lg bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">sell</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
-              <%= currencySymbol %> <%= ordersSummary.totalBilled.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </span>
-            <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Gross order sales</span>
+            <span class="text-2xl font-bold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums"><%= currencySymbol %> <%= ordersSummary.totalBilled.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></span>
+            <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Gross sales</span>
           </div>
         </div>
 
-        <!-- Total Collected -->
-        <div class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="ui-card p-4 flex flex-col justify-between gap-2.5">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Collected</span>
-            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center shrink-0">
+            <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Total Collected</span>
+            <span class="w-8 h-8 rounded-lg bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]">payments</span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
-              <%= currencySymbol %> <%= ordersSummary.totalGiven.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </span>
-            <span class="text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">Advances &amp; Settled</span>
+            <span class="text-2xl font-bold font-headline text-[#059669] dark:text-[#34D399] tabular-nums"><%= currencySymbol %> <%= ordersSummary.totalGiven.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></span>
+            <span class="text-xs text-[#059669] dark:text-[#34D399] font-medium">Advances &amp; settled</span>
           </div>
         </div>
 
-        <!-- Yet to Give (Due) -->
-        <div class="rounded-xl bg-white dark:bg-[#03045E] border <%= ordersSummary.totalDue > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#90E0EF]/50 dark:border-[#0077B6]/60' %> p-4 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="ui-card p-4 flex flex-col justify-between gap-2.5 <%= ordersSummary.totalDue > 0 ? 'border-orange-300/70 dark:border-[#F97316]/35' : '' %>">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Yet To Collect (Due)</span>
-            <span class="w-8 h-8 rounded-lg <%= ordersSummary.totalDue > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE]' %> flex items-center justify-center shrink-0">
+            <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Yet To Collect (Due)</span>
+            <span class="w-8 h-8 rounded-lg <%= ordersSummary.totalDue > 0 ? 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C]' : 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399]' %> flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[18px]"><%= ordersSummary.totalDue > 0 ? 'hourglass_bottom' : 'check_circle' %></span>
             </span>
           </div>
           <div class="flex items-baseline justify-between">
-            <span class="text-2xl font-bold font-headline <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#0077B6] dark:text-[#00B4D8]' %> tabular-nums">
+            <span class="text-2xl font-bold font-headline <%= ordersSummary.totalDue > 0 ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#059669] dark:text-[#34D399]' %> tabular-nums">
               <%= currencySymbol %> <%= ordersSummary.totalDue.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-xs <%= ordersSummary.totalDue > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#0077B6] dark:text-[#00B4D8]' %>">
-              <%= ordersSummary.totalDue > 0 ? 'Uncollected balance' : 'All settled' %>
+            <span class="text-xs <%= ordersSummary.totalDue > 0 ? 'text-[#EA580C] dark:text-[#FB923C] font-semibold' : 'text-[#059669] dark:text-[#34D399]' %>">
+              <%= ordersSummary.totalDue > 0 ? 'Due balance' : 'All settled' %>
             </span>
           </div>
         </div>
-
       </section>
     <% } %>
 
-    <!-- 3. Status Tabs Filter & High-Contrast Orders Data Table -->
-    <section aria-label="Orders Data Table" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 shadow-sm overflow-hidden flex flex-col">
-      
-      <!-- Table Header & Controls Bar -->
-      <div class="p-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 flex flex-wrap items-center justify-between gap-3 bg-[#E4F6FC]/60 dark:bg-[#06186F]/60">
-        
-        <!-- Status Filter Pills -->
+    <!-- 3. Filter Bar + List View & Kanban Board View -->
+    <section aria-label="Orders Data Workspace" class="ui-card overflow-hidden flex flex-col">
+
+      <!-- Controls Bar -->
+      <div class="p-4 border-b border-[#E5E7EB] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#F8F9FB] dark:bg-[#1B1F27]/70">
         <div class="flex flex-wrap items-center gap-1.5" id="orderStatusTabs" role="tablist">
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'ALL' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="ALL" onclick="switchOrderStatusTab('ALL')">
-            <span>All</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 dark:bg-black/20" id="allOrdersCount"><%= orders.length %></span>
-          </button>
-          
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'RECEIVED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="RECEIVED" onclick="switchOrderStatusTab('RECEIVED')">
-            <span>Received</span>
-          </button>
-
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'PRINTING' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="PRINTING" onclick="switchOrderStatusTab('PRINTING')">
-            <span>Printing</span>
-          </button>
-
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'READY' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="READY" onclick="switchOrderStatusTab('READY')">
-            <span>Ready</span>
-          </button>
-
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'COMPLETED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="COMPLETED" onclick="switchOrderStatusTab('COMPLETED')">
-            <span>Completed</span>
-          </button>
-
-          <button type="button" class="order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === 'CANCELLED' ? 'bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]' : 'bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white' %> transition-colors" data-status="CANCELLED" onclick="switchOrderStatusTab('CANCELLED')">
-            <span>Cancelled (<span id="cancelledOrdersCount"><%= orders.filter(o => o.status === 'CANCELLED').length %></span>)</span>
-          </button>
+          <% const tabs = [
+            { id: 'ALL', label: 'All', count: orders.length },
+            { id: 'RECEIVED', label: 'Received' },
+            { id: 'PRINTING', label: 'Printing' },
+            { id: 'READY', label: 'Ready' },
+            { id: 'COMPLETED', label: 'Completed' },
+            { id: 'CANCELLED', label: 'Cancelled', count: orders.filter(o => o.status === 'CANCELLED').length }
+          ]; %>
+          <% tabs.forEach(t => { %>
+            <button type="button" class="order-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold <%= currentStatus === t.id ? 'bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E]' : 'bg-white dark:bg-[#14171D] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-white/[0.08] hover:text-[#111827] dark:hover:text-white' %> transition-colors" data-status="<%= t.id %>" onclick="switchOrderStatusTab('<%= t.id %>')">
+              <span><%= t.label %></span>
+              <% if (t.count !== undefined) { %>
+                <span class="px-1.5 rounded-full text-[10px] opacity-80" <%= t.id === 'ALL' ? 'id=allOrdersCount' : 'id=cancelledOrdersCount' %>><%= t.count %></span>
+              <% } %>
+            </button>
+          <% }) %>
         </div>
 
-        <!-- Real-Time Search Box -->
-        <div class="relative flex items-center w-full sm:w-72 rounded-md bg-white dark:bg-[#06186F] border border-[#90E0EF]/60 dark:border-[#0077B6] focus-within:border-[#0077B6] dark:focus-within:border-[#90E0EF]">
-          <span class="material-symbols-outlined text-[18px] text-[#3A6A8C] dark:text-[#74C7DE] pl-2.5 pointer-events-none">search</span>
-          <input type="text" id="orderSearchInput" value="<%= search %>" class="w-full bg-transparent border-0 py-1.5 pl-2 pr-7 text-xs text-[#03045E] dark:text-[#CAF0F8] placeholder:text-[#3A6A8C] dark:placeholder:text-[#74C7DE] focus:ring-0" placeholder="Search order #, job, client..." autocomplete="off">
-          <button type="button" id="clearOrderSearchBtn" class="absolute right-2 text-[#3A6A8C] dark:text-[#74C7DE] hover:text-red-500" style="display: none;" title="Clear search">
+        <div class="relative flex items-center w-full sm:w-72 rounded-full bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/[0.08] focus-within:border-[#059669] dark:focus-within:border-[#10B981]">
+          <span class="material-symbols-outlined text-[17px] text-[#6B7280] dark:text-[#9CA3AF] pl-3 pointer-events-none">search</span>
+          <input type="text" id="orderSearchInput" value="<%= search %>" class="w-full bg-transparent border-0 py-1.5 pl-2 pr-8 text-xs text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:ring-0" placeholder="Search order #, job, client..." autocomplete="off">
+          <button type="button" id="clearOrderSearchBtn" class="absolute right-2.5 text-[#6B7280] dark:text-[#9CA3AF] hover:text-red-500" style="display: none;" title="Clear search">
             <span class="material-symbols-outlined text-[16px]">cancel</span>
           </button>
         </div>
-
       </div>
 
-      <!-- High-Contrast Orders Table -->
-      <div class="overflow-x-auto">
+      <!-- LIST VIEW (Table) -->
+      <div id="ordersListView" class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs table mb-0">
           <thead>
-            <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] font-label uppercase tracking-wider">
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Order #</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Customer</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Job Description</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Amount &amp; Balance</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Status</th>
-              <th scope="col" class="px-4 py-3 font-bold whitespace-nowrap text-right bg-[#E4F6FC] dark:bg-[#06186F] text-[#16325C] dark:text-[#90E0EF]">Actions</th>
+            <tr class="uppercase font-bold tracking-wider">
+              <th scope="col" class="px-4 py-3 whitespace-nowrap">Order #</th>
+              <th scope="col" class="px-4 py-3 whitespace-nowrap">Customer</th>
+              <th scope="col" class="px-4 py-3 whitespace-nowrap">Job Description</th>
+              <th scope="col" class="px-4 py-3 whitespace-nowrap">Amount &amp; Balance</th>
+              <th scope="col" class="px-4 py-3 whitespace-nowrap">Status</th>
+              <th scope="col" class="px-4 py-3 whitespace-nowrap text-right">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8] bg-white dark:bg-[#03045E]">
+          <tbody>
             <% if (orders && orders.length > 0) { %>
               <% orders.forEach(o => { %>
-                <% 
-                  const isFrame = /frame|රාමු|fream|framing/i.test([o.jobTitle||'', o.paperMaterial||'', o.specifications||'', o.notes||''].join(' ')); 
+                <%
+                  const isFrame = /frame|රාමු|fream|framing/i.test([o.jobTitle||'', o.paperMaterial||'', o.specifications||'', o.notes||''].join(' '));
                   const isInitiallyActive = (currentStatus === 'FRAME' ? isFrame : (currentStatus === 'ALL' || o.status === currentStatus));
                 %>
-                <tr class="order-table-row bg-white dark:bg-[#03045E] hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A] transition-colors" 
+                <tr class="order-table-row transition-colors"
                     data-status="<%= o.status %>"
                     data-is-frame="<%= isFrame ? 'true' : 'false' %>"
                     data-search="<%= [o.orderNumber, o.customer ? o.customer.name : '', o.customer ? o.customer.phone : '', o.jobTitle, o.paperMaterial || ''].join(' ').toLowerCase() %>"
                     style="<%= isInitiallyActive ? '' : 'display: none !important;' %>">
-                  
-                  <!-- Order Number -->
+
                   <td class="px-4 py-3 font-mono font-bold whitespace-nowrap">
-                    <a href="/orders/<%= o.id %>" class="text-[#0077B6] dark:text-[#90E0EF] text-decoration-none hover:underline">
+                    <a href="/orders/<%= o.id %>" class="text-[#059669] dark:text-[#34D399] text-decoration-none hover:underline">
                       <%= o.orderNumber %>
                     </a>
                   </td>
 
-                  <!-- Customer Info -->
                   <td class="px-4 py-3 whitespace-nowrap">
-                    <div class="font-bold text-[#03045E] dark:text-[#CAF0F8]"><%= o.customer ? o.customer.name : 'Unknown' %></div>
+                    <div class="font-bold"><%= o.customer ? o.customer.name : 'Unknown' %></div>
                     <% if (o.customer && o.customer.phone) { %>
-                      <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] font-mono"><%= o.customer.phone %></div>
+                      <div class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-mono"><%= o.customer.phone %></div>
                     <% } %>
                   </td>
 
-                  <!-- Job Description -->
                   <td class="px-4 py-3">
-                    <div class="flex items-center gap-1.5 font-bold text-[#03045E] dark:text-[#CAF0F8]">
+                    <div class="flex items-center gap-1.5 font-bold">
                       <% if (isFrame) { %>
-                        <span class="material-symbols-outlined text-[16px] text-amber-500">filter_frames</span>
+                        <span class="material-symbols-outlined text-[16px] text-[#EA580C] dark:text-[#FB923C]">filter_frames</span>
                       <% } %>
                       <span><%= o.jobTitle %></span>
                     </div>
                     <div class="flex items-center flex-wrap gap-1 mt-1">
-                      <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#CAF0F8]/60 dark:bg-gray-800 text-[#16325C] dark:text-[#90E0EF] tabular-nums">
-                        <%= o.quantity %> units
-                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#F1F3F6] dark:bg-[#1B1F27] tabular-nums"><%= o.quantity %> units</span>
                       <% if (o.paperMaterial) { %>
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-medium <%= isFrame ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300' : 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300' %>">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-medium <%= isFrame ? 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C]' : 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]' %>">
                           <%= o.paperMaterial %>
                         </span>
                       <% } %>
                     </div>
                   </td>
 
-                  <!-- Amount & Balance -->
                   <td class="px-4 py-3 whitespace-nowrap tabular-nums">
-                    <div class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
-                      <%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-                    </div>
+                    <div class="font-bold"><%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></div>
                     <% if (parseFloat(o.balanceAmount) <= 0) { %>
-                      <span class="inline-block mt-0.5 px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8]">
-                        Paid in Full
-                      </span>
+                      <span class="inline-block mt-0.5 px-2 py-0.2 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]">Paid in Full</span>
                     <% } else { %>
-                      <div class="text-[11px] text-red-600 dark:text-red-400 font-semibold mt-0.5">
+                      <div class="text-[11px] text-[#EA580C] dark:text-[#FB923C] font-semibold mt-0.5">
                         Due: <%= currencySymbol %> <%= parseFloat(o.balanceAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                       </div>
                     <% } %>
                   </td>
 
-                  <!-- Status Chip -->
                   <td class="px-4 py-3 whitespace-nowrap">
-                    <% 
-                      let statusBadge = 'bg-[#CAF0F8]/60 text-gray-800 dark:bg-gray-800 dark:text-gray-200';
-                      if (o.status === 'RECEIVED') statusBadge = 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800';
-                      else if (o.status === 'PRINTING') statusBadge = 'bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] border border-[#0077B6]/20';
-                      else if (o.status === 'READY') statusBadge = 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800';
-                      else if (o.status === 'COMPLETED') statusBadge = 'bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20';
-                      else if (o.status === 'CANCELLED') statusBadge = 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300 border border-red-200 dark:border-red-800';
+                    <%
+                      let statusBadge = 'bg-[#F1F3F6] text-[#4B5563] dark:bg-[#1B1F27] dark:text-[#9CA3AF]';
+                      if (o.status === 'RECEIVED') statusBadge = 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800';
+                      else if (o.status === 'PRINTING') statusBadge = 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#F97316]/30';
+                      else if (o.status === 'READY') statusBadge = 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399] border border-[#10B981]/30';
+                      else if (o.status === 'COMPLETED') statusBadge = 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800';
+                      else if (o.status === 'CANCELLED') statusBadge = 'bg-red-50 dark:bg-red-950/50 text-red-700 dark:text-red-300 border border-red-200/70 dark:border-red-800';
                     %>
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold <%= statusBadge %>">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold <%= statusBadge %>">
                       <span class="w-1.5 h-1.5 rounded-full bg-current"></span>
                       <span><%= o.status.replace('_', ' ') %></span>
                     </span>
                     <% if (o.paymentSlipStatus === 'PENDING_VERIFICATION') { %>
-                      <div class="mt-1">
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-slate-900" title="Bank slip awaiting verification">
-                          Slip Pending
-                        </span>
-                      </div>
+                      <div class="mt-1"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-[#F97316] text-white">Slip Pending</span></div>
                     <% } %>
                   </td>
 
-                  <!-- Action Buttons -->
                   <td class="px-4 py-3 whitespace-nowrap text-right">
                     <div class="inline-flex items-center gap-1.5">
-                      <a href="/orders/<%= o.id %>" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#90E0EF]/70 dark:hover:bg-[#004E7A] text-decoration-none transition-colors" title="View Details">
-                        <span class="material-symbols-outlined text-[15px]">visibility</span>
+                      <a href="/orders/<%= o.id %>" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] hover:bg-[#E5E7EB] dark:hover:bg-[#252B36] text-decoration-none transition-colors" title="View Details">
+                        <span class="material-symbols-outlined text-[14px]">visibility</span>
                         <span>View</span>
                       </a>
                       <% if (o.status !== 'COMPLETED' && o.status !== 'CANCELLED') { %>
-                        <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="openOrderCancelModal(<%= o.id %>, '<%= o.orderNumber %>', '<%= escape(o.jobTitle) %>')" title="Cancel and remove from queue">
-                          <span class="material-symbols-outlined text-[15px]">cancel</span>
+                        <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border border-red-300/70 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="openOrderCancelModal(<%= o.id %>, '<%= o.orderNumber %>', '<%= escape(o.jobTitle) %>')" title="Cancel and remove from queue">
+                          <span class="material-symbols-outlined text-[14px]">cancel</span>
                           <span>Remove</span>
                         </button>
                       <% } else if (o.status === 'CANCELLED') { %>
-                        <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold border border-red-300 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="openOrderDeleteModal(<%= o.id %>, '<%= o.orderNumber %>', '<%= escape(o.jobTitle) %>')" title="Permanently delete cancelled order">
-                          <span class="material-symbols-outlined text-[15px]">delete</span>
+                        <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border border-red-300/70 dark:border-red-800 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="openOrderDeleteModal(<%= o.id %>, '<%= o.orderNumber %>', '<%= escape(o.jobTitle) %>')" title="Permanently delete cancelled order">
+                          <span class="material-symbols-outlined text-[14px]">delete</span>
                           <span>Delete</span>
                         </button>
                       <% } %>
                     </div>
                   </td>
-
                 </tr>
               <% }) %>
             <% } %>
 
-            <tr id="noOrdersRow" class="bg-white dark:bg-[#03045E]" style="display: none;">
-              <td colspan="6" class="text-center py-12 text-xs bg-white dark:bg-[#03045E] text-[#3A6A8C] dark:text-[#74C7DE]">
-                <span class="material-symbols-outlined text-[36px] text-[#3A6A8C]/40 dark:text-[#74C7DE]/40 mb-2 block mx-auto">inbox</span>
-                <p class="font-semibold text-sm mb-1 text-[#03045E] dark:text-[#CAF0F8]">No orders match this filter</p>
-                <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Click "+ New Order" to record an order.</p>
+            <tr id="noOrdersRow" style="display: none;">
+              <td colspan="6" class="text-center py-12 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+                <span class="material-symbols-outlined text-[36px] opacity-40 mb-2 block mx-auto">inbox</span>
+                <p class="font-semibold text-sm mb-1 text-[#111827] dark:text-[#F3F4F6]">No orders match this filter</p>
+                <p class="text-xs">Click "+ New Order" to record an order.</p>
               </td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <!-- KANBAN BOARD VIEW (Videos 1 & 3 Production Columns) -->
+      <div id="ordersBoardView" class="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4" style="display: none;">
+        <% const boardCols = [
+          { key: 'RECEIVED', title: 'Received / Intake', dot: 'bg-blue-500' },
+          { key: 'PRINTING', title: 'Printing Now', dot: 'bg-[#F97316]' },
+          { key: 'READY', title: 'Ready for Pickup', dot: 'bg-[#10B981]' },
+          { key: 'COMPLETED', title: 'Completed', dot: 'bg-emerald-600' }
+        ]; %>
+        <% boardCols.forEach(col => {
+          const colOrders = (orders || []).filter(o => o.status === col.key);
+        %>
+          <div class="rounded-xl bg-[#F8F9FB] dark:bg-[#0E1015] border border-[#E5E7EB] dark:border-white/[0.06] p-3 flex flex-col gap-2.5 min-h-[240px]">
+            <div class="flex items-center justify-between px-1 pb-1 border-b border-[#E5E7EB]/70 dark:border-white/[0.06]">
+              <span class="inline-flex items-center gap-2 text-xs font-bold text-[#111827] dark:text-[#F3F4F6]">
+                <span class="w-2 h-2 rounded-full <%= col.dot %>"></span>
+                <span><%= col.title %></span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white dark:bg-[#1B1F27] text-[#6B7280] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-white/10">
+                <%= colOrders.length %>
+              </span>
+            </div>
+
+            <% if (colOrders.length > 0) { %>
+              <% colOrders.forEach(o => { %>
+                <div class="order-board-card rounded-xl bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/[0.08] p-3 flex flex-col gap-2 hover:border-[#059669] dark:hover:border-[#10B981]/50 transition-all shadow-xs"
+                     data-search="<%= [o.orderNumber, o.customer ? o.customer.name : '', o.jobTitle, o.paperMaterial || ''].join(' ').toLowerCase() %>">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] font-bold text-[#059669] dark:text-[#34D399]"><%= o.orderNumber %></span>
+                    <span class="text-[11px] font-bold tabular-nums text-[#111827] dark:text-[#F3F4F6]"><%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></span>
+                  </div>
+                  <div class="text-xs font-bold text-[#111827] dark:text-[#F3F4F6] line-clamp-2"><%= o.jobTitle %></div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">
+                    <span class="truncate max-w-[140px]"><span class="material-symbols-outlined text-[13px] align-middle">person</span> <%= o.customer ? o.customer.name : 'Walk-in' %></span>
+                    <span>&bull; <%= o.quantity %> qty</span>
+                  </div>
+                  <div class="flex items-center justify-between pt-2 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+                    <span class="text-[10px] font-semibold <%= parseFloat(o.balanceAmount) > 0 ? 'text-[#EA580C] dark:text-[#FB923C]' : 'text-[#059669] dark:text-[#34D399]' %>">
+                      <%= parseFloat(o.balanceAmount) > 0 ? 'Due: ' + currencySymbol + ' ' + parseFloat(o.balanceAmount).toFixed(0) : 'Settled' %>
+                    </span>
+                    <a href="/orders/<%= o.id %>" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] text-decoration-none hover:bg-[#111827] hover:text-white dark:hover:bg-[#10B981] dark:hover:text-[#052E1E] transition-colors">
+                      Open &rarr;
+                    </a>
+                  </div>
+                </div>
+              <% }) %>
+            <% } else { %>
+              <div class="flex-1 flex items-center justify-center text-[11px] text-[#9CA3AF] dark:text-[#6B7280] py-6">
+                No orders in <%= col.key.toLowerCase() %>
+              </div>
+            <% } %>
+          </div>
+        <% }) %>
+      </div>
+
       <% if (pagination && pagination.totalPages > 1) { %>
-        <div class="p-3 border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/50 dark:bg-[#06186F]/50">
+        <div class="p-3 border-t border-[#E5E7EB] dark:border-white/[0.08] bg-[#F8F9FB] dark:bg-[#1B1F27]/50">
           <%- include('../partials/pagination', { pagination, baseUrl: '/orders', queryParams: { status: currentStatus !== 'ALL' ? currentStatus : undefined, search: search || undefined, customerId: typeof customerId !== 'undefined' && customerId ? customerId : undefined } }) %>
         </div>
       <% } %>
@@ -357,25 +375,25 @@
 <!-- MODAL: Remove Order from Queue -->
 <div class="modal fade" id="orderCancelModal" tabindex="-1" aria-labelledby="orderCancelModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
-      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F]">
+    <div class="modal-content shadow-lg rounded-2xl">
+      <div class="modal-header py-3 px-4">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-[20px] text-red-600 dark:text-red-400">warning</span>
-          <h5 class="modal-title font-bold text-sm text-[#03045E] dark:text-[#CAF0F8] m-0" id="orderCancelModalLabel">Remove Order from Queue</h5>
+          <h5 class="modal-title font-bold text-sm m-0" id="orderCancelModalLabel">Remove Order from Queue</h5>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
       <div class="modal-body p-4 text-xs">
-        <div class="p-2.5 rounded bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 mb-3">
+        <div class="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300 mb-3">
           You are about to cancel order <strong id="orderCancelOrderNum" class="font-mono"></strong> (<span id="orderCancelJobTitle"></span>). It will be marked as <strong>CANCELLED</strong>.
         </div>
 
         <input type="hidden" id="orderCancelModalId" value="">
 
         <div class="mb-3">
-          <label class="font-semibold block mb-1 text-[#03045E] dark:text-[#CAF0F8]">Cancellation Reason</label>
-          <select class="w-full rounded border border-[#90E0EF]/60 dark:border-[#0077B6] bg-[#E4F6FC] dark:bg-[#06186F] py-1.5 px-2 text-xs text-[#03045E] dark:text-[#CAF0F8]" id="orderCancelReasonSelect" onchange="window.handleOrderCancelReasonChange(this.value)">
+          <label class="font-semibold block mb-1">Cancellation Reason</label>
+          <select class="form-select form-select-sm" id="orderCancelReasonSelect" onchange="window.handleOrderCancelReasonChange(this.value)">
             <option value="Customer requested cancellation / changed mind" selected>Customer requested cancellation / changed mind</option>
             <option value="Raw material / substrate currently out of stock">Raw material / substrate currently out of stock</option>
             <option value="Customer walked out / did not confirm specifications">Customer walked out / did not confirm specifications</option>
@@ -386,12 +404,12 @@
         </div>
 
         <div class="mb-3 d-none" id="orderCancelCustomReasonGroup">
-          <label class="font-semibold block mb-1 text-[#03045E] dark:text-[#CAF0F8]">Specify Details</label>
-          <textarea class="w-full rounded border border-[#90E0EF]/60 dark:border-[#0077B6] bg-[#E4F6FC] dark:bg-[#06186F] p-2 text-xs text-[#03045E] dark:text-[#CAF0F8]" id="orderCancelCustomReason" rows="2" placeholder="Explain reason..."></textarea>
+          <label class="font-semibold block mb-1">Specify Details</label>
+          <textarea class="form-control form-control-sm" id="orderCancelCustomReason" rows="2" placeholder="Explain reason..."></textarea>
         </div>
       </div>
 
-      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
+      <div class="modal-footer py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Keep in Queue</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderCancelBtn" onclick="window.submitOrderCancel()">
           Confirm &amp; Remove
@@ -404,8 +422,8 @@
 <!-- MODAL: Permanently Delete Cancelled Order -->
 <div class="modal fade" id="orderDeleteModal" tabindex="-1" aria-labelledby="orderDeleteModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
-      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-red-600 text-white">
+    <div class="modal-content shadow-lg rounded-2xl">
+      <div class="modal-header py-3 px-4 bg-red-600 text-white">
         <h5 class="modal-title font-bold text-sm m-0" id="orderDeleteModalLabel">Permanently Delete Order</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -417,7 +435,7 @@
         <input type="hidden" id="orderDeleteModalId" value="">
       </div>
 
-      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
+      <div class="modal-footer py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmOrderDeleteBtn" onclick="window.submitOrderDelete()">
           Permanently Delete
@@ -430,8 +448,8 @@
 <!-- MODAL: Bulk Clean Cancelled Orders -->
 <div class="modal fade" id="cleanCancelledOrdersModal" tabindex="-1" aria-labelledby="cleanCancelledOrdersModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
-      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-red-600 text-white">
+    <div class="modal-content shadow-lg rounded-2xl">
+      <div class="modal-header py-3 px-4 bg-red-600 text-white">
         <h5 class="modal-title font-bold text-sm m-0" id="cleanCancelledOrdersModalLabel">Clean Cancelled Orders</h5>
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
@@ -443,7 +461,7 @@
         <input type="hidden" id="cleanCancelledTargetType" value="">
       </div>
 
-      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC] dark:bg-[#06186F] py-2 px-4 flex justify-between">
+      <div class="modal-footer py-2 px-4 flex justify-between">
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
         <button type="button" class="btn btn-sm btn-danger font-semibold" id="confirmCleanCancelledBtn" onclick="window.submitCleanCancelledOrders()">
           Purge All Cancelled
@@ -457,10 +475,31 @@
 (function() {
   window.currentOrderStatus = '<%= currentStatus %>' || 'ALL';
 
+  window.setOrdersViewMode = function(mode) {
+    const listEl = document.getElementById('ordersListView');
+    const boardEl = document.getElementById('ordersBoardView');
+    const listBtn = document.getElementById('ordersListModeBtn');
+    const boardBtn = document.getElementById('ordersBoardModeBtn');
+    if (!listEl || !boardEl) return;
+    if (mode === 'board') {
+      listEl.style.display = 'none';
+      boardEl.style.display = 'grid';
+      if (listBtn) listBtn.classList.remove('active');
+      if (boardBtn) boardBtn.classList.add('active');
+    } else {
+      listEl.style.display = 'block';
+      boardEl.style.display = 'none';
+      if (listBtn) listBtn.classList.add('active');
+      if (boardBtn) boardBtn.classList.remove('active');
+    }
+    try { localStorage.setItem('nirmana_orders_view', mode); } catch (e) {}
+  };
+
   window.filterOrdersTable = function() {
     const orderSearchInput = document.getElementById('orderSearchInput');
     const clearOrderSearchBtn = document.getElementById('clearOrderSearchBtn');
     const orderRows = document.querySelectorAll('.order-table-row');
+    const boardCards = document.querySelectorAll('.order-board-card');
     const noOrdersRow = document.getElementById('noOrdersRow');
 
     const term = orderSearchInput ? orderSearchInput.value.trim().toLowerCase() : '';
@@ -476,13 +515,9 @@
       const searchData = row.getAttribute('data-search') || '';
 
       let matchesStatus = false;
-      if (window.currentOrderStatus === 'ALL') {
-        matchesStatus = true;
-      } else if (window.currentOrderStatus === 'FRAME') {
-        matchesStatus = isFrame;
-      } else {
-        matchesStatus = (status === window.currentOrderStatus);
-      }
+      if (window.currentOrderStatus === 'ALL') matchesStatus = true;
+      else if (window.currentOrderStatus === 'FRAME') matchesStatus = isFrame;
+      else matchesStatus = (status === window.currentOrderStatus);
 
       const matchesSearch = !term || searchData.includes(term);
 
@@ -492,6 +527,11 @@
       } else {
         row.style.setProperty('display', 'none', 'important');
       }
+    });
+
+    boardCards.forEach(card => {
+      const searchData = card.getAttribute('data-search') || '';
+      card.style.display = (!term || searchData.includes(term)) ? '' : 'none';
     });
 
     if (noOrdersRow) {
@@ -506,44 +546,31 @@
     tabButtons.forEach(btn => {
       const isTarget = btn.getAttribute('data-status') === status;
       if (isTarget) {
-        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] transition-colors';
+        btn.className = 'order-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] transition-colors';
       } else {
-        btn.className = 'order-tab-btn inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#0A2B8A] text-[#16325C] dark:text-[#90E0EF] hover:text-[#03045E] dark:hover:text-white transition-colors';
+        btn.className = 'order-tab-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#4B5563] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-white/[0.08] hover:text-[#111827] dark:hover:text-white transition-colors';
       }
     });
 
     if (updateUrl) {
       const url = new URL(window.location.href);
-      if (status === 'ALL') {
-        url.searchParams.delete('status');
-      } else {
-        url.searchParams.set('status', status);
-      }
+      if (status === 'ALL') url.searchParams.delete('status');
+      else url.searchParams.set('status', status);
       window.history.pushState({ status }, '', url.toString());
     }
 
     window.filterOrdersTable();
   };
 
-  // Cancel / Remove Order from Queue
   let orderCancelModalInstance = null;
   window.openOrderCancelModal = function(orderId, orderNumber, rawJobTitle) {
     const modalEl = document.getElementById('orderCancelModal');
     if (!modalEl) return;
-    if (!orderCancelModalInstance) {
-      orderCancelModalInstance = new bootstrap.Modal(modalEl);
-    }
+    if (!orderCancelModalInstance) orderCancelModalInstance = new bootstrap.Modal(modalEl);
     document.getElementById('orderCancelModalId').value = orderId;
     document.getElementById('orderCancelOrderNum').textContent = '#' + orderNumber;
-    try {
-      document.getElementById('orderCancelJobTitle').textContent = decodeURIComponent(rawJobTitle);
-    } catch (e) {
-      try {
-        document.getElementById('orderCancelJobTitle').textContent = unescape(rawJobTitle);
-      } catch (e2) {
-        document.getElementById('orderCancelJobTitle').textContent = rawJobTitle;
-      }
-    }
+    try { document.getElementById('orderCancelJobTitle').textContent = decodeURIComponent(rawJobTitle); }
+    catch (e) { try { document.getElementById('orderCancelJobTitle').textContent = unescape(rawJobTitle); } catch (e2) { document.getElementById('orderCancelJobTitle').textContent = rawJobTitle; } }
     document.getElementById('orderCancelReasonSelect').value = 'Customer requested cancellation / changed mind';
     document.getElementById('orderCancelCustomReason').value = '';
     document.getElementById('orderCancelCustomReasonGroup').classList.add('d-none');
@@ -552,12 +579,8 @@
 
   window.handleOrderCancelReasonChange = function(val) {
     const group = document.getElementById('orderCancelCustomReasonGroup');
-    if (val === 'OTHER') {
-      group.classList.remove('d-none');
-      document.getElementById('orderCancelCustomReason').focus();
-    } else {
-      group.classList.add('d-none');
-    }
+    if (val === 'OTHER') { group.classList.remove('d-none'); document.getElementById('orderCancelCustomReason').focus(); }
+    else group.classList.add('d-none');
   };
 
   window.submitOrderCancel = async function() {
@@ -569,61 +592,34 @@
 
     let finalReason = selectVal;
     if (selectVal === 'OTHER') {
-      if (!customVal) {
-        alert('Please specify the cancellation reason.');
-        document.getElementById('orderCancelCustomReason').focus();
-        return;
-      }
+      if (!customVal) { alert('Please specify the cancellation reason.'); document.getElementById('orderCancelCustomReason').focus(); return; }
       finalReason = customVal;
     }
 
-    btn.disabled = true;
-    btn.innerHTML = 'Removing...';
-
+    btn.disabled = true; btn.innerHTML = 'Removing...';
     try {
       const res = await fetch(`/api/orders/${orderId}/status`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          status: 'CANCELLED',
-          notes: `[CANCELLED from Orders Queue]: ${finalReason}`
-        })
+        body: JSON.stringify({ status: 'CANCELLED', notes: `[CANCELLED from Orders Queue]: ${finalReason}` })
       });
       const data = await res.json();
-      if (data.success) {
-        if (orderCancelModalInstance) orderCancelModalInstance.hide();
-        window.location.reload();
-      } else {
-        alert(data.message || 'Failed to remove order.');
-        btn.disabled = false;
-        btn.innerHTML = 'Confirm & Remove';
-      }
+      if (data.success) { if (orderCancelModalInstance) orderCancelModalInstance.hide(); window.location.reload(); }
+      else { alert(data.message || 'Failed to remove order.'); btn.disabled = false; btn.innerHTML = 'Confirm & Remove'; }
     } catch (err) {
-      alert('Error updating order: ' + err.message);
-      btn.disabled = false;
-      btn.innerHTML = 'Confirm & Remove';
+      alert('Error updating order: ' + err.message); btn.disabled = false; btn.innerHTML = 'Confirm & Remove';
     }
   };
 
-  // Permanent Delete Single Order
   let orderDeleteModalInstance = null;
   window.openOrderDeleteModal = function(orderId, orderNumber, rawJobTitle) {
     const modalEl = document.getElementById('orderDeleteModal');
     if (!modalEl) return;
-    if (!orderDeleteModalInstance) {
-      orderDeleteModalInstance = new bootstrap.Modal(modalEl);
-    }
+    if (!orderDeleteModalInstance) orderDeleteModalInstance = new bootstrap.Modal(modalEl);
     document.getElementById('orderDeleteModalId').value = orderId;
     document.getElementById('orderDeleteOrderNum').textContent = '#' + orderNumber;
-    try {
-      document.getElementById('orderDeleteJobTitle').textContent = decodeURIComponent(rawJobTitle);
-    } catch (e) {
-      try {
-        document.getElementById('orderDeleteJobTitle').textContent = unescape(rawJobTitle);
-      } catch (e2) {
-        document.getElementById('orderDeleteJobTitle').textContent = rawJobTitle;
-      }
-    }
+    try { document.getElementById('orderDeleteJobTitle').textContent = decodeURIComponent(rawJobTitle); }
+    catch (e) { try { document.getElementById('orderDeleteJobTitle').textContent = unescape(rawJobTitle); } catch (e2) { document.getElementById('orderDeleteJobTitle').textContent = rawJobTitle; } }
     orderDeleteModalInstance.show();
   };
 
@@ -631,71 +627,38 @@
     const orderId = document.getElementById('orderDeleteModalId').value;
     const btn = document.getElementById('confirmOrderDeleteBtn');
     if (!orderId) return;
-
-    btn.disabled = true;
-    btn.innerHTML = 'Deleting...';
-
+    btn.disabled = true; btn.innerHTML = 'Deleting...';
     try {
-      const res = await fetch(`/api/orders/${orderId}`, {
-        method: 'DELETE',
-        headers: { 'Content-Type': 'application/json' }
-      });
+      const res = await fetch(`/api/orders/${orderId}`, { method: 'DELETE', headers: { 'Content-Type': 'application/json' } });
       const data = await res.json();
-      if (data.success) {
-        if (orderDeleteModalInstance) orderDeleteModalInstance.hide();
-        window.location.reload();
-      } else {
-        alert(data.message || 'Failed to delete order.');
-        btn.disabled = false;
-        btn.innerHTML = 'Permanently Delete';
-      }
+      if (data.success) { if (orderDeleteModalInstance) orderDeleteModalInstance.hide(); window.location.reload(); }
+      else { alert(data.message || 'Failed to delete order.'); btn.disabled = false; btn.innerHTML = 'Permanently Delete'; }
     } catch (err) {
-      alert('Error deleting order: ' + err.message);
-      btn.disabled = false;
-      btn.innerHTML = 'Permanently Delete';
+      alert('Error deleting order: ' + err.message); btn.disabled = false; btn.innerHTML = 'Permanently Delete';
     }
   };
 
-  // Clean / Bulk Purge Cancelled Orders
   let cleanCancelledModalInstance = null;
   window.openCleanCancelledModal = function(orderType) {
     const modalEl = document.getElementById('cleanCancelledOrdersModal');
     if (!modalEl) return;
-    if (!cleanCancelledModalInstance) {
-      cleanCancelledModalInstance = new bootstrap.Modal(modalEl);
-    }
+    if (!cleanCancelledModalInstance) cleanCancelledModalInstance = new bootstrap.Modal(modalEl);
     document.getElementById('cleanCancelledTargetType').value = orderType || '';
-    const label = orderType === 'PHOTO_FRAME' ? 'Photo Frame' : (orderType === 'GENERAL_PRINT' ? 'Commercial Print' : '');
-    document.getElementById('cleanCancelledTypeLabel').textContent = label;
+    document.getElementById('cleanCancelledTypeLabel').textContent = orderType === 'PHOTO_FRAME' ? 'Photo Frame' : (orderType === 'GENERAL_PRINT' ? 'Commercial Print' : '');
     cleanCancelledModalInstance.show();
   };
 
   window.submitCleanCancelledOrders = async function() {
     const orderType = document.getElementById('cleanCancelledTargetType').value;
     const btn = document.getElementById('confirmCleanCancelledBtn');
-
-    btn.disabled = true;
-    btn.innerHTML = 'Purging...';
-
+    btn.disabled = true; btn.innerHTML = 'Purging...';
     try {
-      const res = await fetch('/api/orders/clean-cancelled', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderType: orderType || undefined })
-      });
+      const res = await fetch('/api/orders/clean-cancelled', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orderType: orderType || undefined }) });
       const data = await res.json();
-      if (data.success) {
-        if (cleanCancelledModalInstance) cleanCancelledModalInstance.hide();
-        window.location.reload();
-      } else {
-        alert(data.message || 'Failed to clean cancelled orders.');
-        btn.disabled = false;
-        btn.innerHTML = 'Purge All Cancelled';
-      }
+      if (data.success) { if (cleanCancelledModalInstance) cleanCancelledModalInstance.hide(); window.location.reload(); }
+      else { alert(data.message || 'Failed to clean cancelled orders.'); btn.disabled = false; btn.innerHTML = 'Purge All Cancelled'; }
     } catch (err) {
-      alert('Error cleaning cancelled orders: ' + err.message);
-      btn.disabled = false;
-      btn.innerHTML = 'Purge All Cancelled';
+      alert('Error cleaning cancelled orders: ' + err.message); btn.disabled = false; btn.innerHTML = 'Purge All Cancelled';
     }
   };
 
@@ -703,6 +666,11 @@
     const orderSearchInput = document.getElementById('orderSearchInput');
     const clearOrderSearchBtn = document.getElementById('clearOrderSearchBtn');
     if (!orderSearchInput && !document.getElementById('orderStatusTabs')) return;
+
+    try {
+      const savedMode = localStorage.getItem('nirmana_orders_view');
+      if (savedMode === 'board' || savedMode === 'list') window.setOrdersViewMode(savedMode);
+    } catch (e) {}
 
     const urlParams = new URLSearchParams(window.location.search);
     const statusFromUrl = urlParams.get('status') || '<%= currentStatus %>' || 'ALL';
@@ -712,7 +680,6 @@
       orderSearchInput.dataset.ordersBound = 'true';
       orderSearchInput.addEventListener('input', window.filterOrdersTable);
     }
-
     if (clearOrderSearchBtn && !clearOrderSearchBtn.dataset.ordersBound) {
       clearOrderSearchBtn.dataset.ordersBound = 'true';
       clearOrderSearchBtn.addEventListener('click', () => {
@@ -729,9 +696,7 @@
       const btn = e.target.closest('.order-tab-btn');
       if (btn) {
         const status = btn.getAttribute('data-status');
-        if (status && typeof window.switchOrderStatusTab === 'function') {
-          window.switchOrderStatusTab(status);
-        }
+        if (status && typeof window.switchOrderStatusTab === 'function') window.switchOrderStatusTab(status);
       }
     });
   }

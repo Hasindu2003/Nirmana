@@ -472,6 +472,66 @@
   </div>
 </div>
 
+<!-- Global Quick Jump Command Palette (Ctrl+K / Cmd+K) -->
+<div class="modal fade" id="commandPaletteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+    <div class="modal-content overflow-hidden shadow-2xl border border-[#E5E7EB] dark:border-white/10" style="border-radius: 16px;">
+      <div class="p-3 border-b border-[#E5E7EB] dark:border-white/[0.08] flex items-center gap-2.5 bg-white dark:bg-[#14171D]">
+        <span class="material-symbols-outlined text-[20px] text-[#059669] dark:text-[#10B981]">search</span>
+        <input type="text" id="commandPaletteInput" placeholder="Jump to page or action (Dashboard, Orders, POS, Stock...)" autocomplete="off"
+          class="w-full bg-transparent border-0 outline-none text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF]" oninput="filterCommandPalette(this.value)">
+        <kbd class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#6B7280] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-white/10">ESC</kbd>
+      </div>
+      <div id="commandPaletteList" class="p-2 max-h-[340px] overflow-y-auto bg-[#F8F9FB] dark:bg-[#0E1015] flex flex-col gap-1 text-sm">
+        <a href="/dashboard" data-cmd-label="dashboard home analytics overview" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">grid_view</span> Dashboard Overview</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/dashboard</span>
+        </a>
+        <a href="/quick-sell" data-cmd-label="quick sell fast counter substrates" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">bolt</span> Quick Sell Counter</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/quick-sell</span>
+        </a>
+        <a href="/orders" data-cmd-label="printing orders jobs queue kanban" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">description</span> Commercial Printing Orders</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/orders</span>
+        </a>
+        <a href="/orders?type=frame" data-cmd-label="photo frames studio custom framing" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#EA580C] dark:text-[#FB923C]">filter_frames</span> Photo Frames Studio</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/orders?type=frame</span>
+        </a>
+        <a href="/orders/new" data-cmd-label="new order create print job frame" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">add_circle</span> Create New Print / Frame Order</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">+ New</span>
+        </a>
+        <a href="/quick-print" data-cmd-label="quick print qr uploads kiosk queue" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">qr_code_2</span> Quick Print (QR) Queue</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/quick-print</span>
+        </a>
+        <a href="/pos" data-cmd-label="pos register billing cash card checkout" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">point_of_sale</span> Point of Sale (POS) Register</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/pos</span>
+        </a>
+        <a href="/stock" data-cmd-label="stock management inventory materials ledger" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">inventory_2</span> Stock Inventory &amp; Ledger</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/stock</span>
+        </a>
+        <a href="/products" data-cmd-label="products catalog rates pricing" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">sell</span> Products &amp; Catalog</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/products</span>
+        </a>
+        <a href="/customers" data-cmd-label="customers accounts credit due balances" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">group</span> Customers &amp; Accounts</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/customers</span>
+        </a>
+        <a href="/users" data-cmd-label="users staff admin team" class="cmd-item flex items-center justify-between px-3 py-2 rounded-xl text-[#111827] dark:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1B1F27] text-decoration-none transition-colors">
+          <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#10B981]">admin_panel_settings</span> Team &amp; Users</span>
+          <span class="text-[11px] font-mono text-[#9CA3AF]">/users</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Global Serene Toast Container -->
 <div id="sereneToastContainer" class="serene-toast-container" aria-live="polite"></div>
 
@@ -1385,24 +1445,84 @@ function initFooterScripts() {
   }, { passive: true, capture: true });
 })();
 
-// Global Theme Toggle Functionality (Dark Mode / Light Mode)
-window.toggleDarkMode = function() {
+// Global Theme Toggle Functionality with Circular Wipe Animation (Videos 1 & 2 Inspired)
+function applyThemeMode(newTheme) {
+  document.documentElement.setAttribute('data-bs-theme', newTheme);
+  document.documentElement.setAttribute('data-theme', newTheme);
+  if (newTheme === 'dark') {
+    document.documentElement.classList.add('dark');
+  } else {
+    document.documentElement.classList.remove('dark');
+  }
+  localStorage.setItem('nirmana_theme', newTheme);
+  updateThemeToggleIcons(newTheme);
+}
+
+window.toggleDarkMode = function(ev) {
   try {
-    const currentTheme = document.documentElement.getAttribute('data-bs-theme') === 'dark' || document.documentElement.classList.contains('dark') ? 'dark' : 'light';
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-bs-theme', newTheme);
-    document.documentElement.setAttribute('data-theme', newTheme);
-    if (newTheme === 'dark') {
-      document.documentElement.classList.add('dark');
+    const isDark = document.documentElement.getAttribute('data-bs-theme') === 'dark' || document.documentElement.classList.contains('dark');
+    const newTheme = isDark ? 'light' : 'dark';
+    const trigger = (ev && (ev.currentTarget || ev.target)) || document.querySelector('.theme-toggle-btn');
+
+    if (typeof document.startViewTransition === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let x = window.innerWidth / 2;
+      let y = window.innerHeight / 2;
+      if (trigger && typeof trigger.getBoundingClientRect === 'function') {
+        const rect = trigger.getBoundingClientRect();
+        x = rect.left + rect.width / 2;
+        y = rect.top + rect.height / 2;
+      }
+      const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+      const transition = document.startViewTransition(() => applyThemeMode(newTheme));
+      transition.ready.then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 580,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      }).catch(() => {});
     } else {
-      document.documentElement.classList.remove('dark');
+      applyThemeMode(newTheme);
     }
-    localStorage.setItem('nirmana_theme', newTheme);
-    updateThemeToggleIcons(newTheme);
   } catch(e) {
     console.warn('Theme toggle error:', e);
   }
 };
+
+// Command Palette (Ctrl+K / Cmd+K)
+window.openCommandPalette = function() {
+  const el = document.getElementById('commandPaletteModal');
+  if (!el || typeof bootstrap === 'undefined') return;
+  const modal = bootstrap.Modal.getOrCreateInstance(el);
+  modal.show();
+  setTimeout(() => {
+    const inp = document.getElementById('commandPaletteInput');
+    if (inp) { inp.value = ''; filterCommandPalette(''); inp.focus(); }
+  }, 150);
+};
+
+window.filterCommandPalette = function(q) {
+  const term = (q || '').toLowerCase().trim();
+  document.querySelectorAll('#commandPaletteList .cmd-item').forEach(item => {
+    const hay = (item.getAttribute('data-cmd-label') || '') + ' ' + item.textContent.toLowerCase();
+    item.style.display = (!term || hay.includes(term)) ? '' : 'none';
+  });
+};
+
+document.addEventListener('keydown', function(e) {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    window.openCommandPalette();
+  }
+});
 
 function updateThemeToggleIcons(theme) {
   try {

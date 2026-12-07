@@ -64,7 +64,7 @@
               <th scope="col" class="px-gutter-lg py-gutter-md text-right whitespace-nowrap font-label text-label-md uppercase tracking-wider">Actions</th>
             </tr>
           </thead>
-          <tbody id="staff-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#0B1C30]">
+          <tbody id="staff-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#14171D]">
             <% if (userList.length > 0) { %>
               <% userList.forEach(u => { %>
                 <%
@@ -76,7 +76,7 @@
                     .toUpperCase();
                   const isAdmin = u.role === 'ADMIN' || u.role === 'OWNER';
                 %>
-                <tr class="hover:bg-light-surface-container-low/50 dark:hover:bg-[#16263B] transition-colors">
+                <tr class="hover:bg-light-surface-container-low/50 dark:hover:bg-[#212630] transition-colors">
                   <!-- User Avatar & Username -->
                   <td class="px-gutter-lg py-gutter-md whitespace-nowrap">
                     <div class="flex items-center gap-gutter-md">

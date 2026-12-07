@@ -67,7 +67,7 @@
         </a>
 
         <div class="flex flex-wrap items-center gap-gutter-sm">
-          <button type="button" onclick="quickStockIn(<%= item.id %>, null, '<%= escape(item.name) %>')" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-[#006C4A] dark:bg-[#68DBA9] text-white dark:text-[#003825] font-semibold text-label-lg hover:opacity-95 shadow-sm transition-opacity">
+          <button type="button" onclick="quickStockIn(<%= item.id %>, null, '<%= escape(item.name) %>')" class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-sm rounded-md bg-[#059669] dark:bg-[#10B981] text-white dark:text-[#052E16] font-semibold text-label-lg hover:opacity-95 shadow-sm transition-opacity">
             <span class="material-symbols-outlined text-[18px]">add_circle</span>
             <span>+ Stock In</span>
           </button>
@@ -106,7 +106,7 @@
             const gaugePct = Math.min(100, Math.round((parseFloat(item.currentStock) / maxGauge) * 100));
           %>
           <div class="w-full h-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container overflow-hidden">
-            <div class="h-full rounded-full <%= statusObj.status === 'LOW_STOCK' ? 'bg-amber-500' : 'bg-[#006C4A] dark:bg-[#68DBA9]' %> transition-all duration-500" style="width: <%= gaugePct %>%"></div>
+            <div class="h-full rounded-full <%= statusObj.status === 'LOW_STOCK' ? 'bg-amber-500' : 'bg-[#059669] dark:bg-[#10B981]' %> transition-all duration-500" style="width: <%= gaugePct %>%"></div>
           </div>
           <div class="flex items-center justify-between font-mono text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span>0</span>
@@ -204,10 +204,10 @@
                   <th scope="col" class="px-gutter-md py-gutter-md min-w-[160px]">Reference / Reason</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#0B1C30]">
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant bg-white dark:bg-[#14171D]">
                 <% if (item.transactions && item.transactions.length > 0) { %>
                   <% item.transactions.forEach(t => { %>
-                    <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-[#16263B] transition-colors">
+                    <tr class="hover:bg-light-surface-container-low/60 dark:hover:bg-[#212630] transition-colors">
                       <td class="px-gutter-md py-gutter-md whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
                         <%= formatDate(t.date || t.createdAt) %>
                       </td>
@@ -226,7 +226,7 @@
                           </span>
                         <% } %>
                       </td>
-                      <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#006C4A] dark:text-[#68DBA9]' : 'text-rose-600 dark:text-rose-400' %>">
+                      <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#059669] dark:text-[#10B981]' : 'text-rose-600 dark:text-rose-400' %>">
                         <%= t.type === 'IN' ? '+' : '-' %><%= parseFloat(t.quantity) %> <%= item.unit %>
                       </td>
                       <td class="px-gutter-md py-gutter-md text-right whitespace-nowrap font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">

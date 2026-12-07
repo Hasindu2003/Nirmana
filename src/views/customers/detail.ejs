@@ -14,41 +14,41 @@
 <main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
 
   <!-- Operational Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1C30]/95 backdrop-blur-sm border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 px-4 lg:px-6 py-3">
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#14171D]/95 backdrop-blur-sm border-b border-[#E5E7EB]/40 dark:border-[#262C36]/60 px-4 lg:px-6 py-3">
     <div class="flex flex-wrap items-center justify-between gap-3">
       
       <!-- Breadcrumb + Live Operational Status Pill -->
       <div class="flex flex-wrap items-center gap-3">
-        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#0B1C30] dark:text-[#D3E4FE] hover:bg-gray-100 dark:hover:bg-[#102034]">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#14171D] dark:text-[#F3F4F6] hover:bg-gray-100 dark:hover:bg-[#1B1F27]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
         <nav aria-label="Breadcrumb">
           <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
-            <li class="flex items-center gap-1.5 text-[#747686] dark:text-[#8E90A0]">
-              <a href="/customers" class="text-decoration-none text-[#747686] dark:text-[#8E90A0] hover:text-[#0037B0] dark:hover:text-[#B7C4FF]">Customers</a>
+            <li class="flex items-center gap-1.5 text-[#6B7280] dark:text-[#9CA3AF]">
+              <a href="/customers" class="text-decoration-none text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#059669] dark:hover:text-[#34D399]">Customers</a>
               <span class="material-symbols-outlined text-[15px]">chevron_right</span>
             </li>
-            <li aria-current="page" class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+            <li aria-current="page" class="font-bold text-[#14171D] dark:text-[#F3F4F6]">
               <%= customer.name %>
             </li>
           </ol>
         </nav>
 
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC] border border-[#006C4A]/20 dark:border-[#68DBA9]/30">
-          <span class="w-2 h-2 rounded-full bg-[#006C4A] dark:bg-[#68DBA9] animate-pulse shrink-0"></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#A7F3D0]/30 dark:bg-[#064E3B] text-[#065F46] dark:text-[#6EE7B7] border border-[#059669]/20 dark:border-[#10B981]/30">
+          <span class="w-2 h-2 rounded-full bg-[#059669] dark:bg-[#10B981] animate-pulse shrink-0"></span>
           <span>Customer 360 Ledger</span>
         </span>
       </div>
 
       <!-- Header Action Buttons -->
       <div class="flex flex-wrap items-center gap-2">
-        <a href="/orders/new" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#0037B0] dark:bg-[#B7C4FF] text-white dark:text-[#002682] text-decoration-none hover:opacity-95 transition-opacity shadow-sm">
+        <a href="/orders/new" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-semibold bg-[#059669] dark:bg-[#34D399] text-white dark:text-[#052E16] text-decoration-none hover:opacity-95 transition-opacity shadow-sm">
           <span class="material-symbols-outlined text-[16px]">add_circle</span>
           <span>+ Place Order for Client</span>
         </a>
 
-        <a href="/customers" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7] hover:bg-gray-200 dark:hover:bg-[#26364A] text-decoration-none transition-colors">
+        <a href="/customers" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#262C36] text-[#262C36] dark:text-[#E5E7EB] hover:bg-gray-200 dark:hover:bg-[#2E3542] text-decoration-none transition-colors">
           <span class="material-symbols-outlined text-[16px]">arrow_back</span>
           <span>All Customers</span>
         </a>
@@ -61,34 +61,34 @@
   <div class="p-4 lg:p-6 flex flex-col gap-6 max-w-7xl mx-auto w-full">
 
     <!-- 1. Top Customer Profile Card -->
-    <section aria-label="Customer Profile Header" class="p-5 lg:p-6 rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm flex flex-col gap-5">
+    <section aria-label="Customer Profile Header" class="p-5 lg:p-6 rounded-xl bg-white dark:bg-[#14171D] border border-[#E5E7EB]/50 dark:border-[#262C36]/60 shadow-sm flex flex-col gap-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         
         <!-- Left: Avatar & Identity -->
         <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#0037B0] dark:text-[#B7C4FF] border border-[#0037B0]/20 flex items-center justify-center font-bold font-headline text-lg shrink-0">
+          <div class="w-14 h-14 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-[#059669] dark:text-[#34D399] border border-[#059669]/20 flex items-center justify-center font-bold font-headline text-lg shrink-0">
             <%= initials %>
           </div>
 
           <div class="flex flex-col gap-1 min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-gray-100 dark:bg-[#102034] text-[#0037B0] dark:text-[#B7C4FF] border border-[#C4C5D7]/40 dark:border-[#434655]/60">
+              <span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-gray-100 dark:bg-[#1B1F27] text-[#059669] dark:text-[#34D399] border border-[#E5E7EB]/40 dark:border-[#262C36]/60">
                 <%= customer.customerCode %>
               </span>
               <% if (customer.companyName) { %>
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-[#0037B0] dark:text-[#B7C4FF]">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/40 text-[#059669] dark:text-[#34D399]">
                   <%= customer.companyName %>
                 </span>
               <% } %>
             </div>
 
-            <h1 class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] mb-0">
+            <h1 class="text-2xl font-bold font-headline text-[#14171D] dark:text-[#F3F4F6] mb-0">
               <%= customer.name %>
             </h1>
 
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#747686] dark:text-[#8E90A0] pt-1">
-              <a href="tel:<%= customer.phone %>" class="inline-flex items-center gap-1 font-mono text-[#0B1C30] dark:text-[#D3E4FE] text-decoration-none hover:underline">
-                <span class="material-symbols-outlined text-[15px] text-[#006C4A] dark:text-[#68DBA9]">call</span>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#6B7280] dark:text-[#9CA3AF] pt-1">
+              <a href="tel:<%= customer.phone %>" class="inline-flex items-center gap-1 font-mono text-[#14171D] dark:text-[#F3F4F6] text-decoration-none hover:underline">
+                <span class="material-symbols-outlined text-[15px] text-[#059669] dark:text-[#10B981]">call</span>
                 <span><%= customer.phone %></span>
               </a>
               <% if (customer.email) { %>
@@ -109,7 +109,7 @@
 
         <!-- Right: Client Portal Link -->
         <div class="flex items-center gap-2 shrink-0">
-          <a href="/portal?customerId=<%= customer.id %>" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#0B1C30] dark:text-[#D3E4FE] text-decoration-none hover:bg-gray-200 dark:hover:bg-[#26364A]">
+          <a href="/portal?customerId=<%= customer.id %>" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-xs font-semibold bg-gray-100 dark:bg-[#262C36] text-[#14171D] dark:text-[#F3F4F6] text-decoration-none hover:bg-gray-200 dark:hover:bg-[#2E3542]">
             <span class="material-symbols-outlined text-[16px]">open_in_new</span>
             <span>Open Self-Service Portal</span>
           </a>
@@ -118,48 +118,48 @@
       </div>
 
       <!-- Financial Metrics Row -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#C4C5D7]/30 dark:border-[#434655]/50">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#E5E7EB]/30 dark:border-[#262C36]/50">
         
         <!-- Total Orders -->
-        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#102034]/70 border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center justify-between">
+        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#1B1F27]/70 border border-[#E5E7EB]/40 dark:border-[#262C36]/60 flex items-center justify-between">
           <div class="flex flex-col gap-0.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Lifetime Orders</span>
-            <span class="text-2xl font-bold font-headline text-[#0B1C30] dark:text-[#D3E4FE] tabular-nums"><%= ordersList.length %></span>
-            <span class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Total jobs placed</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">Lifetime Orders</span>
+            <span class="text-2xl font-bold font-headline text-[#14171D] dark:text-[#F3F4F6] tabular-nums"><%= ordersList.length %></span>
+            <span class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">Total jobs placed</span>
           </div>
-          <span class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-[#0037B0] dark:text-[#B7C4FF] flex items-center justify-center">
+          <span class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-950/60 text-[#059669] dark:text-[#34D399] flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]">inventory_2</span>
           </span>
         </div>
 
         <!-- Lifetime Spend / Billed -->
-        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#102034]/70 border border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center justify-between">
+        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#1B1F27]/70 border border-[#E5E7EB]/40 dark:border-[#262C36]/60 flex items-center justify-between">
           <div class="flex flex-col gap-0.5">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#747686] dark:text-[#8E90A0]">Total Billed (LTV)</span>
-            <span class="text-xl font-bold font-headline text-[#006C4A] dark:text-[#68DBA9] tabular-nums">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#6B7280] dark:text-[#9CA3AF]">Total Billed (LTV)</span>
+            <span class="text-xl font-bold font-headline text-[#059669] dark:text-[#10B981] tabular-nums">
               <%= currencySymbol %> <%= parseFloat(billedSum).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-[11px] text-[#006C4A] dark:text-[#68DBA9]">
+            <span class="text-[11px] text-[#059669] dark:text-[#10B981]">
               Paid: <%= currencySymbol %> <%= parseFloat(givenSum).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
           </div>
-          <span class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-[#005137]/40 text-[#006C4A] dark:text-[#68DBA9] flex items-center justify-center">
+          <span class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-[#064E3B]/40 text-[#059669] dark:text-[#10B981] flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]">payments</span>
           </span>
         </div>
 
         <!-- Outstanding Due -->
-        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#102034]/70 border <%= yetToGiveSum > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#C4C5D7]/40 dark:border-[#434655]/60' %> flex items-center justify-between">
+        <div class="p-4 rounded-lg bg-gray-50/70 dark:bg-[#1B1F27]/70 border <%= yetToGiveSum > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#E5E7EB]/40 dark:border-[#262C36]/60' %> flex items-center justify-between">
           <div class="flex flex-col gap-0.5">
             <span class="text-xs font-bold uppercase tracking-wider text-red-600 dark:text-red-400">Yet to Give (Balance Due)</span>
-            <span class="text-xl font-bold font-headline <%= yetToGiveSum > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#006C4A] dark:text-[#68DBA9]' %> tabular-nums">
+            <span class="text-xl font-bold font-headline <%= yetToGiveSum > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#059669] dark:text-[#10B981]' %> tabular-nums">
               <%= currencySymbol %> <%= parseFloat(yetToGiveSum).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
             </span>
-            <span class="text-[11px] <%= yetToGiveSum > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#006C4A] dark:text-[#68DBA9]' %>">
+            <span class="text-[11px] <%= yetToGiveSum > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#059669] dark:text-[#10B981]' %>">
               <%= yetToGiveSum > 0 ? 'Outstanding balance' : 'Account fully cleared' %>
             </span>
           </div>
-          <span class="w-10 h-10 rounded-lg <%= yetToGiveSum > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-emerald-100 dark:bg-[#005137]/40 text-[#006C4A] dark:text-[#68DBA9]' %> flex items-center justify-center">
+          <span class="w-10 h-10 rounded-lg <%= yetToGiveSum > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-emerald-100 dark:bg-[#064E3B]/40 text-[#059669] dark:text-[#10B981]' %> flex items-center justify-center">
             <span class="material-symbols-outlined text-[20px]"><%= yetToGiveSum > 0 ? 'warning' : 'check_circle' %></span>
           </span>
         </div>
@@ -168,59 +168,59 @@
     </section>
 
     <!-- 2. Order History Table & Ledger -->
-    <section aria-label="Customer Orders Ledger" class="rounded-xl bg-white dark:bg-[#0B1C30] border border-[#C4C5D7]/50 dark:border-[#434655]/60 shadow-sm overflow-hidden flex flex-col">
-      <div class="p-4 border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 flex items-center justify-between bg-gray-50/60 dark:bg-[#102034]/60">
+    <section aria-label="Customer Orders Ledger" class="rounded-xl bg-white dark:bg-[#14171D] border border-[#E5E7EB]/50 dark:border-[#262C36]/60 shadow-sm overflow-hidden flex flex-col">
+      <div class="p-4 border-b border-[#E5E7EB]/40 dark:border-[#262C36]/60 flex items-center justify-between bg-gray-50/60 dark:bg-[#1B1F27]/60">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[18px] text-[#0037B0] dark:text-[#B7C4FF]">history</span>
-          <h2 class="text-xs font-bold uppercase tracking-wider text-[#0B1C30] dark:text-[#D3E4FE] mb-0">Order History &amp; Balances</h2>
+          <span class="material-symbols-outlined text-[18px] text-[#059669] dark:text-[#34D399]">history</span>
+          <h2 class="text-xs font-bold uppercase tracking-wider text-[#14171D] dark:text-[#F3F4F6] mb-0">Order History &amp; Balances</h2>
         </div>
-        <span class="text-xs text-[#747686] dark:text-[#8E90A0] font-semibold"><%= ordersList.length %> Orders</span>
+        <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF] font-semibold"><%= ordersList.length %> Orders</span>
       </div>
 
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-xs table mb-0">
           <thead>
-            <tr class="bg-gray-50 dark:bg-[#102034] border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 text-[#747686] dark:text-[#8E90A0] font-label uppercase tracking-wider">
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Order #</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Job Description</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Total &amp; Discount</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#006C4A] dark:text-[#68DBA9]">Given (Paid)</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-red-600 dark:text-red-400">Yet to Give</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7]">Status</th>
-              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#102034] text-[#434655] dark:text-[#C4C5D7] text-right">Actions</th>
+            <tr class="bg-gray-50 dark:bg-[#1B1F27] border-b border-[#E5E7EB]/40 dark:border-[#262C36]/60 text-[#6B7280] dark:text-[#9CA3AF] font-label uppercase tracking-wider">
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#262C36] dark:text-[#E5E7EB]">Order #</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#262C36] dark:text-[#E5E7EB]">Job Description</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#262C36] dark:text-[#E5E7EB]">Total &amp; Discount</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#059669] dark:text-[#10B981]">Given (Paid)</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-red-600 dark:text-red-400">Yet to Give</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#262C36] dark:text-[#E5E7EB]">Status</th>
+              <th class="px-4 py-3 font-bold bg-gray-50 dark:bg-[#1B1F27] text-[#262C36] dark:text-[#E5E7EB] text-right">Actions</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-[#C4C5D7]/30 dark:divide-[#434655]/40 text-[#0B1C30] dark:text-[#D3E4FE] bg-white dark:bg-[#0B1C30]">
+          <tbody class="divide-y divide-[#E5E7EB]/30 dark:divide-[#262C36]/40 text-[#14171D] dark:text-[#F3F4F6] bg-white dark:bg-[#14171D]">
             <% if (ordersList.length > 0) { %>
               <% ordersList.forEach(o => { %>
                 <% const oTotal = parseFloat(o.totalAmount) || 0; %>
                 <% const oGiven = parseFloat(o.advancePaid) || 0; %>
                 <% const oDue = parseFloat(o.balanceAmount) || 0; %>
                 <% const oDisc = parseFloat(o.discount) || 0; %>
-                <tr class="hover:bg-gray-50/80 dark:hover:bg-[#16263B] transition-colors">
+                <tr class="hover:bg-gray-50/80 dark:hover:bg-[#212630] transition-colors">
                   <td class="px-4 py-3 font-mono font-bold whitespace-nowrap">
-                    <a href="/orders/<%= o.id %>" class="text-[#0037B0] dark:text-[#B7C4FF] text-decoration-none hover:underline">
+                    <a href="/orders/<%= o.id %>" class="text-[#059669] dark:text-[#34D399] text-decoration-none hover:underline">
                       <%= o.orderNumber %>
                     </a>
                   </td>
 
                   <td class="px-4 py-3">
-                    <div class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]"><%= o.jobTitle %></div>
-                    <span class="px-1.5 py-0.2 rounded text-[10px] bg-gray-100 dark:bg-[#1B2B3F] text-[#747686] dark:text-[#8E90A0] tabular-nums mt-0.5 inline-block"><%= o.quantity %> units</span>
+                    <div class="font-bold text-[#14171D] dark:text-[#F3F4F6]"><%= o.jobTitle %></div>
+                    <span class="px-1.5 py-0.2 rounded text-[10px] bg-gray-100 dark:bg-[#262C36] text-[#6B7280] dark:text-[#9CA3AF] tabular-nums mt-0.5 inline-block"><%= o.quantity %> units</span>
                   </td>
 
                   <td class="px-4 py-3 tabular-nums whitespace-nowrap">
-                    <div class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">
+                    <div class="font-bold text-[#14171D] dark:text-[#F3F4F6]">
                       <%= currencySymbol %> <%= oTotal.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                     </div>
                     <% if (oDisc > 0) { %>
-                      <div class="text-[10px] text-[#747686] dark:text-[#8E90A0]">
+                      <div class="text-[10px] text-[#6B7280] dark:text-[#9CA3AF]">
                         Disc: -<%= currencySymbol %> <%= oDisc.toFixed(2) %>
                       </div>
                     <% } %>
                   </td>
 
-                  <td class="px-4 py-3 tabular-nums font-bold text-[#006C4A] dark:text-[#68DBA9] whitespace-nowrap">
+                  <td class="px-4 py-3 tabular-nums font-bold text-[#059669] dark:text-[#10B981] whitespace-nowrap">
                     <%= currencySymbol %> <%= oGiven.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                   </td>
 
@@ -230,29 +230,29 @@
                         <%= currencySymbol %> <%= oDue.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                       </span>
                     <% } else { %>
-                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#82F5C1]/30 dark:bg-[#005137] text-[#003825] dark:text-[#BEFFDC]">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#A7F3D0]/30 dark:bg-[#064E3B] text-[#065F46] dark:text-[#6EE7B7]">
                         Paid
                       </span>
                     <% } %>
                   </td>
 
                   <td class="px-4 py-3 whitespace-nowrap">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#434655] dark:text-[#C4C5D7]">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 dark:bg-[#262C36] text-[#262C36] dark:text-[#E5E7EB]">
                       <%= o.status %>
                     </span>
                   </td>
 
                   <td class="px-4 py-3 text-right whitespace-nowrap">
                     <div class="inline-flex items-center gap-1">
-                      <a href="/orders/<%= o.id %>" class="px-2.5 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-[#1B2B3F] text-[#0B1C30] dark:text-[#D3E4FE] text-decoration-none hover:bg-gray-200">
+                      <a href="/orders/<%= o.id %>" class="px-2.5 py-1 rounded text-xs font-semibold bg-gray-100 dark:bg-[#262C36] text-[#14171D] dark:text-[#F3F4F6] text-decoration-none hover:bg-gray-200">
                         View
                       </a>
                       <% if (oDue > 0) { %>
-                        <button type="button" class="px-2.5 py-1 rounded text-xs font-semibold bg-[#006C4A] text-white hover:opacity-90" onclick="openCustomerPaymentModal(<%= o.id %>, '<%= o.orderNumber %>', <%= oDue %>, <%= oGiven %>)">
+                        <button type="button" class="px-2.5 py-1 rounded text-xs font-semibold bg-[#059669] text-white hover:opacity-90" onclick="openCustomerPaymentModal(<%= o.id %>, '<%= o.orderNumber %>', <%= oDue %>, <%= oGiven %>)">
                           Pay
                         </button>
                       <% } %>
-                      <button type="button" class="px-2 py-1 rounded text-xs font-semibold border border-[#C4C5D7]/60 dark:border-[#434655] text-[#747686] hover:bg-gray-50 dark:hover:bg-[#102034]" onclick="openCustomerDiscountModal(<%= o.id %>, '<%= o.orderNumber %>', <%= oDisc %>, <%= oTotal %>)" title="Edit Discount">
+                      <button type="button" class="px-2 py-1 rounded text-xs font-semibold border border-[#E5E7EB]/60 dark:border-[#262C36] text-[#6B7280] hover:bg-gray-50 dark:hover:bg-[#1B1F27]" onclick="openCustomerDiscountModal(<%= o.id %>, '<%= o.orderNumber %>', <%= oDisc %>, <%= oTotal %>)" title="Edit Discount">
                         %
                       </button>
                     </div>
@@ -261,7 +261,7 @@
               <% }) %>
             <% } else { %>
               <tr>
-                <td colspan="7" class="px-6 py-12 text-center text-[#747686] dark:text-[#8E90A0]">
+                <td colspan="7" class="px-6 py-12 text-center text-[#6B7280] dark:text-[#9CA3AF]">
                   No orders placed by this customer yet.
                 </td>
               </tr>
@@ -276,10 +276,10 @@
   <!-- Modal: Record Payment on Order -->
   <div class="modal fade" id="customerPaymentModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
-        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-4">
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#14171D] text-[#14171D] dark:text-[#F3F4F6]">
+        <div class="modal-header border-b border-[#E5E7EB]/40 dark:border-[#262C36]/60 bg-gray-50 dark:bg-[#1B1F27] p-4">
           <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
-            <span class="material-symbols-outlined text-[20px] text-[#006C4A] dark:text-[#68DBA9]">payments</span>
+            <span class="material-symbols-outlined text-[20px] text-[#059669] dark:text-[#10B981]">payments</span>
             <span>Record Payment • <span id="payModalOrderNum"></span></span>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -287,10 +287,10 @@
         <form onsubmit="handleCustomerPaymentSubmit(event)">
           <input type="hidden" id="payModalOrderId" name="orderId">
           <div class="modal-body p-4 flex flex-col gap-3 text-xs">
-            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#102034] flex flex-col gap-1 border border-[#C4C5D7]/40 dark:border-[#434655]/60">
-              <div class="flex justify-between text-[#747686] dark:text-[#8E90A0]">
+            <div class="p-3 rounded-lg bg-gray-50 dark:bg-[#1B1F27] flex flex-col gap-1 border border-[#E5E7EB]/40 dark:border-[#262C36]/60">
+              <div class="flex justify-between text-[#6B7280] dark:text-[#9CA3AF]">
                 <span>Current Given (Paid):</span>
-                <span class="font-bold text-[#006C4A] dark:text-[#68DBA9] tabular-nums" id="payModalCurrentGiven">Rs. 0.00</span>
+                <span class="font-bold text-[#059669] dark:text-[#10B981] tabular-nums" id="payModalCurrentGiven">Rs. 0.00</span>
               </div>
               <div class="flex justify-between text-red-600 dark:text-red-400 font-bold">
                 <span>Remaining Yet to Give (Due):</span>
@@ -299,21 +299,21 @@
             </div>
 
             <div class="flex flex-col gap-1">
-              <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Payment Amount (<%= currencySymbol %>) <span class="text-red-500">*</span></label>
-              <input type="number" name="amount" id="payModalInputAmount" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] font-mono font-bold text-base text-[#006C4A] dark:text-[#68DBA9]" step="any" min="0.01" required oninput="updateLivePaymentBalance()">
+              <label class="font-bold text-[#14171D] dark:text-[#F3F4F6]">Payment Amount (<%= currencySymbol %>) <span class="text-red-500">*</span></label>
+              <input type="number" name="amount" id="payModalInputAmount" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#1B1F27] border border-[#E5E7EB]/60 dark:border-[#262C36] font-mono font-bold text-base text-[#059669] dark:text-[#10B981]" step="any" min="0.01" required oninput="updateLivePaymentBalance()">
             </div>
 
             <div class="flex flex-col gap-1">
-              <label class="text-[11px] text-[#747686] dark:text-[#8E90A0]">Notes / Reference (Optional)</label>
-              <input type="text" name="notes" id="payModalNotes" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] text-xs" placeholder="e.g. Cash at counter">
+              <label class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]">Notes / Reference (Optional)</label>
+              <input type="text" name="notes" id="payModalNotes" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#1B1F27] border border-[#E5E7EB]/60 dark:border-[#262C36] text-xs" placeholder="e.g. Cash at counter">
             </div>
 
-            <div class="p-2.5 rounded bg-gray-50 dark:bg-[#102034] border border-[#C4C5D7]/30 dark:border-[#434655]/40 flex justify-between">
-              <span class="text-[#747686] dark:text-[#8E90A0]">New Balance After:</span>
-              <span class="font-bold font-mono text-[#0B1C30] dark:text-[#D3E4FE]" id="payModalNewDue">Rs. 0.00</span>
+            <div class="p-2.5 rounded bg-gray-50 dark:bg-[#1B1F27] border border-[#E5E7EB]/30 dark:border-[#262C36]/40 flex justify-between">
+              <span class="text-[#6B7280] dark:text-[#9CA3AF]">New Balance After:</span>
+              <span class="font-bold font-mono text-[#14171D] dark:text-[#F3F4F6]" id="payModalNewDue">Rs. 0.00</span>
             </div>
           </div>
-          <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+          <div class="modal-footer border-t border-[#E5E7EB]/40 dark:border-[#262C36]/60 bg-gray-50 dark:bg-[#1B1F27] p-3 flex justify-between">
             <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="btn btn-sm btn-success font-semibold">Confirm Payment</button>
           </div>
@@ -325,10 +325,10 @@
   <!-- Modal: Update Manual Discount -->
   <div class="modal fade" id="customerDiscountModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#0B1C30] text-[#0B1C30] dark:text-[#D3E4FE]">
-        <div class="modal-header border-b border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-4">
+      <div class="modal-content shadow-lg border-0 rounded-xl bg-white dark:bg-[#14171D] text-[#14171D] dark:text-[#F3F4F6]">
+        <div class="modal-header border-b border-[#E5E7EB]/40 dark:border-[#262C36]/60 bg-gray-50 dark:bg-[#1B1F27] p-4">
           <h5 class="modal-title font-bold text-sm mb-0 flex items-center gap-2">
-            <span class="material-symbols-outlined text-[20px] text-[#0037B0] dark:text-[#B7C4FF]">sell</span>
+            <span class="material-symbols-outlined text-[20px] text-[#059669] dark:text-[#34D399]">sell</span>
             <span>Manual Discount • <span id="discModalOrderNum"></span></span>
           </h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -337,11 +337,11 @@
           <input type="hidden" id="discModalOrderId" name="orderId">
           <div class="modal-body p-4 flex flex-col gap-3 text-xs">
             <div class="flex flex-col gap-1">
-              <label class="font-bold text-[#0B1C30] dark:text-[#D3E4FE]">Discount Amount (<%= currencySymbol %>) <span class="text-red-500">*</span></label>
-              <input type="number" name="discount" id="discModalInputDiscount" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#102034] border border-[#C4C5D7]/60 dark:border-[#434655] font-mono font-bold text-base" step="any" min="0" required>
+              <label class="font-bold text-[#14171D] dark:text-[#F3F4F6]">Discount Amount (<%= currencySymbol %>) <span class="text-red-500">*</span></label>
+              <input type="number" name="discount" id="discModalInputDiscount" class="w-full py-2 px-3 rounded-md bg-white dark:bg-[#1B1F27] border border-[#E5E7EB]/60 dark:border-[#262C36] font-mono font-bold text-base" step="any" min="0" required>
             </div>
           </div>
-          <div class="modal-footer border-t border-[#C4C5D7]/40 dark:border-[#434655]/60 bg-gray-50 dark:bg-[#102034] p-3 flex justify-between">
+          <div class="modal-footer border-t border-[#E5E7EB]/40 dark:border-[#262C36]/60 bg-gray-50 dark:bg-[#1B1F27] p-3 flex justify-between">
             <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Cancel</button>
             <button type="submit" class="btn btn-sm btn-primary font-semibold">Apply Discount</button>
           </div>

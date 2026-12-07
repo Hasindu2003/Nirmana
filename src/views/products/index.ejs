@@ -7,80 +7,80 @@
   /* Stitch Catalog Dark Mode & Typography Enforcements */
   html.dark .product-catalog-card,
   html[data-bs-theme="dark"] .product-catalog-card {
-    background-color: #0B1C30 !important;
-    border-color: #434655 !important;
-    color: #D3E4FE !important;
+    background-color: #14171D !important;
+    border-color: #262C36 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .product-catalog-card .text-dark,
   html[data-bs-theme="dark"] .product-catalog-card .text-dark,
   html.dark .modal-title,
   html[data-bs-theme="dark"] .modal-title {
-    color: #D3E4FE !important;
+    color: #F3F4F6 !important;
   }
   html.dark .product-catalog-card .badge.bg-light,
   html[data-bs-theme="dark"] .product-catalog-card .badge.bg-light {
-    background-color: #16263B !important;
-    color: #D3E4FE !important;
-    border-color: #434655 !important;
+    background-color: #212630 !important;
+    color: #F3F4F6 !important;
+    border-color: #262C36 !important;
   }
   html.dark .card,
   html[data-bs-theme="dark"] .card {
-    background-color: #0B1C30 !important;
-    border-color: #434655 !important;
-    color: #D3E4FE !important;
+    background-color: #14171D !important;
+    border-color: #262C36 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .bg-light,
   html[data-bs-theme="dark"] .bg-light {
-    background-color: #102034 !important;
-    color: #D3E4FE !important;
+    background-color: #1B1F27 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .modal-content,
   html[data-bs-theme="dark"] .modal-content {
-    background-color: #0B1C30 !important;
-    color: #D3E4FE !important;
-    border-color: #434655 !important;
+    background-color: #14171D !important;
+    color: #F3F4F6 !important;
+    border-color: #262C36 !important;
   }
   html.dark .modal-header,
   html[data-bs-theme="dark"] .modal-header,
   html.dark .modal-footer,
   html[data-bs-theme="dark"] .modal-footer {
-    background-color: #102034 !important;
-    border-color: #434655 !important;
-    color: #D3E4FE !important;
+    background-color: #1B1F27 !important;
+    border-color: #262C36 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .alert-light,
   html[data-bs-theme="dark"] .alert-light {
-    background-color: #102034 !important;
-    border-color: #434655 !important;
-    color: #D3E4FE !important;
+    background-color: #1B1F27 !important;
+    border-color: #262C36 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .alert-light .text-dark,
   html[data-bs-theme="dark"] .alert-light .text-dark {
-    color: #D3E4FE !important;
+    color: #F3F4F6 !important;
   }
   html.dark .input-group-text,
   html[data-bs-theme="dark"] .input-group-text {
-    background-color: #102034 !important;
-    border-color: #434655 !important;
-    color: #C4C5D7 !important;
+    background-color: #1B1F27 !important;
+    border-color: #262C36 !important;
+    color: #E5E7EB !important;
   }
   html.dark .form-control,
   html[data-bs-theme="dark"] .form-control,
   html.dark .form-select,
   html[data-bs-theme="dark"] .form-select {
-    background-color: #102034 !important;
-    border-color: #434655 !important;
-    color: #D3E4FE !important;
+    background-color: #1B1F27 !important;
+    border-color: #262C36 !important;
+    color: #F3F4F6 !important;
   }
   html.dark .table,
   html[data-bs-theme="dark"] .table {
-    --bs-table-bg: #0B1C30 !important;
-    --bs-table-color: #D3E4FE !important;
-    border-color: #434655 !important;
+    --bs-table-bg: #14171D !important;
+    --bs-table-color: #F3F4F6 !important;
+    border-color: #262C36 !important;
   }
   html.dark .table td,
   html[data-bs-theme="dark"] .table td {
-    color: #D3E4FE !important;
+    color: #F3F4F6 !important;
   }
 </style>
 
@@ -97,28 +97,33 @@
     
     <!-- Top Guest / Visitor Navigation Banner if not logged in -->
     <% if (!currentUser) { %>
-      <div class="card border-0 shadow-sm mb-4 rounded-4 overflow-hidden" style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #fff;">
-        <div class="card-body p-4 p-md-5">
-          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div style="max-width: 600px;">
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-1 rounded-pill mb-2 fw-semibold" style="font-size: 0.75rem;">
-                <i class="bi bi-printer me-1"></i> Nirmana Printing Store & Products Catalog
-              </span>
-              <h1 class="h3 fw-bold mb-2 text-white">Explore Our Products, Materials & Rates</h1>
-              <p class="text-light opacity-75 small mb-0">
-                Browse our premium photo frames, raw print substrates, art cards, and commercial printing services. All rates are in Sri Lankan Rupees (<%= currencySymbol %>).
+      <div class="rounded-2xl overflow-hidden mb-5 border border-[#262C36] shadow-lg" style="background: linear-gradient(135deg, #0C0E12 0%, #14171D 60%, #1B1F27 100%); color: #F3F4F6;">
+        <div class="p-4 p-md-5 position-relative">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-4">
+            <div style="max-width: 620px;">
+              <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399; font-size: 0.75rem; font-weight: 600;">
+                <span style="width: 6px; height: 6px; border-radius: 999px; background: #10B981; display: inline-block;"></span>
+                <span>Nirmana Printing Studio &bull; Live Catalog</span>
+              </div>
+              <h1 class="h3 fw-bold mb-2 text-white" style="letter-spacing: -0.02em;">Explore Products, Substrates &amp; Studio Rates</h1>
+              <p class="small mb-0" style="color: #9CA3AF; line-height: 1.6;">
+                Browse photo frames, commercial substrates, art boards, and print finishes. All pricing reflects live database stock in Sri Lankan Rupees (<%= currencySymbol %>).
               </p>
             </div>
-            <div class="d-flex flex-wrap gap-2">
-              <a href="/upload" class="btn btn-outline-light d-flex align-items-center gap-1 shadow-sm">
-                <i class="bi bi-cloud-arrow-up"></i>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button type="button" onclick="toggleDarkMode(event)" class="btn btn-sm d-inline-flex align-items-center gap-1.5 rounded-pill px-3 py-2" style="background: #1B1F27; border: 1px solid #262C36; color: #F3F4F6;" title="Toggle Light / Dark Theme">
+                <i class="bi bi-circle-half"></i>
+                <span>Theme</span>
+              </button>
+              <a href="/upload" class="btn btn-sm d-inline-flex align-items-center gap-1.5 rounded-pill px-3 py-2 fw-semibold" style="background: #1B1F27; border: 1px solid #262C36; color: #F3F4F6;">
+                <i class="bi bi-cloud-arrow-up text-warning"></i>
                 <span>Upload Print File</span>
               </a>
-              <a href="/register" class="btn btn-primary d-flex align-items-center gap-1 shadow-sm fw-semibold">
+              <a href="/register" class="btn btn-sm d-inline-flex align-items-center gap-1.5 rounded-pill px-3 py-2 fw-semibold text-white" style="background: #059669; border: 1px solid #10B981;">
                 <i class="bi bi-person-plus-fill"></i>
-                <span>Sign Up (Register)</span>
+                <span>Sign Up</span>
               </a>
-              <a href="/login" class="btn btn-light d-flex align-items-center gap-1 shadow-sm text-dark fw-semibold">
+              <a href="/login" class="btn btn-sm d-inline-flex align-items-center gap-1.5 rounded-pill px-3 py-2 fw-bold" style="background: #F3F4F6; color: #0C0E12;">
                 <i class="bi bi-box-arrow-in-right"></i>
                 <span>Sign In</span>
               </a>
@@ -131,39 +136,48 @@
     <!-- Page Header -->
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
       <div>
-        <h2 class="fs-4 fw-bold mb-1 text-dark d-flex align-items-center gap-2">
-          <i class="bi bi-tags text-primary"></i>
-          <span>Products & Print Services Catalog</span>
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/60">
+            Live Catalog &bull; <%= productList.length %> Items
+          </span>
+        </div>
+        <h2 class="fs-4 fw-bold mb-1 text-[#0F172A] dark:text-[#F3F4F6] d-flex align-items-center gap-2" style="letter-spacing: -0.02em;">
+          <span>Products &amp; Print Services Catalog</span>
         </h2>
-        <div class="text-muted small">Standard rates, substrate dimensions, and in-stock items</div>
+        <div class="text-[#6B7280] dark:text-[#9CA3AF] small">Standard rates, substrate dimensions, and real-time in-stock items</div>
       </div>
       
-      <div class="d-flex align-items-center gap-2">
+      <div class="d-flex flex-wrap align-items-center gap-2">
         <% if (currentUser && (currentUser.role === 'ADMIN' || currentUser.role === 'WORKER')) { %>
-          <a href="/pos" class="btn btn-sm btn-serene-secondary">
+          <button type="button" onclick="openCommandPalette()" class="d-none d-md-inline-flex align-items-center gap-2 px-3 py-1.5 rounded-xl bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-[#262C36] text-xs font-medium text-[#6B7280] dark:text-[#9CA3AF] hover:border-emerald-500/40 transition-colors">
+            <span class="material-symbols-outlined text-[15px]">search</span>
+            <span>Quick Jump</span>
+            <kbd class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-[#1B1F27] text-[10px] font-mono">⌘K</kbd>
+          </button>
+          <a href="/pos" class="btn btn-sm btn-serene-secondary rounded-pill px-3">
             <i class="bi bi-calculator me-1"></i> Open POS Terminal
           </a>
-          <a href="/stock" class="btn btn-sm btn-serene-primary">
+          <a href="/stock" class="btn btn-sm btn-serene-primary rounded-pill px-3">
             <i class="bi bi-box-seam me-1"></i> Manage Stock
           </a>
         <% } %>
       </div>
     </div>
 
-    <!-- Search & Category Filters -->
-    <div class="card border-0 shadow-xs rounded-3 mb-4 p-3 bg-white border">
+    <!-- Search & Category Filters (Verve Segmented Pill Bar) -->
+    <div class="ui-card rounded-2xl mb-4 p-3">
       <div class="row g-2 align-items-center justify-content-between">
         <!-- Categories Filter Pills -->
         <div class="col-12 col-lg-8">
-          <div class="d-flex flex-wrap gap-1">
+          <div class="ui-pill-track d-inline-flex flex-wrap gap-1 align-items-center">
             <a href="/products<%= searchQuery ? '?search=' + encodeURIComponent(searchQuery) : '' %>" 
-               class="btn btn-xs btn-sm <%= activeCategory === 'ALL' ? 'btn-serene-primary' : 'btn-serene-secondary' %> rounded-pill px-3">
+               class="ui-pill-tab text-decoration-none <%= activeCategory === 'ALL' ? 'active' : '' %>">
               All Items (<%= productList.length %>)
             </a>
             <% if (categoryList && categoryList.length > 0) { %>
               <% categoryList.forEach(cat => { %>
                 <a href="/products?category=<%= encodeURIComponent(cat) %><%= searchQuery ? '&search=' + encodeURIComponent(searchQuery) : '' %>" 
-                   class="btn btn-xs btn-sm <%= activeCategory === cat ? 'btn-serene-primary' : 'btn-serene-secondary' %> rounded-pill px-3">
+                   class="ui-pill-tab text-decoration-none <%= activeCategory === cat ? 'active' : '' %>">
                   <%= cat %>
                 </a>
               <% }) %>
@@ -173,7 +187,7 @@
 
         <!-- Search input -->
         <div class="col-12 col-lg-4">
-          <form action="/products" method="GET" class="d-flex align-items-center gap-1">
+          <form action="/products" method="GET" class="d-flex align-items-center gap-1.5">
             <% if (activeCategory && activeCategory !== 'ALL') { %>
               <input type="hidden" name="category" value="<%= activeCategory %>">
             <% } %>
@@ -181,9 +195,9 @@
               <span class="input-group-text bg-light"><i class="bi bi-search text-muted"></i></span>
               <input type="text" name="search" value="<%= searchQuery %>" class="form-control" placeholder="Search goods, frames, substrates..." autocomplete="off">
             </div>
-            <button type="submit" class="btn btn-sm btn-serene-secondary">Search</button>
+            <button type="submit" class="btn btn-sm btn-serene-primary rounded-pill px-3">Search</button>
             <% if (searchQuery) { %>
-              <a href="/products<%= activeCategory !== 'ALL' ? '?category=' + encodeURIComponent(activeCategory) : '' %>" class="btn btn-sm btn-outline-secondary" title="Clear search">
+              <a href="/products<%= activeCategory !== 'ALL' ? '?category=' + encodeURIComponent(activeCategory) : '' %>" class="btn btn-sm btn-outline-secondary rounded-circle" title="Clear search">
                 <i class="bi bi-x"></i>
               </a>
             <% } %>
@@ -197,64 +211,65 @@
       <% if (productList && productList.length > 0) { %>
         <% productList.forEach(p => { %>
           <div class="col-12 col-sm-6 col-lg-4">
-            <div class="card h-100 border-0 shadow-sm rounded-3 product-catalog-card p-3 d-flex flex-column justify-content-between" style="border: 1px solid #e2e8f0; transition: transform 0.15s ease, box-shadow 0.15s ease;">
+            <div class="ui-card h-100 rounded-2xl product-catalog-card p-3 d-flex flex-column justify-content-between" style="transition: transform 0.16s ease, box-shadow 0.16s ease;">
               <div>
                 <!-- Example Photo Thumbnail -->
-                <div class="position-relative rounded-3 overflow-hidden bg-light border mb-3" style="height: 180px;">
+                <div class="position-relative rounded-xl overflow-hidden bg-gray-100 dark:bg-[#1B1F27] border border-[#E5E7EB] dark:border-[#262C36] mb-3" style="height: 184px;">
                   <img src="<%= p.imageUrl %>" alt="<%= p.name %>" class="w-100 h-100" style="object-fit: cover; transition: transform 0.3s ease;" loading="lazy" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
                   <div class="position-absolute top-0 start-0 m-2">
-                    <span class="badge bg-dark bg-opacity-75 text-white border border-light border-opacity-25 font-monospace small" style="font-size: 0.72rem;">
+                    <span class="badge font-monospace small px-2 py-1 rounded-pill" style="background: rgba(12,14,18,0.78); backdrop-filter: blur(6px); color: #F3F4F6; border: 1px solid rgba(255,255,255,0.14); font-size: 0.7rem;">
                       <%= p.code %>
                     </span>
                   </div>
                   <div class="position-absolute top-0 end-0 m-2">
-                    <span class="badge rounded-pill <%= p.inStock ? 'bg-success text-white shadow-xs' : 'bg-secondary text-white' %>" style="font-size: 0.72rem;">
-                      <%= p.inStock ? 'In Stock' : 'Print to Order' %>
+                    <span class="badge rounded-pill d-inline-flex align-items-center gap-1 px-2.5 py-1 <%= p.inStock ? 'bg-emerald-600 text-white shadow-xs' : 'bg-gray-800/85 text-gray-200' %>" style="font-size: 0.7rem;">
+                      <span style="width: 6px; height: 6px; border-radius: 999px; background: currentColor; display: inline-block;"></span>
+                      <span><%= p.inStock ? 'In Stock' : 'Print to Order' %></span>
                     </span>
                   </div>
                 </div>
 
                 <!-- Product Name -->
-                <h5 class="fw-bold fs-6 text-dark mb-1">
+                <h5 class="fw-bold fs-6 text-[#0F172A] dark:text-[#F3F4F6] mb-1">
                   <%= p.name %>
                 </h5>
 
                 <!-- Category Tag -->
-                <div class="mb-2">
-                  <span class="badge bg-light text-secondary border" style="font-size: 0.7rem;">
-                    <i class="bi bi-folder me-1 text-muted"></i><%= p.category %>
+                <div class="mb-2 d-flex flex-wrap gap-1">
+                  <span class="px-2 py-0.5 rounded-md bg-gray-100 dark:bg-[#1B1F27] text-[#6B7280] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-[#262C36]" style="font-size: 0.7rem;">
+                    <i class="bi bi-folder me-1"></i><%= p.category %>
                   </span>
                   <% if (p.dimensions || p.sizeLabel) { %>
-                    <span class="badge bg-info-subtle text-info-emphasis border border-info-subtle ms-1" style="font-size: 0.7rem;">
+                    <span class="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/50" style="font-size: 0.7rem;">
                       <i class="bi bi-aspect-ratio me-1"></i><%= p.sizeLabel || p.dimensions %>
                     </span>
                   <% } %>
                 </div>
 
                 <!-- Short Description -->
-                <p class="text-muted small mb-3 text-clamp-2" style="font-size: 0.82rem; min-height: 38px;">
+                <p class="text-[#6B7280] dark:text-[#9CA3AF] small mb-3 text-clamp-2" style="font-size: 0.82rem; min-height: 38px;">
                   <%= p.description %>
                 </p>
               </div>
 
               <!-- Price & Details CTA Bar -->
-              <div class="pt-2 border-top d-flex align-items-center justify-content-between gap-1">
+              <div class="pt-3 border-t border-[#E5E7EB] dark:border-[#262C36] d-flex align-items-center justify-content-between gap-2">
                 <div>
-                  <div class="text-muted" style="font-size: 0.7rem;">Price per <%= p.unit %></div>
-                  <div class="fs-6 fw-bold text-dark tabular-nums">
+                  <div class="text-[#6B7280] dark:text-[#9CA3AF]" style="font-size: 0.7rem;">Price per <%= p.unit %></div>
+                  <div class="fs-6 fw-bold text-[#0F172A] dark:text-[#F3F4F6] tabular-nums">
                     <%= currencySymbol %> <%= parseFloat(p.unitPrice).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                   </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-1">
+                <div class="d-flex align-items-center gap-1.5">
                   <button type="button" 
-                          class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 py-1 px-2"
+                          class="btn btn-sm btn-serene-secondary d-inline-flex align-items-center gap-1 rounded-pill py-1 px-2.5"
                           onclick='openProductModal(<%= JSON.stringify(p) %>)'>
                     <i class="bi bi-eye"></i>
                     <span class="d-none d-sm-inline">Details</span>
                   </button>
                   <button type="button" 
-                          class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1 py-1 px-2 fw-semibold"
+                          class="btn btn-sm btn-serene-primary d-inline-flex align-items-center gap-1 rounded-pill py-1 px-3 fw-semibold"
                           onclick='openOrderDirectly(<%= JSON.stringify(p) %>)'>
                     <i class="bi bi-cart-plus"></i>
                     <span>Order</span>
@@ -266,12 +281,12 @@
         <% }) %>
       <% } else { %>
         <div class="col-12">
-          <div class="card border-0 shadow-xs p-5 text-center text-muted">
-            <i class="bi bi-search fs-1 text-secondary opacity-50 mb-2"></i>
-            <h5 class="fw-semibold text-dark">No products found</h5>
-            <p class="small text-muted mb-3">No goods or printing services matched your filter criteria.</p>
+          <div class="ui-card p-5 text-center text-[#6B7280] dark:text-[#9CA3AF]">
+            <i class="bi bi-search fs-1 opacity-50 mb-2"></i>
+            <h5 class="fw-semibold text-[#0F172A] dark:text-[#F3F4F6]">No products found</h5>
+            <p class="small mb-3">No goods or printing services matched your filter criteria.</p>
             <div>
-              <a href="/products" class="btn btn-sm btn-serene-secondary">Clear All Filters</a>
+              <a href="/products" class="btn btn-sm btn-serene-secondary rounded-pill px-3">Clear All Filters</a>
             </div>
           </div>
         </div>

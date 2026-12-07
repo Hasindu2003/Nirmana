@@ -1,58 +1,79 @@
 <%- include('../partials/header') %>
 <%- include('../partials/sidebar', { activePage: 'dashboard' }) %>
 
-<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-light-background dark:bg-dark-background min-h-screen">
-  
-  <!-- Operational Top Header -->
-  <header class="sticky top-0 z-30 bg-white/95 dark:bg-[#03045E]/95 backdrop-blur-sm border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 px-4 lg:px-6 py-3">
+<%
+  const db = stats.dailyBusiness || {};
+  const cashVal = parseFloat(db.posCashTotal || 0);
+  const cardVal = parseFloat(db.posCardTotal || 0);
+  const bankVal = parseFloat(db.posBankTransferTotal || 0);
+  const collectedToday = parseFloat(db.totalCollectedToday || 0);
+  const bookedToday = parseFloat(db.totalBusinessBookedToday || 0);
+  const collectionPct = bookedToday > 0 ? Math.min(100, Math.round((collectedToday / bookedToday) * 100)) : 100;
+  const arcLen = 251.2;
+  const arcOffset = (arcLen - (arcLen * (collectionPct / 100))).toFixed(1);
+
+  const flowMetrics = [
+    { label: 'Retail POS', val: parseFloat(db.posRetailCounterRevenue || 0), color: 'bg-[#10B981]' },
+    { label: 'Print Orders', val: parseFloat(db.posGeneralPrintRevenue || 0) + parseFloat(db.ordersAdvanceCollected || 0), color: 'bg-[#059669]' },
+    { label: 'Photo Frames', val: parseFloat(db.posPhotoFrameRevenue || 0), color: 'bg-[#F97316]' },
+    { label: 'Quick Print', val: parseFloat(db.posQuickPrintRevenue || 0), color: 'bg-[#34D399]' },
+    { label: 'Stock In', val: parseFloat(db.stockInTotalCost || 0), color: 'bg-[#6366F1]' },
+    { label: 'Materials Used', val: parseFloat(db.materialUsageTotalCost || 0), color: 'bg-[#EF4444]' }
+  ];
+  const maxFlowVal = Math.max(1, ...flowMetrics.map(m => m.val));
+  const posSharePct = collectedToday > 0 ? Math.min(100, Math.round((parseFloat(db.posTotalRevenue || 0) / collectedToday) * 100)) : 0;
+  const orderSharePct = Math.max(0, 100 - posSharePct);
+%>
+
+<main class="main-wrapper flex-1 min-w-0 flex flex-col bg-[#F6F7F9] dark:bg-[#0C0E12] min-h-screen">
+
+  <!-- Operational Top Command Header (Videos 1 & 2 Segmented Pill Shell) -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#111419]/90 backdrop-blur-md border-b border-[#E5E7EB] dark:border-white/[0.08] px-4 lg:px-6 py-2.5">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- Left: Mobile Menu Button + Breadcrumb + Live Operational Status Pill -->
-      <div class="flex flex-wrap items-center gap-3">
-        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-[#03045E] dark:text-[#CAF0F8] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#06186F]">
+
+      <!-- Left: Segmented Workspace Pill Switcher + Live Clock -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
-        <nav aria-label="Breadcrumb">
-          <ol class="flex items-center gap-2 mb-0 p-0 list-unstyled text-sm">
-            <li class="flex items-center gap-1.5 text-[#3A6A8C] dark:text-[#74C7DE]">
-              <span>Core Workspaces</span>
-              <span class="material-symbols-outlined text-[15px]">chevron_right</span>
-            </li>
-            <li aria-current="page" class="font-bold text-[#03045E] dark:text-[#CAF0F8]">
-              Dashboard
-            </li>
-          </ol>
+        <nav class="ui-pill-track hidden md:inline-flex" aria-label="Workspace Quick Switcher">
+          <a href="/dashboard" class="ui-pill-tab active">Overview</a>
+          <a href="/quick-sell" class="ui-pill-tab">Quick Sell</a>
+          <a href="/orders" class="ui-pill-tab">Orders</a>
+          <a href="/orders?type=frame" class="ui-pill-tab">Frames</a>
+          <a href="/pos" class="ui-pill-tab">POS</a>
+          <a href="/stock" class="ui-pill-tab">Stock</a>
         </nav>
 
-        <!-- Live Operational Status Pill -->
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[12px] font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] border border-[#0077B6]/20 dark:border-[#00B4D8]/30">
-          <span class="w-2 h-2 rounded-full bg-[#0077B6] dark:bg-[#00B4D8] animate-pulse shrink-0"></span>
-          <span>Live Counter &bull; Today, <%= formatDateTime(new Date(), { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399] border border-[#059669]/20 dark:border-[#10B981]/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
+          <span>Live &bull; <%= formatDateTime(new Date(), { weekday: 'short', month: 'short', day: 'numeric' }) %></span>
         </span>
       </div>
 
-      <!-- Right: Search Bar + Quick Action Buttons -->
-      <div class="flex flex-wrap items-center gap-2.5">
-        <div class="flex items-center gap-2">
-          <!-- + New Order -->
-          <a href="/orders/new" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-[13px] font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
-            <span class="material-symbols-outlined text-[17px]">add</span>
-            <span>New Order</span>
-          </a>
+      <!-- Right: Search + Theme Quick Button + Primary Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openCommandPalette()" class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-[#F6F7F9] dark:bg-[#1B1F27] text-[#6B7280] dark:text-[#9CA3AF] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#059669] dark:hover:border-[#10B981]/50 transition-colors">
+          <span class="material-symbols-outlined text-[15px]">search</span>
+          <span>Jump...</span>
+          <kbd class="text-[10px] font-mono opacity-75">⌘K</kbd>
+        </button>
 
-          <!-- + Stock In -->
-          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-semibold bg-white dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/60 dark:border-[#0077B6] hover:bg-[#E4F6FC] dark:hover:bg-[#0A2B8A] transition-colors" data-bs-toggle="modal" data-bs-target="#stockInModal">
-            <span class="material-symbols-outlined text-[17px] text-[#0077B6] dark:text-[#00B4D8]">south_west</span>
-            <span>Stock In</span>
-          </button>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:bg-[#F1F3F6] dark:hover:bg-[#222731] transition-colors" data-bs-toggle="modal" data-bs-target="#stockInModal">
+          <span class="material-symbols-outlined text-[16px] text-[#059669] dark:text-[#10B981]">south_west</span>
+          <span>Stock In</span>
+        </button>
 
-          <!-- POS Register -->
-          <a href="/pos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[13px] font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
-            <span class="material-symbols-outlined text-[17px]">point_of_sale</span>
-            <span>POS Register</span>
-          </a>
-        </div>
+        <a href="/pos" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:bg-[#F1F3F6] dark:hover:bg-[#222731] transition-colors text-decoration-none">
+          <span class="material-symbols-outlined text-[16px] text-[#EA580C] dark:text-[#F97316]">point_of_sale</span>
+          <span>POS</span>
+        </a>
+
+        <a href="/orders/new" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-sm transition-opacity text-decoration-none">
+          <span class="material-symbols-outlined text-[16px]">add</span>
+          <span>New Order</span>
+        </a>
       </div>
 
     </div>
@@ -61,445 +82,427 @@
   <!-- Workspace Content -->
   <div class="p-4 lg:p-6 flex flex-col gap-5 max-w-[1600px] w-full mx-auto">
 
-    <!-- 1. Operational Fast Action Toolbar & Historical Audit Date Filter -->
-    <section aria-label="Operational Actions and Date Filter" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 shadow-sm flex flex-col gap-3">
+    <!-- 1. Hero Greeting & Audit Toolbar (Video 2 Verve Style) -->
+    <section aria-label="Operational Actions and Date Filter" class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
-          <div class="flex items-center gap-2">
-            <span class="material-symbols-outlined text-[20px] text-[#0077B6] dark:text-[#90E0EF]">event</span>
-            <h1 class="text-base font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
-              Press Operations &mdash; <%= stats.dailyBusiness.formattedDate %>
-            </h1>
-          </div>
-          <label for="dashboard-date-filter" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#E4F6FC] dark:bg-[#06186F] border border-[#90E0EF]/60 dark:border-[#0077B6] text-xs">
-            <span class="font-semibold text-[#3A6A8C] dark:text-[#74C7DE]">Audit Date:</span>
-            <input id="dashboard-date-filter" type="date" value="<%= stats.dailyBusiness.date %>" onchange="window.location.href='/dashboard?date=' + this.value" aria-label="Filter historical operational day" class="bg-transparent border-0 p-0 text-xs font-mono text-[#03045E] dark:text-[#CAF0F8] focus:ring-0">
-          </label>
-          <% if (!stats.dailyBusiness.isToday) { %>
-            <a href="/dashboard" class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium text-[#0077B6] dark:text-[#90E0EF] hover:underline">
-              <span class="material-symbols-outlined text-[14px]">replay</span> Back to Today
-            </a>
-          <% } %>
+        <div>
+          <h1 class="text-xl lg:text-2xl font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline tracking-tight">
+            Welcome back, <%= currentUser ? (currentUser.fullName || currentUser.username) : 'Nirmana Manager' %>!
+          </h1>
+          <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] mt-0.5 mb-0">
+            Press operations overview for <strong class="text-[#111827] dark:text-[#F3F4F6]"><%= db.formattedDate %></strong> &bull; Live stock, orders &amp; counter cash flow.
+          </p>
         </div>
 
-        <!-- Stock Alerts & Activity Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Stock Attention Alert -->
-          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold <%= stats.kpis.lowStockCount > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-300 dark:border-red-800' : 'bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/50 dark:border-[#0077B6]' %> transition-colors" data-bs-toggle="modal" data-bs-target="#stockAttentionModal" title="View low stock alerts">
-            <span class="material-symbols-outlined text-[16px] <%= stats.kpis.lowStockCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#0077B6] dark:text-[#00B4D8]' %>">warning</span>
-            <span>Stock Attention</span>
-            <span class="px-1.5 py-0.2 rounded-full text-[10px] <%= stats.kpis.lowStockCount > 0 ? 'bg-red-600 text-white' : 'bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300' %>">
-              <%= stats.kpis.lowStockCount %>
-            </span>
+          <label for="dashboard-date-filter" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/[0.08] text-xs shadow-xs">
+            <span class="material-symbols-outlined text-[15px] text-[#059669] dark:text-[#10B981]">event</span>
+            <input id="dashboard-date-filter" type="date" value="<%= db.date %>" onchange="window.location.href='/dashboard?date=' + this.value" aria-label="Filter historical operational day" class="bg-transparent border-0 p-0 text-xs font-mono text-[#111827] dark:text-[#F3F4F6] focus:ring-0">
+          </label>
+          <% if (!db.isToday) { %>
+            <a href="/dashboard" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] text-decoration-none">
+              <span class="material-symbols-outlined text-[14px]">replay</span> Today
+            </a>
+          <% } %>
+
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold <%= stats.kpis.lowStockCount > 0 ? 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C] border border-[#F97316]/30' : 'bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08]' %> transition-colors" data-bs-toggle="modal" data-bs-target="#stockAttentionModal">
+            <span class="material-symbols-outlined text-[15px]"><%= stats.kpis.lowStockCount > 0 ? 'warning' : 'verified_user' %></span>
+            <span>Alerts</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold <%= stats.kpis.lowStockCount > 0 ? 'bg-[#EA580C] text-white' : 'bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#6B7280] dark:text-[#9CA3AF]' %>"><%= stats.kpis.lowStockCount %></span>
           </button>
 
-          <!-- Stock Movements -->
-          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/50 dark:border-[#0077B6] hover:bg-[#90E0EF]/70/70 dark:hover:bg-[#0A2B8A] transition-colors" data-bs-toggle="modal" data-bs-target="#recentMovementsModal" title="View recent inventory ins & outs">
-            <span class="material-symbols-outlined text-[16px] text-[#3A6A8C] dark:text-[#74C7DE]">sync_alt</span>
-            <span>Stock Movements</span>
-            <% if (stats.recentTransactions && stats.recentTransactions.length > 0) { %>
-              <span class="px-1.5 py-0.2 rounded-full text-[10px] bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-                <%= stats.recentTransactions.length %>
-              </span>
-            <% } %>
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#059669] transition-colors" data-bs-toggle="modal" data-bs-target="#recentMovementsModal">
+            <span class="material-symbols-outlined text-[15px] text-[#6B7280] dark:text-[#9CA3AF]">sync_alt</span>
+            <span>Movements (<%= (stats.recentTransactions || []).length %>)</span>
           </button>
         </div>
       </div>
 
-      <!-- Fast Action Quick Pills -->
-      <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[#90E0EF]/30 dark:border-[#0077B6]/40" role="group" aria-label="Fast Action Pills">
-        <!-- Direct Quick Transaction -->
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E] hover:opacity-90 transition-opacity" data-bs-toggle="modal" data-bs-target="#quickTransactionModal">
+      <!-- Fast Counter Action Strip -->
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Fast Action Pills">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#059669] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-xs transition-opacity" data-bs-toggle="modal" data-bs-target="#quickTransactionModal">
           <span class="material-symbols-outlined text-[15px]">bolt</span>
           <span>Quick Transaction</span>
         </button>
-
-        <!-- Express Quick Print -->
-        <a href="/quick-print" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/50 dark:border-[#0077B6] hover:bg-[#90E0EF]/70/60 dark:hover:bg-[#0A2B8A] text-decoration-none transition-colors">
-          <span class="material-symbols-outlined text-[15px] text-[#0077B6] dark:text-[#90E0EF]">qr_code_2</span>
-          <span>Quick Print</span>
+        <a href="/quick-print" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#059669] text-decoration-none transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-[#059669] dark:text-[#10B981]">qr_code_2</span>
+          <span>Quick Print QR</span>
         </a>
-
-        <!-- Photo Frames Studio -->
-        <a href="/orders?type=frame" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border border-amber-300/60 dark:border-amber-700 hover:bg-amber-100/60 text-decoration-none transition-colors">
-          <span class="material-symbols-outlined text-[15px] text-amber-600 dark:text-amber-400">filter_frames</span>
+        <a href="/orders?type=frame" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#F97316] text-decoration-none transition-colors">
+          <span class="material-symbols-outlined text-[15px] text-[#EA580C] dark:text-[#F97316]">filter_frames</span>
           <span>Photo Frames Studio</span>
         </a>
-
-        <!-- + New Order -->
-        <a href="/orders/new" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/50 dark:border-[#0077B6] hover:bg-[#90E0EF]/70/60 dark:hover:bg-[#0A2B8A] text-decoration-none transition-colors">
-          <span class="material-symbols-outlined text-[15px]">add_circle</span>
-          <span>+ New Order</span>
-        </a>
-
-        <!-- Stock In -->
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-700 hover:bg-emerald-100/60 transition-colors" data-bs-toggle="modal" data-bs-target="#stockInModal">
-          <span class="material-symbols-outlined text-[15px]">south_west</span>
-          <span>Stock In</span>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#059669] transition-colors" data-bs-toggle="modal" data-bs-target="#stockOutModal">
+          <span class="material-symbols-outlined text-[15px] text-amber-500">north_east</span>
+          <span>Job Stock Out</span>
         </button>
-
-        <!-- Stock Out -->
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-rose-50 dark:bg-rose-950/40 text-rose-800 dark:text-rose-300 border border-rose-300/60 dark:border-rose-700 hover:bg-rose-100/60 transition-colors" data-bs-toggle="modal" data-bs-target="#stockOutModal">
-          <span class="material-symbols-outlined text-[15px]">north_east</span>
-          <span>Stock Out</span>
-        </button>
-
-        <!-- Office Use -->
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/50 dark:border-[#0077B6] hover:bg-[#90E0EF]/70/60 dark:hover:bg-[#0A2B8A] transition-colors" data-bs-toggle="modal" data-bs-target="#officeUseModal">
-          <span class="material-symbols-outlined text-[15px]">storefront</span>
+        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08] hover:border-[#059669] transition-colors" data-bs-toggle="modal" data-bs-target="#officeUseModal">
+          <span class="material-symbols-outlined text-[15px] text-[#6B7280] dark:text-[#9CA3AF]">storefront</span>
           <span>Office Use</span>
         </button>
       </div>
     </section>
 
-    <!-- 2. 4 Top KPI Metric Cards (Stitch High-Contrast Layout) -->
+    <!-- 2. 4 Top Operational KPI Cards (Videos 1 & 2 Tinted-Icon Style) -->
     <section aria-label="Key Operational Performance Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
-      
-      <!-- Active Queue -->
-      <a href="/orders?status=PRINTING" class="text-decoration-none group">
-        <div class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm hover:border-[#0077B6] dark:hover:border-[#90E0EF] transition-all">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Active Queue</span>
-            <span class="w-8 h-8 rounded-lg bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
-              <%= stats.kpis.activeOrdersCount %>
-            </span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF]">
-              Active orders
-            </span>
-          </div>
-        </div>
-      </a>
 
-      <!-- Orders Today -->
-      <a href="/orders" class="text-decoration-none group">
-        <div class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm hover:border-[#0077B6] dark:hover:border-[#90E0EF] transition-all">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Orders Today</span>
-            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[18px]">calendar_today</span>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
-              <%= stats.kpis.todayOrdersCount %>
-            </span>
-            <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
-              Today's intake
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Completed Today -->
-      <a href="/orders?status=COMPLETED" class="text-decoration-none group">
-        <div class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-4 flex flex-col justify-between gap-3 shadow-sm hover:border-[#0077B6] dark:hover:border-[#00B4D8] transition-all">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Completed Today</span>
-            <span class="w-8 h-8 rounded-lg bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            </span>
-          </div>
-          <div class="flex items-baseline justify-between">
-            <span class="text-3xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
-              <%= stats.kpis.completedOrdersCount %>
-            </span>
-            <span class="text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">
-              Finished jobs
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <!-- Low Stock Alerts -->
-      <div class="h-full rounded-xl bg-white dark:bg-[#03045E] border <%= stats.kpis.lowStockCount > 0 ? 'border-red-300 dark:border-red-800' : 'border-[#90E0EF]/50 dark:border-[#0077B6]/60' %> p-4 flex flex-col justify-between gap-3 shadow-sm cursor-pointer hover:shadow-md transition-all" data-bs-toggle="modal" data-bs-target="#stockAttentionModal" title="Click to view Stock Attention details">
+      <!-- KPI 1: Total Collected Today -->
+      <div class="ui-card p-4 flex flex-col justify-between gap-3">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Low Stock Alerts</span>
-          <span class="w-8 h-8 rounded-lg <%= stats.kpis.lowStockCount > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-600 dark:text-red-400' : 'bg-[#CAF0F8]/60 dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE]' %> flex items-center justify-center shrink-0">
-            <span class="material-symbols-outlined text-[18px]"><%= stats.kpis.lowStockCount > 0 ? 'warning' : 'shield_check' %></span>
+          <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Cash Collected Today</span>
+          <span class="w-8 h-8 rounded-lg bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
           </span>
         </div>
-        <div class="flex items-baseline justify-between">
-          <span class="text-3xl font-bold font-headline <%= stats.kpis.lowStockCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#0077B6] dark:text-[#00B4D8]' %> tabular-nums">
-            <%= stats.kpis.lowStockCount %>
+        <div class="text-2xl font-bold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums">
+          <%= currencySymbol %> <%= collectedToday.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+        </div>
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+          <span class="inline-flex items-center gap-1 font-semibold text-[#059669] dark:text-[#34D399]">
+            <span class="w-1.5 h-1.5 rounded-full bg-current"></span> POS: <%= currencySymbol %> <%= parseFloat(db.posTotalRevenue || 0).toFixed(0) %>
           </span>
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold <%= stats.kpis.lowStockCount > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300' : 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300' %>">
-            <%= stats.kpis.lowStockCount > 0 ? 'Needs reorder' : 'Stock adequate' %>
+          <span class="text-[#6B7280] dark:text-[#9CA3AF]">Advances: <%= currencySymbol %> <%= parseFloat(db.ordersAdvanceCollected || 0).toFixed(0) %></span>
+        </div>
+      </div>
+
+      <!-- KPI 2: Active Queue & Intake -->
+      <a href="/orders" class="ui-card p-4 flex flex-col justify-between gap-3 text-decoration-none group">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Active Print Queue</span>
+          <span class="w-8 h-8 rounded-lg bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">hourglass_top</span>
+          </span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span class="text-2xl font-bold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">
+            <%= stats.kpis.activeOrdersCount %>
+          </span>
+          <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">in progress</span>
+        </div>
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+          <span class="text-[#6B7280] dark:text-[#9CA3AF]">Today intake: <strong class="text-[#111827] dark:text-[#F3F4F6]"><%= stats.kpis.todayOrdersCount %></strong></span>
+          <span class="text-[#059669] dark:text-[#34D399] font-semibold"><%= stats.kpis.completedOrdersCount %> done</span>
+        </div>
+      </a>
+
+      <!-- KPI 3: Gross Business Booked -->
+      <div class="ui-card p-4 flex flex-col justify-between gap-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Gross Booked Today</span>
+          <span class="w-8 h-8 rounded-lg bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+          </span>
+        </div>
+        <div class="text-2xl font-bold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums">
+          <%= currencySymbol %> <%= bookedToday.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+        </div>
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+          <span class="text-[#6B7280] dark:text-[#9CA3AF]"><%= db.posSalesCount || 0 %> POS &bull; <%= db.ordersCount || 0 %> Orders</span>
+          <span class="<%= parseFloat(db.ordersBalanceDue || 0) > 0 ? 'text-[#EA580C] dark:text-[#FB923C] font-semibold' : 'text-[#059669] dark:text-[#34D399]' %>">
+            Due: <%= currencySymbol %> <%= parseFloat(db.ordersBalanceDue || 0).toFixed(0) %>
+          </span>
+        </div>
+      </div>
+
+      <!-- KPI 4: Net Balance & Low Stock Status -->
+      <div class="ui-card p-4 flex flex-col justify-between gap-3 cursor-pointer" data-bs-toggle="modal" data-bs-target="#stockAttentionModal" title="View stock alerts and material usage">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-[#6B7280] dark:text-[#9CA3AF]">Net Operating Balance</span>
+          <span class="w-8 h-8 rounded-lg <%= stats.kpis.lowStockCount > 0 ? 'bg-red-100 dark:bg-red-950/50 text-red-600 dark:text-red-400' : 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399]' %> flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]"><%= stats.kpis.lowStockCount > 0 ? 'warning' : 'account_balance_wallet' %></span>
+          </span>
+        </div>
+        <div class="text-2xl font-bold font-headline text-[#059669] dark:text-[#34D399] tabular-nums">
+          <%= currencySymbol %> <%= parseFloat(db.netOperatingBalance || 0).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
+        </div>
+        <div class="flex items-center justify-between text-[11px] pt-1 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+          <span class="text-[#6B7280] dark:text-[#9CA3AF]">Used: <%= currencySymbol %> <%= parseFloat(db.materialUsageTotalCost || 0).toFixed(0) %></span>
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold <%= stats.kpis.lowStockCount > 0 ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300' : 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]' %>">
+            <%= stats.kpis.lowStockCount > 0 ? stats.kpis.lowStockCount + ' low stock' : 'All stock healthy' %>
           </span>
         </div>
       </div>
 
     </section>
 
-    <!-- 3. Split Layout: Frequently Sold Print Substrates (Left) + Essential Workspaces (Right) -->
-    <section aria-label="Counter Substrates and Workspaces Hub" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-      
-      <!-- Left Column: Frequently Sold Print Substrates (Auto-Office Use) -->
-      <div class="xl:col-span-6 rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 shadow-sm overflow-hidden flex flex-col">
-        <div class="px-4 py-3 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 flex items-center justify-between gap-2 bg-[#E4F6FC]/60 dark:bg-[#06186F]/60">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="material-symbols-outlined text-[19px] text-[#0077B6] dark:text-[#00B4D8]">bolt</span>
-            <h2 class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline truncate">
-              Frequently Sold Print Substrates (Auto-Office Use)
-            </h2>
+    <!-- 3. Videos 1, 2 & 3 Visual Analytics Row (100% Live DB Numbers) -->
+    <section aria-label="Visual Revenue & Collection Performance" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-stretch">
+
+      <!-- Left (8 Cols): Glowing Pill Bar Chart (Video 3 Style) + Payment Split -->
+      <div class="xl:col-span-8 ui-card p-5 flex flex-col justify-between gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline">Daily Revenue &amp; Inventory Flow</h2>
+            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] m-0">Live breakdown across POS channels, print orders, and stock cost on <%= db.formattedDate %></p>
           </div>
-          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] uppercase tracking-wider shrink-0">
-            Live Counter
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F7F9] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08]">
+              Cash: <%= currencySymbol %> <%= cashVal.toFixed(0) %>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F7F9] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08]">
+              Card: <%= currencySymbol %> <%= cardVal.toFixed(0) %>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#F6F7F9] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/[0.08]">
+              Bank: <%= currencySymbol %> <%= bankVal.toFixed(0) %>
+            </span>
+          </div>
+        </div>
+
+        <!-- Rounded Vertical Pill Bars (Video 3 Hearthwell Bar Style) -->
+        <div class="grid grid-cols-6 gap-3 pt-2 items-end h-[170px] border-b border-[#E5E7EB] dark:border-white/[0.08] pb-3">
+          <% flowMetrics.forEach(m => {
+            const pct = m.val > 0 ? Math.max(12, Math.round((m.val / maxFlowVal) * 100)) : 8;
+          %>
+            <div class="h-full flex flex-col items-center justify-end gap-2 group">
+              <span class="text-[10px] font-mono font-semibold text-[#6B7280] dark:text-[#9CA3AF] group-hover:text-[#111827] dark:group-hover:text-white transition-colors tabular-nums truncate max-w-full">
+                <%= currencySymbol %><%= m.val >= 1000 ? (m.val / 1000).toFixed(1) + 'k' : m.val.toFixed(0) %>
+              </span>
+              <div class="w-full max-w-[38px] h-[110px] rounded-full bg-[#F1F3F6] dark:bg-[#1B1F27] flex items-end p-1 overflow-hidden" title="<%= m.label %>: <%= currencySymbol %> <%= m.val.toFixed(2) %>">
+                <div class="w-full rounded-full <%= m.val > 0 ? m.color : 'bg-[#D1D5DB] dark:bg-white/10' %> transition-all duration-500 group-hover:brightness-110" style="height: <%= pct %>%;"></div>
+              </div>
+              <span class="text-[11px] font-medium text-[#6B7280] dark:text-[#9CA3AF] text-center truncate w-full"><%= m.label %></span>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+
+      <!-- Right (4 Cols): Semi-Circular Collection Gauge & Channel Split (Videos 1 & 3 Style) -->
+      <div class="xl:col-span-4 ui-card p-5 flex flex-col justify-between gap-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline">Collection Efficiency</h2>
+            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] m-0">Collected vs. total booked value</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold <%= collectionPct >= 80 ? 'bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]' : 'bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C]' %>">
+            <%= bookedToday === 0 ? 'Ready' : (collectionPct >= 80 ? 'On Track' : 'Due Pending') %>
           </span>
         </div>
 
-        <ul class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 m-0 p-0 list-unstyled">
+        <!-- SVG Semi-Circular Arc Gauge -->
+        <div class="relative flex flex-col items-center justify-center py-1">
+          <svg viewBox="0 0 200 112" class="w-48 h-28 overflow-visible" aria-hidden="true">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" class="text-[#F1F3F6] dark:text-[#1B1F27]" />
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#nirmanaGaugeGrad)" stroke-width="14" stroke-linecap="round"
+                  stroke-dasharray="<%= arcLen %>" stroke-dashoffset="<%= arcOffset %>" />
+            <defs>
+              <linearGradient id="nirmanaGaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#10B981" />
+                <stop offset="100%" stop-color="#34D399" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="-mt-11 text-center">
+            <div class="text-3xl font-extrabold font-headline text-[#111827] dark:text-[#F3F4F6] tabular-nums"><%= collectionPct %>%</div>
+            <div class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]"><%= bookedToday === 0 ? 'No invoices booked yet' : 'Collected today' %></div>
+          </div>
+        </div>
+
+        <!-- Split Bar (POS vs Orders) -->
+        <div class="flex flex-col gap-1.5 pt-2 border-t border-[#F1F3F6] dark:border-white/[0.06]">
+          <div class="flex items-center justify-between text-[11px] font-semibold">
+            <span class="text-[#111827] dark:text-[#F3F4F6]">POS Counter (<%= posSharePct %>%)</span>
+            <span class="text-[#6B7280] dark:text-[#9CA3AF]">Orders (<%= orderSharePct %>%)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#F1F3F6] dark:bg-[#1B1F27] overflow-hidden flex">
+            <div class="h-full bg-[#10B981] transition-all duration-500" style="width: <%= posSharePct %>%;"></div>
+            <div class="h-full bg-[#F97316] transition-all duration-500" style="width: <%= orderSharePct %>%;"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 4. Frequently Sold Substrates + Quick Workspaces Grid -->
+    <section aria-label="Counter Substrates and Workspaces Hub" class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Frequently Sold Print Substrates (STRICT DB DATA ONLY) -->
+      <div class="xl:col-span-6 ui-card overflow-hidden flex flex-col">
+        <div class="px-4 py-3 border-b border-[#E5E7EB] dark:border-white/[0.08] flex items-center justify-between gap-2 bg-[#F8F9FB] dark:bg-[#1B1F27]/70">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-[19px] text-[#059669] dark:text-[#10B981]">bolt</span>
+            <h2 class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline truncate">
+              Frequently Sold Substrates (Live DB)
+            </h2>
+          </div>
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399] uppercase tracking-wider shrink-0">
+            Auto-Office Use
+          </span>
+        </div>
+
+        <ul class="divide-y divide-[#E5E7EB]/70 dark:divide-white/[0.06] m-0 p-0 list-unstyled">
           <% const substratesList = (stats.allStockItems || []).slice(0, 5); %>
 
           <% if (substratesList.length > 0) { %>
             <% substratesList.forEach(item => { %>
-              <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#E4F6FC]/80 dark:hover:bg-[#06186F]/50 transition-colors">
+              <li class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 hover:bg-[#F8F9FB] dark:hover:bg-[#1B1F27]/60 transition-colors">
                 <div class="flex flex-col gap-1 min-w-0">
-                  <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] truncate font-headline">
+                  <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] truncate font-headline">
                     <%= item.name %>
                   </span>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#CAF0F8]/30 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399] tabular-nums">
                       <%= parseFloat(item.currentStock || 0) %> <%= item.unit || 'Sheets' %> in stock
                     </span>
-                    <span class="text-xs font-mono font-medium text-[#3A6A8C] dark:text-[#74C7DE] tabular-nums">
+                    <span class="text-xs font-mono font-medium text-[#6B7280] dark:text-[#9CA3AF] tabular-nums">
                       <%= currencySymbol %> <%= parseFloat(item.sellingPrice || 0).toFixed(2) %>
                     </span>
                   </div>
                 </div>
 
                 <div class="flex items-center gap-2 shrink-0">
-                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E] hover:opacity-90 shadow-sm transition-opacity" onclick="triggerQuickSell(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.sellingPrice || 0) %>, '<%= item.unit || 'Sheets' %>', <%= parseFloat(item.currentStock || 0) %>)">
-                    <span class="material-symbols-outlined text-[15px]">bolt</span>
+                  <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-xs transition-opacity" onclick="triggerQuickSell(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.sellingPrice || 0) %>, '<%= item.unit || 'Sheets' %>', <%= parseFloat(item.currentStock || 0) %>)">
+                    <span class="material-symbols-outlined text-[14px]">bolt</span>
                     <span>Quick Sell</span>
                   </button>
-                  <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-md border border-[#90E0EF]/60 dark:border-[#0077B6] text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="window.quickStockRemove(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.currentStock || 0) %>, '<%= item.unit || 'Sheets' %>')" title="Log wastage or damage">
+                  <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#E5E7EB] dark:border-white/10 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" onclick="window.quickStockRemove(<%= item.id %>, '<%= escape(item.name) %>', <%= parseFloat(item.currentStock || 0) %>, '<%= item.unit || 'Sheets' %>')" title="Log wastage or damage">
                     <span class="material-symbols-outlined text-[16px]">delete</span>
                   </button>
                 </div>
               </li>
             <% }) %>
           <% } else { %>
-            <li class="px-4 py-8 text-center text-sm text-[#3A6A8C] dark:text-[#74C7DE]">
+            <li class="px-4 py-8 text-center text-sm text-[#6B7280] dark:text-[#9CA3AF]">
               No materials registered yet.
             </li>
           <% } %>
         </ul>
-        
-        <div class="p-3 border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/40 dark:bg-[#06186F]/40 text-center">
-          <a href="/quick-sell" class="text-xs font-semibold text-[#0077B6] dark:text-[#90E0EF] hover:underline text-decoration-none">
+
+        <div class="p-3 border-t border-[#E5E7EB] dark:border-white/[0.08] bg-[#F8F9FB] dark:bg-[#1B1F27]/50 text-center">
+          <a href="/quick-sell" class="text-xs font-semibold text-[#059669] dark:text-[#34D399] hover:underline text-decoration-none">
             Open Dedicated Quick Sell Counter &rarr;
           </a>
         </div>
       </div>
 
-      <!-- Right Column: Essential Workspaces Shortcuts (6 Stitch interactive cards) -->
+      <!-- Right: Essential Workspaces Shortcuts -->
       <div class="xl:col-span-6 flex flex-col gap-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
-            Essential Workspaces &amp; Production Hubs
+          <h2 class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline">
+            Essential Workspaces &amp; Hubs
           </h2>
-          <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">1-click instant access</span>
+          <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">1-click instant access</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
-          
-          <!-- Commercial Orders -->
-          <a href="/orders" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-[#0077B6] dark:hover:border-[#90E0EF] shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
+          <a href="/orders" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">description</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-[#0077B6] dark:group-hover:text-[#90E0EF] transition-colors">Commercial Orders</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Flyers, books, cards &amp; print queue</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">Commercial Orders</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Table + Kanban board print queue</span>
             </div>
           </a>
 
-          <!-- Photo Frames Studio -->
-          <a href="/orders?type=frame" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-amber-500 shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center shrink-0">
+          <a href="/orders?type=frame" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#FFF7ED] dark:bg-[#F97316]/15 text-[#EA580C] dark:text-[#FB923C] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">filter_frames</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-amber-500 transition-colors">Photo Frames Studio</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Wooden frames &amp; canvas mounting</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-[#EA580C] dark:group-hover:text-[#FB923C] transition-colors">Photo Frames Studio</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Wooden moulding &amp; glass framing</span>
             </div>
           </a>
 
-          <!-- Quick Print QR -->
-          <a href="/quick-print" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-[#0077B6] dark:hover:border-[#00B4D8] shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-[#0077B6]/10 dark:bg-[#00B4D8]/15 text-[#0077B6] dark:text-[#00B4D8] flex items-center justify-center shrink-0">
+          <a href="/quick-print" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">qr_code_2</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-[#0077B6] dark:group-hover:text-[#00B4D8] transition-colors">Quick Print (QR)</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Counter file intake &amp; token queue</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">Quick Print (QR)</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Walk-in customer uploads &amp; tokens</span>
             </div>
           </a>
 
-          <!-- POS Cash Register -->
-          <a href="/pos" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-[#0077B6] dark:hover:border-[#00B4D8] shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8] flex items-center justify-center shrink-0">
+          <a href="/pos" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">point_of_sale</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-[#0077B6] dark:group-hover:text-[#00B4D8] transition-colors">POS Cash Register</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Retail billing &amp; daily sales audit</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">POS Cash Register</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Retail checkout &amp; thermal slips</span>
             </div>
           </a>
 
-          <!-- Stock & Materials -->
-          <a href="/stock" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-[#03045E] dark:hover:border-[#90E0EF] shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-[#90E0EF] dark:bg-[#004E7A] text-[#03045E] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
+          <a href="/stock" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#F1F3F6] dark:bg-[#1B1F27] text-[#111827] dark:text-[#F3F4F6] flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">inventory_2</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-[#03045E] dark:group-hover:text-[#90E0EF] transition-colors">Stock &amp; Materials</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Paper substrates, stock in &amp; write-offs</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-[#059669] dark:group-hover:text-[#34D399] transition-colors">Stock &amp; Materials</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Substrates, stock arrivals &amp; audit</span>
             </div>
           </a>
 
-          <!-- Customers & Accounts -->
-          <a href="/customers" class="h-full rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 p-3.5 flex flex-col gap-2 hover:border-indigo-500 shadow-sm text-decoration-none transition-all group">
-            <span class="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+          <a href="/customers" class="ui-card h-full p-4 flex flex-col gap-2.5 text-decoration-none group">
+            <span class="w-9 h-9 rounded-xl bg-[#EEF2FF] dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
               <span class="material-symbols-outlined text-[19px]">group</span>
             </span>
             <div class="flex flex-col">
-              <span class="text-sm font-bold text-[#03045E] dark:text-[#CAF0F8] group-hover:text-indigo-500 transition-colors">Customers &amp; Accounts</span>
-              <span class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Client profiles &amp; corporate ledger</span>
+              <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] group-hover:text-indigo-500 transition-colors">Customers &amp; Accounts</span>
+              <span class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Client profiles &amp; balances</span>
             </div>
           </a>
-
         </div>
       </div>
 
     </section>
 
-    <!-- 4. End-of-Day Business & Financial Ledger Section -->
-    <section aria-label="End of Day Financial Summary" class="rounded-xl bg-white dark:bg-[#03045E] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 shadow-sm overflow-hidden flex flex-col">
-      <div class="p-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 flex flex-wrap items-center justify-between gap-3 bg-[#E4F6FC]/60 dark:bg-[#06186F]/60">
+    <!-- 5. End-of-Day Business & Financial Ledger Section -->
+    <section aria-label="End of Day Financial Summary" class="ui-card overflow-hidden flex flex-col">
+      <div class="p-4 border-b border-[#E5E7EB] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#F8F9FB] dark:bg-[#1B1F27]/70">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-lg bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF] flex items-center justify-center shrink-0">
+          <div class="w-9 h-9 rounded-xl bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#059669] dark:text-[#34D399] flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <h3 class="text-base font-bold text-[#03045E] dark:text-[#CAF0F8] m-0 font-headline">
+              <h3 class="text-base font-bold text-[#111827] dark:text-[#F3F4F6] m-0 font-headline">
                 End-of-Day Business &amp; Financial Ledger
               </h3>
-              <% if (stats.dailyBusiness.isToday) { %>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#CAF0F8]/40 dark:bg-[#004E7A] text-[#03045E] dark:text-[#CAF0F8]">Today's Live</span>
+              <% if (db.isToday) { %>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]">Today's Live</span>
               <% } else { %>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">Historical Archive</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#F1F3F6] dark:bg-[#212630] text-[#6B7280] dark:text-[#9CA3AF]">Historical Archive</span>
               <% } %>
             </div>
-            <p class="text-xs text-[#3A6A8C] dark:text-[#74C7DE] m-0">
-              Audit for <strong><%= stats.dailyBusiness.formattedDate %></strong> &bull; Cash collections, client orders, consumables, and restocks.
+            <p class="text-xs text-[#6B7280] dark:text-[#9CA3AF] m-0">
+              Audit for <strong><%= db.formattedDate %></strong> &bull; POS sales, client orders, consumables &amp; arrivals.
             </p>
           </div>
         </div>
 
-        <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-white dark:bg-[#06186F] text-[#03045E] dark:text-[#CAF0F8] border border-[#90E0EF]/60 dark:border-[#0077B6] hover:bg-[#CAF0F8]/60 dark:hover:bg-[#0A2B8A] transition-colors" onclick="window.printDayEndSlip()">
+        <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-[#14171D] text-[#111827] dark:text-[#F3F4F6] border border-[#E5E7EB] dark:border-white/10 hover:border-[#059669] transition-colors" onclick="window.printDayEndSlip()">
           <span class="material-symbols-outlined text-[16px]">print</span>
           <span>Print Day Slip</span>
         </button>
       </div>
 
-      <!-- Financial Metric Cards Ribbon (4 Stitch cards) -->
-      <div class="p-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-white dark:bg-[#03045E]">
-        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-          
-          <!-- Metric 1: Total Money Collected -->
-          <div class="p-3.5 rounded-lg bg-emerald-50/60 dark:bg-[#004E7A]/30 border border-emerald-200/60 dark:border-[#004E7A] flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">Total Money Collected</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#0077B6] text-white">Cash Inflow</span>
-            </div>
-            <div class="text-2xl font-bold font-headline text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
-              <%= currencySymbol %> <%= stats.dailyBusiness.totalCollectedToday.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </div>
-            <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] leading-snug">
-              Frames: <strong><%= currencySymbol %> <%= (stats.dailyBusiness.posPhotoFrameRevenue || 0).toFixed(2) %></strong> &bull; General: <strong><%= currencySymbol %> <%= (stats.dailyBusiness.posGeneralPrintRevenue || 0).toFixed(2) %></strong><br>
-              Quick: <strong><%= currencySymbol %> <%= (stats.dailyBusiness.posQuickPrintRevenue || 0).toFixed(2) %></strong> &bull; Retail: <strong><%= currencySymbol %> <%= (stats.dailyBusiness.posRetailCounterRevenue || 0).toFixed(2) %></strong>
-            </div>
-          </div>
-
-          <!-- Metric 2: Total Business Booked -->
-          <div class="p-3.5 rounded-lg bg-[#E4F6FC]/70 dark:bg-[#06186F] border border-[#90E0EF]/50 dark:border-[#0077B6]/60 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-[#3A6A8C] dark:text-[#74C7DE]">Total Business Booked</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">Gross</span>
-            </div>
-            <div class="text-2xl font-bold font-headline text-[#03045E] dark:text-[#CAF0F8] tabular-nums">
-              <%= currencySymbol %> <%= stats.dailyBusiness.totalBusinessBookedToday.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </div>
-            <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]">
-              POS: <%= currencySymbol %> <%= stats.dailyBusiness.posTotalRevenue.toFixed(2) %> (<%= stats.dailyBusiness.posSalesCount %>)<br>
-              Orders: <%= currencySymbol %> <%= stats.dailyBusiness.ordersTotalValue.toFixed(2) %> (<%= stats.dailyBusiness.ordersCount %>)
-            </div>
-          </div>
-
-          <!-- Metric 3: Consumed Materials -->
-          <div class="p-3.5 rounded-lg bg-amber-50/60 dark:bg-[#004E7A]/20 border border-amber-200/60 dark:border-[#004E7A] flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">Consumed Materials</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500 text-white">Job + Office</span>
-            </div>
-            <div class="text-2xl font-bold font-headline text-red-600 dark:text-red-400 tabular-nums">
-              <%= currencySymbol %> <%= (stats.dailyBusiness.materialUsageTotalCost !== undefined ? stats.dailyBusiness.materialUsageTotalCost : stats.dailyBusiness.officeUseTotalCost).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </div>
-            <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]">
-              Job: <%= currencySymbol %> <%= (stats.dailyBusiness.jobStockTotalCost || 0).toFixed(2) %> &bull; Office: <%= currencySymbol %> <%= (stats.dailyBusiness.officeUseTotalCost || 0).toFixed(2) %>
-            </div>
-          </div>
-
-          <!-- Metric 4: Net Operating Balance -->
-          <div class="p-3.5 rounded-lg bg-purple-50/60 dark:bg-purple-950/30 border border-purple-200/60 dark:border-purple-800 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold uppercase tracking-wider text-purple-800 dark:text-purple-300">Net Operating Balance</span>
-              <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-purple-600 text-white">Cash - Materials</span>
-            </div>
-            <div class="text-2xl font-bold font-headline text-purple-700 dark:text-purple-300 tabular-nums">
-              <%= currencySymbol %> <%= stats.dailyBusiness.netOperatingBalance.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-            </div>
-            <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]">
-              Restocked: <%= currencySymbol %> <%= stats.dailyBusiness.stockInTotalCost.toFixed(2) %><br>
-              Orders Due: <%= currencySymbol %> <%= stats.dailyBusiness.ordersBalanceDue.toFixed(2) %>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
       <!-- Navigation Tabs for Detailed Day-End Lists -->
-      <div class="px-4 pt-2 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/50 dark:bg-[#06186F]/50">
-        <ul class="nav nav-tabs border-0 flex flex-wrap gap-1" id="dailyLedgerTabs" role="tablist">
+      <div class="px-4 pt-2.5 border-b border-[#E5E7EB] dark:border-white/[0.08] bg-white dark:bg-[#14171D]">
+        <ul class="nav nav-tabs border-0 flex flex-wrap gap-1.5" id="dailyLedgerTabs" role="tablist">
           <li class="nav-item" role="presentation">
-            <button class="nav-link active font-semibold text-xs py-2 px-3 rounded-t-md" id="daily-pos-tab" data-bs-toggle="tab" data-bs-target="#daily-pos-pane" type="button" role="tab">
-              POS Sales (<%= stats.dailyBusiness.posSalesCount %>)
+            <button class="nav-link active font-semibold text-xs py-2 px-3 rounded-t-lg" id="daily-pos-tab" data-bs-toggle="tab" data-bs-target="#daily-pos-pane" type="button" role="tab">
+              POS Sales (<%= db.posSalesCount || 0 %>)
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-md" id="daily-orders-tab" data-bs-toggle="tab" data-bs-target="#daily-orders-pane" type="button" role="tab">
-              Orders Booked (<%= stats.dailyBusiness.ordersCount %>)
+            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-lg" id="daily-orders-tab" data-bs-toggle="tab" data-bs-target="#daily-orders-pane" type="button" role="tab">
+              Orders Booked (<%= db.ordersCount || 0 %>)
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-md" id="daily-office-tab" data-bs-toggle="tab" data-bs-target="#daily-office-pane" type="button" role="tab">
-              Materials Consumed (<%= stats.dailyBusiness.materialUsageCount !== undefined ? stats.dailyBusiness.materialUsageCount : stats.dailyBusiness.officeUseCount %>)
+            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-lg" id="daily-office-tab" data-bs-toggle="tab" data-bs-target="#daily-office-pane" type="button" role="tab">
+              Materials Consumed (<%= db.materialUsageCount !== undefined ? db.materialUsageCount : (db.officeUseCount || 0) %>)
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-md" id="daily-stock-tab" data-bs-toggle="tab" data-bs-target="#daily-stock-pane" type="button" role="tab">
-              Stock In Arrivals (<%= stats.dailyBusiness.stockInCount %>)
+            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-lg" id="daily-stock-tab" data-bs-toggle="tab" data-bs-target="#daily-stock-pane" type="button" role="tab">
+              Stock In Arrivals (<%= db.stockInCount || 0 %>)
             </button>
           </li>
           <li class="nav-item" role="presentation">
-            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-md" id="daily-slip-tab" data-bs-toggle="tab" data-bs-target="#daily-slip-pane" type="button" role="tab">
+            <button class="nav-link font-semibold text-xs py-2 px-3 rounded-t-lg" id="daily-slip-tab" data-bs-toggle="tab" data-bs-target="#daily-slip-pane" type="button" role="tab">
               Balance Sheet Slip
             </button>
           </li>
@@ -508,14 +511,14 @@
 
       <!-- Tab Panes Content -->
       <div class="tab-content" id="dailyLedgerTabContent">
-        
+
         <!-- 1. POS Sales Pane -->
         <div class="tab-pane fade show active p-0" id="daily-pos-pane" role="tabpanel">
-          <% if (stats.dailyBusiness.todayPosSales && stats.dailyBusiness.todayPosSales.length > 0) { %>
+          <% if (db.todayPosSales && db.todayPosSales.length > 0) { %>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs table mb-0">
                 <thead>
-                  <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold tracking-wider">
+                  <tr class="uppercase font-bold tracking-wider">
                     <th class="px-3 py-2.5">Receipt #</th>
                     <th class="px-3 py-2.5">Operator</th>
                     <th class="px-3 py-2.5">Items Sold</th>
@@ -524,39 +527,31 @@
                     <th class="px-3 py-2.5 text-right">Total Paid</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
-                  <% stats.dailyBusiness.todayPosSales.forEach(s => { %>
-                    <tr class="hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A]/60 transition-colors">
+                <tbody>
+                  <% db.todayPosSales.forEach(s => { %>
+                    <tr>
                       <td class="px-3 py-2.5">
                         <span class="font-mono font-bold"><%= s.receiptNumber %></span>
-                        <div class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE]"><%= formatTime(s.createdAt) %></div>
+                        <div class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF]"><%= formatTime(s.createdAt) %></div>
                       </td>
-                      <td class="px-3 py-2.5">
-                        <span class="font-medium"><%= s.cashier ? (s.cashier.fullName || s.cashier.username) : 'Store Staff' %></span>
-                      </td>
+                      <td class="px-3 py-2.5 font-medium"><%= s.cashier ? (s.cashier.fullName || s.cashier.username) : 'Store Staff' %></td>
                       <td class="px-3 py-2.5">
                         <% if (s.items && s.items.length > 0) { %>
                           <% s.items.forEach(it => { %>
                             <div class="flex items-center gap-1">
                               <span class="font-medium"><%= it.itemName %></span>
-                              <span class="text-[11px] text-[#3A6A8C] dark:text-[#74C7DE] font-mono">
-                                (<%= parseFloat(it.quantity) %> &times; <%= currencySymbol %> <%= parseFloat(it.unitPrice).toFixed(2) %>)
-                              </span>
+                              <span class="text-[11px] text-[#6B7280] dark:text-[#9CA3AF] font-mono">(<%= parseFloat(it.quantity) %> &times; <%= currencySymbol %> <%= parseFloat(it.unitPrice).toFixed(2) %>)</span>
                             </div>
                           <% }) %>
                         <% } else { %>
-                          <span class="text-[#3A6A8C] dark:text-[#74C7DE]"><%= s.notes || 'Counter Sale Item' %></span>
+                          <span class="text-[#6B7280] dark:text-[#9CA3AF]"><%= s.notes || 'Counter Sale Item' %></span>
                         <% } %>
                       </td>
+                      <td class="px-3 py-2.5 font-medium"><%= s.customerName || 'Walk-in' %></td>
                       <td class="px-3 py-2.5">
-                        <span class="font-medium"><%= s.customerName || 'Walk-in' %></span>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[#F1F3F6] dark:bg-[#1B1F27]"><%= s.paymentMethod %></span>
                       </td>
-                      <td class="px-3 py-2.5">
-                        <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-[#CAF0F8]/60 dark:bg-gray-800 text-gray-800 dark:text-gray-200">
-                          <%= s.paymentMethod %>
-                        </span>
-                      </td>
-                      <td class="px-3 py-2.5 text-right font-bold tabular-nums text-[#0077B6] dark:text-[#00B4D8]">
+                      <td class="px-3 py-2.5 text-right font-bold tabular-nums text-[#059669] dark:text-[#34D399]">
                         <%= currencySymbol %> <%= parseFloat(s.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
                       </td>
                     </tr>
@@ -565,19 +560,19 @@
               </table>
             </div>
           <% } else { %>
-            <div class="text-center py-8 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
-              No POS counter sales recorded on <%= stats.dailyBusiness.formattedDate %>.
+            <div class="text-center py-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+              No POS counter sales recorded on <%= db.formattedDate %>.
             </div>
           <% } %>
         </div>
 
         <!-- 2. Orders Pane -->
         <div class="tab-pane fade p-0" id="daily-orders-pane" role="tabpanel">
-          <% if (stats.dailyBusiness.todayOrders && stats.dailyBusiness.todayOrders.length > 0) { %>
+          <% if (db.todayOrders && db.todayOrders.length > 0) { %>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs table mb-0">
                 <thead>
-                  <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold tracking-wider">
+                  <tr class="uppercase font-bold tracking-wider">
                     <th class="px-3 py-2.5">Order #</th>
                     <th class="px-3 py-2.5">Customer</th>
                     <th class="px-3 py-2.5">Job Description</th>
@@ -587,33 +582,21 @@
                     <th class="px-3 py-2.5">Status</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
-                  <% stats.dailyBusiness.todayOrders.forEach(o => { %>
-                    <tr class="hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A]/60 transition-colors">
+                <tbody>
+                  <% db.todayOrders.forEach(o => { %>
+                    <tr>
                       <td class="px-3 py-2.5 font-mono font-bold">
-                        <a href="/orders/<%= o.id %>" class="text-[#0077B6] dark:text-[#90E0EF] text-decoration-none hover:underline">
-                          <%= o.orderNumber %>
-                        </a>
+                        <a href="/orders/<%= o.id %>" class="text-[#059669] dark:text-[#34D399] text-decoration-none hover:underline"><%= o.orderNumber %></a>
                       </td>
-                      <td class="px-3 py-2.5 font-medium">
-                        <%= o.customer ? o.customer.name : 'Walk-in Client' %>
-                      </td>
-                      <td class="px-3 py-2.5">
-                        <div class="truncate max-w-[220px]" title="<%= o.jobTitle %>"><%= o.jobTitle %> (<%= o.quantity %> qty)</div>
-                      </td>
-                      <td class="px-3 py-2.5 font-semibold tabular-nums">
-                        <%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-                      </td>
-                      <td class="px-3 py-2.5 font-bold text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
-                        <%= currencySymbol %> <%= parseFloat(o.advancePaid).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-                      </td>
-                      <td class="px-3 py-2.5 tabular-nums <%= parseFloat(o.balanceAmount) > 0 ? 'text-red-600 dark:text-red-400 font-semibold' : 'text-[#3A6A8C] dark:text-[#74C7DE]' %>">
+                      <td class="px-3 py-2.5 font-medium"><%= o.customer ? o.customer.name : 'Walk-in Client' %></td>
+                      <td class="px-3 py-2.5"><div class="truncate max-w-[220px]" title="<%= o.jobTitle %>"><%= o.jobTitle %> (<%= o.quantity %> qty)</div></td>
+                      <td class="px-3 py-2.5 font-semibold tabular-nums"><%= currencySymbol %> <%= parseFloat(o.totalAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></td>
+                      <td class="px-3 py-2.5 font-bold text-[#059669] dark:text-[#34D399] tabular-nums"><%= currencySymbol %> <%= parseFloat(o.advancePaid).toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></td>
+                      <td class="px-3 py-2.5 tabular-nums <%= parseFloat(o.balanceAmount) > 0 ? 'text-[#EA580C] dark:text-[#FB923C] font-semibold' : 'text-[#6B7280] dark:text-[#9CA3AF]' %>">
                         <%= parseFloat(o.balanceAmount) > 0 ? currencySymbol + ' ' + parseFloat(o.balanceAmount).toLocaleString('en-LK', { minimumFractionDigits: 2 }) : 'Fully Paid' %>
                       </td>
                       <td class="px-3 py-2.5">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#0077B6]/10 dark:bg-[#90E0EF]/15 text-[#0077B6] dark:text-[#90E0EF]">
-                          <%= o.status %>
-                        </span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#ECFDF5] dark:bg-[#10B981]/15 text-[#065F46] dark:text-[#34D399]"><%= o.status %></span>
                       </td>
                     </tr>
                   <% }) %>
@@ -621,20 +604,20 @@
               </table>
             </div>
           <% } else { %>
-            <div class="text-center py-8 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
-              No print orders registered on <%= stats.dailyBusiness.formattedDate %>.
+            <div class="text-center py-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+              No print orders registered on <%= db.formattedDate %>.
             </div>
           <% } %>
         </div>
 
         <!-- 3. Materials Consumed Pane -->
         <div class="tab-pane fade p-0" id="daily-office-pane" role="tabpanel">
-          <% const usageList = stats.dailyBusiness.todayUsageTransactions || stats.dailyBusiness.todayOfficeUseTransactions || []; %>
+          <% const usageList = db.todayUsageTransactions || db.todayOfficeUseTransactions || []; %>
           <% if (usageList && usageList.length > 0) { %>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs table mb-0">
                 <thead>
-                  <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold tracking-wider">
+                  <tr class="uppercase font-bold tracking-wider">
                     <th class="px-3 py-2.5">Time</th>
                     <th class="px-3 py-2.5">Material</th>
                     <th class="px-3 py-2.5">Usage Type</th>
@@ -643,44 +626,40 @@
                     <th class="px-3 py-2.5">Notes</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
+                <tbody>
                   <% usageList.forEach(tx => { %>
                     <% const txCost = parseFloat(tx.totalCost) || (parseFloat(tx.quantity) * (parseFloat(tx.unitCost) || 0)); %>
                     <% const isOffice = tx.category === 'OFFICE_USE' || (tx.reference && tx.reference.includes('Office')); %>
-                    <tr class="hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A]/60 transition-colors">
-                      <td class="px-3 py-2.5 text-[#3A6A8C] dark:text-[#74C7DE]"><%= formatTime(tx.createdAt) %></td>
+                    <tr>
+                      <td class="px-3 py-2.5 text-[#6B7280] dark:text-[#9CA3AF]"><%= formatTime(tx.createdAt) %></td>
                       <td class="px-3 py-2.5 font-bold"><%= tx.stockItem ? tx.stockItem.name : 'Unknown Material' %></td>
                       <td class="px-3 py-2.5">
-                        <span class="px-2 py-0.5 rounded text-[10px] font-bold <%= isOffice ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300' : 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300' %>">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold <%= isOffice ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300' : 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300' %>">
                           <%= isOffice ? 'Office Use' : 'Job Production' %>
                         </span>
                       </td>
-                      <td class="px-3 py-2.5 font-bold tabular-nums">
-                        <%= parseFloat(tx.quantity) %> <%= tx.stockItem ? tx.stockItem.unit : '' %>
-                      </td>
-                      <td class="px-3 py-2.5 text-red-600 dark:text-red-400 font-bold tabular-nums">
-                        <%= currencySymbol %> <%= txCost.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %>
-                      </td>
-                      <td class="px-3 py-2.5 text-[#3A6A8C] dark:text-[#74C7DE] italic"><%= tx.notes || '-' %></td>
+                      <td class="px-3 py-2.5 font-bold tabular-nums"><%= parseFloat(tx.quantity) %> <%= tx.stockItem ? tx.stockItem.unit : '' %></td>
+                      <td class="px-3 py-2.5 text-red-600 dark:text-red-400 font-bold tabular-nums"><%= currencySymbol %> <%= txCost.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></td>
+                      <td class="px-3 py-2.5 text-[#6B7280] dark:text-[#9CA3AF] italic"><%= tx.notes || '-' %></td>
                     </tr>
                   <% }) %>
                 </tbody>
               </table>
             </div>
           <% } else { %>
-            <div class="text-center py-8 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
-              No materials were deducted on <%= stats.dailyBusiness.formattedDate %>.
+            <div class="text-center py-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+              No materials were deducted on <%= db.formattedDate %>.
             </div>
           <% } %>
         </div>
 
         <!-- 4. Stock In Pane -->
         <div class="tab-pane fade p-0" id="daily-stock-pane" role="tabpanel">
-          <% if (stats.dailyBusiness.todayStockInTransactions && stats.dailyBusiness.todayStockInTransactions.length > 0) { %>
+          <% if (db.todayStockInTransactions && db.todayStockInTransactions.length > 0) { %>
             <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
+              <table class="w-full text-left border-collapse text-xs table mb-0">
                 <thead>
-                  <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold tracking-wider">
+                  <tr class="uppercase font-bold tracking-wider">
                     <th class="px-3 py-2.5">Time</th>
                     <th class="px-3 py-2.5">Material Arrived</th>
                     <th class="px-3 py-2.5">Quantity Added</th>
@@ -689,77 +668,75 @@
                     <th class="px-3 py-2.5">Reference</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
-                  <% stats.dailyBusiness.todayStockInTransactions.forEach(tx => { %>
+                <tbody>
+                  <% db.todayStockInTransactions.forEach(tx => { %>
                     <% const inCost = parseFloat(tx.totalCost) || (parseFloat(tx.quantity) * (parseFloat(tx.unitCost) || 0)); %>
-                    <tr class="hover:bg-[#E4F6FC]/80 dark:hover:bg-[#0A2B8A]/60 transition-colors">
-                      <td class="px-3 py-2.5 text-[#3A6A8C] dark:text-[#74C7DE]"><%= formatTime(tx.createdAt) %></td>
+                    <tr>
+                      <td class="px-3 py-2.5 text-[#6B7280] dark:text-[#9CA3AF]"><%= formatTime(tx.createdAt) %></td>
                       <td class="px-3 py-2.5 font-bold"><%= tx.stockItem ? tx.stockItem.name : 'Item' %></td>
-                      <td class="px-3 py-2.5 font-bold text-[#0077B6] dark:text-[#00B4D8] tabular-nums">
-                        +<%= parseFloat(tx.quantity) %> <%= tx.stockItem ? tx.stockItem.unit : '' %>
-                      </td>
-                      <td class="px-3 py-2.5 tabular-nums text-[#3A6A8C] dark:text-[#74C7DE]"><%= currencySymbol %> <%= parseFloat(tx.unitCost || 0).toFixed(2) %></td>
+                      <td class="px-3 py-2.5 font-bold text-[#059669] dark:text-[#34D399] tabular-nums">+<%= parseFloat(tx.quantity) %> <%= tx.stockItem ? tx.stockItem.unit : '' %></td>
+                      <td class="px-3 py-2.5 tabular-nums text-[#6B7280] dark:text-[#9CA3AF]"><%= currencySymbol %> <%= parseFloat(tx.unitCost || 0).toFixed(2) %></td>
                       <td class="px-3 py-2.5 font-bold tabular-nums"><%= currencySymbol %> <%= inCost.toLocaleString('en-LK', { minimumFractionDigits: 2 }) %></td>
-                      <td class="px-3 py-2.5 text-[#3A6A8C] dark:text-[#74C7DE]"><%= tx.reference || '-' %></td>
+                      <td class="px-3 py-2.5 text-[#6B7280] dark:text-[#9CA3AF]"><%= tx.reference || '-' %></td>
                     </tr>
                   <% }) %>
                 </tbody>
               </table>
             </div>
           <% } else { %>
-            <div class="text-center py-8 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
-              No new stock arrivals recorded on <%= stats.dailyBusiness.formattedDate %>.
+            <div class="text-center py-8 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+              No new stock arrivals recorded on <%= db.formattedDate %>.
             </div>
           <% } %>
         </div>
 
         <!-- 5. Day-End Balance Sheet Slip Pane -->
         <div class="tab-pane fade p-4" id="daily-slip-pane" role="tabpanel">
-          <div class="mx-auto p-4 rounded-xl border border-[#90E0EF]/60 dark:border-[#0077B6] bg-white dark:bg-[#03045E] shadow-sm max-w-[650px]" id="dayEndSlipPrintArea">
-            <div class="text-center border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 pb-3 mb-3">
-              <h4 class="font-bold mb-1 text-[#03045E] dark:text-[#CAF0F8] font-headline">NIRMANA PRINTING &amp; ADVERTISING</h4>
-              <div class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Daily Financial Reconciliation Slip &bull; <%= stats.dailyBusiness.formattedDate %></div>
+          <div class="mx-auto p-4 rounded-xl border border-[#E5E7EB] dark:border-white/10 bg-white dark:bg-[#14171D] shadow-sm max-w-[650px]" id="dayEndSlipPrintArea">
+            <div class="text-center border-b border-[#E5E7EB] dark:border-white/10 pb-3 mb-3">
+              <h4 class="font-bold mb-1 text-[#111827] dark:text-[#F3F4F6] font-headline">NIRMANA PRINTING &amp; ADVERTISING</h4>
+              <div class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Daily Financial Reconciliation Slip &bull; <%= db.formattedDate %></div>
             </div>
 
-            <table class="w-full text-xs border border-[#90E0EF]/50 dark:border-[#0077B6] mb-3">
+            <table class="w-full text-xs border border-[#E5E7EB] dark:border-white/10 mb-3 table">
               <thead>
-                <tr class="bg-[#E4F6FC] dark:bg-[#06186F] border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60">
+                <tr>
                   <th class="p-2 text-left">Financial Ledger Account</th>
                   <th class="p-2 text-center">Count / Qty</th>
                   <th class="p-2 text-right">Amount (<%= currencySymbol %>)</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
+              <tbody>
                 <tr>
                   <td class="p-2 font-medium">POS Counter Sales (Gross)</td>
-                  <td class="p-2 text-center font-mono"><%= stats.dailyBusiness.posSalesCount %></td>
-                  <td class="p-2 text-right font-bold tabular-nums"><%= stats.dailyBusiness.posTotalRevenue.toFixed(2) %></td>
+                  <td class="p-2 text-center font-mono"><%= db.posSalesCount || 0 %></td>
+                  <td class="p-2 text-right font-bold tabular-nums"><%= (db.posTotalRevenue || 0).toFixed(2) %></td>
                 </tr>
                 <tr>
                   <td class="p-2 font-medium">Print Orders Advance Collected</td>
-                  <td class="p-2 text-center font-mono"><%= stats.dailyBusiness.ordersCount %></td>
-                  <td class="p-2 text-right font-bold tabular-nums text-[#0077B6] dark:text-[#00B4D8]"><%= stats.dailyBusiness.ordersAdvanceCollected.toFixed(2) %></td>
+                  <td class="p-2 text-center font-mono"><%= db.ordersCount || 0 %></td>
+                  <td class="p-2 text-right font-bold tabular-nums text-[#059669] dark:text-[#34D399]"><%= (db.ordersAdvanceCollected || 0).toFixed(2) %></td>
                 </tr>
-                <tr class="bg-emerald-50/50 dark:bg-[#004E7A]/30 font-bold">
+                <tr class="font-bold">
                   <td class="p-2">TOTAL MONEY COLLECTED</td>
-                  <td class="p-2 text-center"><%= stats.dailyBusiness.posSalesCount + stats.dailyBusiness.ordersCount %></td>
-                  <td class="p-2 text-right tabular-nums text-[#0077B6] dark:text-[#00B4D8]"><%= currencySymbol %> <%= stats.dailyBusiness.totalCollectedToday.toFixed(2) %></td>
+                  <td class="p-2 text-center"><%= (db.posSalesCount || 0) + (db.ordersCount || 0) %></td>
+                  <td class="p-2 text-right tabular-nums text-[#059669] dark:text-[#34D399]"><%= currencySymbol %> <%= (db.totalCollectedToday || 0).toFixed(2) %></td>
                 </tr>
                 <tr>
                   <td class="p-2 text-red-600 dark:text-red-400">Consumed Materials Expense</td>
-                  <td class="p-2 text-center font-mono"><%= (stats.dailyBusiness.materialUsageTotalQty !== undefined ? stats.dailyBusiness.materialUsageTotalQty : stats.dailyBusiness.officeUseTotalQty) %> units</td>
-                  <td class="p-2 text-right text-red-600 dark:text-red-400 font-bold tabular-nums">- <%= (stats.dailyBusiness.materialUsageTotalCost !== undefined ? stats.dailyBusiness.materialUsageTotalCost : stats.dailyBusiness.officeUseTotalCost).toFixed(2) %></td>
+                  <td class="p-2 text-center font-mono"><%= (db.materialUsageTotalQty !== undefined ? db.materialUsageTotalQty : (db.officeUseTotalQty || 0)) %> units</td>
+                  <td class="p-2 text-right text-red-600 dark:text-red-400 font-bold tabular-nums">- <%= (db.materialUsageTotalCost !== undefined ? db.materialUsageTotalCost : (db.officeUseTotalCost || 0)).toFixed(2) %></td>
                 </tr>
-                <tr class="font-bold bg-purple-50/50 dark:bg-purple-950/30">
-                  <td class="p-2 text-purple-700 dark:text-purple-300">NET DAILY OPERATING CASH BALANCE</td>
+                <tr class="font-bold">
+                  <td class="p-2 text-[#059669] dark:text-[#34D399]">NET DAILY OPERATING CASH BALANCE</td>
                   <td class="p-2 text-center">-</td>
-                  <td class="p-2 text-right tabular-nums text-purple-700 dark:text-purple-300"><%= currencySymbol %> <%= stats.dailyBusiness.netOperatingBalance.toFixed(2) %></td>
+                  <td class="p-2 text-right tabular-nums text-[#059669] dark:text-[#34D399]"><%= currencySymbol %> <%= (db.netOperatingBalance || 0).toFixed(2) %></td>
                 </tr>
               </tbody>
             </table>
 
             <div class="text-center pt-2">
-              <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-[#0077B6] dark:bg-[#00B4D8] text-white dark:text-[#03045E]" onclick="window.printDayEndSlip()">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E]" onclick="window.printDayEndSlip()">
                 <span class="material-symbols-outlined text-[15px]">print</span>
                 <span>Print This Summary Slip</span>
               </button>
@@ -776,13 +753,13 @@
 <!-- Modals for Dashboard Operations -->
 <div class="modal fade" id="stockAttentionModal" tabindex="-1" aria-labelledby="stockAttentionModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
-      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/70 dark:bg-[#06186F]">
+    <div class="modal-content shadow-lg rounded-2xl">
+      <div class="modal-header py-3 px-4">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[22px] <%= stats.kpis.lowStockCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#0077B6] dark:text-[#00B4D8]' %>">warning</span>
+          <span class="material-symbols-outlined text-[22px] <%= stats.kpis.lowStockCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-[#059669] dark:text-[#34D399]' %>">warning</span>
           <div>
-            <h5 class="modal-title font-bold text-sm text-[#03045E] dark:text-[#CAF0F8] m-0" id="stockAttentionModalLabel">Stock Attention &amp; Low Inventory Alerts</h5>
-            <div class="text-xs text-[#3A6A8C] dark:text-[#74C7DE]">Materials at or below minimum threshold</div>
+            <h5 class="modal-title font-bold text-sm m-0" id="stockAttentionModalLabel">Stock Attention &amp; Low Inventory Alerts</h5>
+            <div class="text-xs text-[#6B7280] dark:text-[#9CA3AF]">Materials at or below minimum threshold</div>
           </div>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -790,9 +767,9 @@
 
       <div class="modal-body p-4">
         <% if (stats.lowStockItems && stats.lowStockItems.length > 0) { %>
-          <div class="table-responsive border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-lg">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-[#E4F6FC] dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold">
+          <div class="table-responsive border border-[#E5E7EB] dark:border-white/10 rounded-xl">
+            <table class="w-full text-left text-xs table mb-0">
+              <thead class="uppercase font-bold">
                 <tr>
                   <th class="p-2.5">Material</th>
                   <th class="p-2.5">Current Stock</th>
@@ -800,14 +777,14 @@
                   <th class="p-2.5 text-right">Quick Restock</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
+              <tbody>
                 <% stats.lowStockItems.forEach(item => { %>
                   <tr>
                     <td class="p-2.5 font-bold"><%= item.name %></td>
                     <td class="p-2.5 font-bold text-red-600 dark:text-red-400 tabular-nums"><%= parseFloat(item.currentStock) %> <%= item.unit %></td>
-                    <td class="p-2.5 text-[#3A6A8C] dark:text-[#74C7DE] tabular-nums"><%= parseFloat(item.minStockAlert) %> <%= item.unit %></td>
+                    <td class="p-2.5 text-[#6B7280] dark:text-[#9CA3AF] tabular-nums"><%= parseFloat(item.minStockAlert) %> <%= item.unit %></td>
                     <td class="p-2.5 text-right">
-                      <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-semibold bg-[#00B4D8] dark:bg-[#00B4D8] text-[#03045E] dark:text-[#03045E]" onclick="triggerQuickStockInFromModal(<%= item.id %>, 10, '<%= escape(item.name) %>')">
+                      <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E]" onclick="triggerQuickStockInFromModal(<%= item.id %>, 10, '<%= escape(item.name) %>')">
                         <span class="material-symbols-outlined text-[14px]">add</span> Add Stock
                       </button>
                     </td>
@@ -817,15 +794,15 @@
             </table>
           </div>
         <% } else { %>
-          <div class="text-center py-6 text-xs text-[#0077B6] dark:text-[#00B4D8] font-medium">
+          <div class="text-center py-6 text-xs text-[#059669] dark:text-[#34D399] font-medium">
             <span class="material-symbols-outlined text-[36px] d-block mb-1">check_circle</span>
             All stock levels are currently healthy!
           </div>
         <% } %>
       </div>
 
-      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/70 dark:bg-[#06186F] py-2 px-4 flex justify-between">
-        <a href="/stock" class="text-xs font-semibold text-[#0077B6] dark:text-[#90E0EF]">Full Stock Ledger &rarr;</a>
+      <div class="modal-footer py-2 px-4 flex justify-between">
+        <a href="/stock" class="text-xs font-semibold text-[#059669] dark:text-[#34D399]">Full Stock Ledger &rarr;</a>
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
@@ -834,20 +811,20 @@
 
 <div class="modal fade" id="recentMovementsModal" tabindex="-1" aria-labelledby="recentMovementsModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-    <div class="modal-content shadow-lg border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-xl bg-white dark:bg-[#03045E]">
-      <div class="modal-header py-3 px-4 border-b border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/70 dark:bg-[#06186F]">
+    <div class="modal-content shadow-lg rounded-2xl">
+      <div class="modal-header py-3 px-4">
         <div class="flex items-center gap-2">
-          <span class="material-symbols-outlined text-[20px] text-[#3A6A8C] dark:text-[#74C7DE]">sync_alt</span>
-          <h5 class="modal-title font-bold text-sm text-[#03045E] dark:text-[#CAF0F8] m-0" id="recentMovementsModalLabel">Recent Stock Movements</h5>
+          <span class="material-symbols-outlined text-[20px] text-[#059669] dark:text-[#34D399]">sync_alt</span>
+          <h5 class="modal-title font-bold text-sm m-0" id="recentMovementsModalLabel">Recent Stock Movements</h5>
         </div>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
 
       <div class="modal-body p-4">
         <% if (stats.recentTransactions && stats.recentTransactions.length > 0) { %>
-          <div class="table-responsive border border-[#90E0EF]/50 dark:border-[#0077B6] rounded-lg">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-[#E4F6FC] dark:bg-[#06186F] text-[#3A6A8C] dark:text-[#74C7DE] uppercase font-bold">
+          <div class="table-responsive border border-[#E5E7EB] dark:border-white/10 rounded-xl">
+            <table class="w-full text-left text-xs table mb-0">
+              <thead class="uppercase font-bold">
                 <tr>
                   <th class="p-2.5">Type</th>
                   <th class="p-2.5">Material</th>
@@ -855,33 +832,33 @@
                   <th class="p-2.5">Date &amp; Time</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-[#90E0EF]/30 dark:divide-[#0077B6]/40 text-[#03045E] dark:text-[#CAF0F8]">
+              <tbody>
                 <% stats.recentTransactions.forEach(t => { %>
                   <tr>
                     <td class="p-2.5">
-                      <span class="px-2 py-0.5 rounded text-[10px] font-bold <%= t.type === 'IN' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300' %>">
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold <%= t.type === 'IN' ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300' : 'bg-red-100 dark:bg-red-950/60 text-red-800 dark:text-red-300' %>">
                         <%= t.type === 'IN' ? 'Stock In' : 'Stock Out' %>
                       </span>
                     </td>
                     <td class="p-2.5 font-bold"><%= t.stockItem ? t.stockItem.name : 'Material' %></td>
-                    <td class="p-2.5 font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#0077B6] dark:text-[#00B4D8]' : 'text-red-600 dark:text-red-400' %>">
+                    <td class="p-2.5 font-bold tabular-nums <%= t.type === 'IN' ? 'text-[#059669] dark:text-[#34D399]' : 'text-red-600 dark:text-red-400' %>">
                       <%= t.type === 'IN' ? '+' : '-' %><%= parseFloat(t.quantity) %> <%= t.stockItem ? t.stockItem.unit : '' %>
                     </td>
-                    <td class="p-2.5 text-[#3A6A8C] dark:text-[#74C7DE]"><%= formatTime(t.createdAt) %></td>
+                    <td class="p-2.5 text-[#6B7280] dark:text-[#9CA3AF]"><%= formatTime(t.createdAt) %></td>
                   </tr>
                 <% }) %>
               </tbody>
             </table>
           </div>
         <% } else { %>
-          <div class="text-center py-6 text-xs text-[#3A6A8C] dark:text-[#74C7DE]">
+          <div class="text-center py-6 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
             No recent stock movements recorded yet.
           </div>
         <% } %>
       </div>
 
-      <div class="modal-footer border-t border-[#90E0EF]/40 dark:border-[#0077B6]/60 bg-[#E4F6FC]/70 dark:bg-[#06186F] py-2 px-4 flex justify-between">
-        <a href="/stock" class="text-xs font-semibold text-[#0077B6] dark:text-[#90E0EF]">Full Stock Ledger &rarr;</a>
+      <div class="modal-footer py-2 px-4 flex justify-between">
+        <a href="/stock" class="text-xs font-semibold text-[#059669] dark:text-[#34D399]">Full Stock Ledger &rarr;</a>
         <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">Close</button>
       </div>
     </div>
