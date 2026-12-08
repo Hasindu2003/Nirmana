@@ -307,7 +307,7 @@ async function runBrowserAudit(saveLoginScreenshotDir) {
       });
 
       await client.send('Page.navigate', { url: `${BASE_URL}${item.path}` });
-      await new Promise(r => setTimeout(r, 1200));
+      await new Promise(r => setTimeout(r, 1500));
 
       const evalRes = await client.send('Runtime.evaluate', {
         returnByValue: true,
@@ -377,7 +377,11 @@ async function runBrowserAudit(saveLoginScreenshotDir) {
         })()`
       });
 
-      const report = evalRes.result.value;
+      const report = evalRes && evalRes.result ? evalRes.result.value : null;
+      if (!report) {
+        errors.push(`[${currentRoute}] Runtime.evaluate returned empty result: ${JSON.stringify(evalRes?.exceptionDetails || evalRes)}`);
+        continue;
+      }
       if (report.brokenImgs.length > 0) errors.push(`[${currentRoute}] Broken images: ${report.brokenImgs.join(', ')}`);
       if (report.overflowX > 4) warnings.push(`[${currentRoute}] Horizontal overflow of ${report.overflowX}px`);
       if (report.duplicateIds.length > 0) errors.push(`[${currentRoute}] Duplicate DOM IDs: ${report.duplicateIds.join(', ')}`);

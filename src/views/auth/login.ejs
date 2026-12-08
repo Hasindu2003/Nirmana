@@ -19,7 +19,6 @@
           fontFamily: {
             'display': ['"Plus Jakarta Sans"', 'sans-serif'],
             'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
             'body': ['"Instrument Sans"', 'sans-serif'],
             'label': ['"Instrument Sans"', 'sans-serif'],
             'mono': ['"Source Code Pro"', 'monospace'],
@@ -40,10 +39,6 @@
     }
     ::view-transition-old(root) { z-index: 1; }
     ::view-transition-new(root) { z-index: 9999; }
-    .print-grid-texture {
-      background-image: radial-gradient(rgba(16, 185, 129, 0.16) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
     html.dark .nirmana-logo-adaptive {
       filter: brightness(0) invert(1) contrast(1.06);
     }
@@ -62,225 +57,137 @@
   </script>
 </head>
 
-<body class="bg-[#F6F7F9] dark:bg-[#0C0E12] text-[#111827] dark:text-[#F3F4F6] font-body antialiased min-h-screen overflow-x-hidden">
+<body class="bg-[#F6F7F9] dark:bg-[#0C0E12] text-[#111827] dark:text-[#F3F4F6] font-body antialiased min-h-screen overflow-x-hidden flex flex-col justify-center items-center px-4 py-10 relative">
 
-  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+  <!-- Subtle Radial Accent Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-[#10B981]/10 dark:bg-[#10B981]/[0.08] blur-3xl"></div>
+  </div>
 
-    <!-- Left Side: Obsidian Showcase (hidden order below login form on phones so Sign In is immediately visible) -->
-    <section aria-label="Nirmana Printing Brand Showcase"
-      class="order-last lg:order-first relative overflow-hidden bg-gradient-to-br from-[#090B0E] via-[#0E1217] to-[#12191E] text-[#F3F4F6] px-6 py-10 lg:px-14 lg:py-16 flex flex-col justify-between border-t lg:border-t-0 lg:border-r border-white/[0.06]">
-      <div class="absolute inset-0 print-grid-texture pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#10B981]/15 blur-3xl pointer-events-none" aria-hidden="true"></div>
-      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#F97316]/10 blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <!-- Top Right Radial-Wipe Theme Toggle -->
+  <div class="fixed top-5 right-5 z-20">
+    <button id="theme-toggle-btn" type="button" aria-label="Toggle theme"
+      class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/10 text-[#4B5563] dark:text-[#D1D5DB] hover:text-[#111827] dark:hover:text-white shadow-xs transition-colors">
+      <svg id="theme-icon-sun" class="w-[18px] h-[18px] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+      </svg>
+      <svg id="theme-icon-moon" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+      </svg>
+    </button>
+  </div>
 
-      <!-- Authentic Nirmana Logo (desktop showcase header) -->
-      <div class="relative z-10 hidden lg:flex items-center justify-between gap-4">
-        <a href="/" class="inline-flex items-center" title="Nirmana Printing — When quality really matters">
-          <img src="/images/logo.png" alt="Nirmana Printing — When quality really matters"
-            class="h-16 w-auto max-w-full object-contain brightness-0 invert">
-        </a>
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#10B981]/15 text-[#34D399] border border-[#10B981]/30">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse"></span>
-          Studio Suite
-        </span>
+  <main class="relative z-10 w-full max-w-[420px] flex flex-col gap-6">
+
+    <!-- Brand Logo -->
+    <div class="flex flex-col items-center text-center gap-2">
+      <a href="/" class="inline-flex items-center" title="Nirmana Printing — When quality really matters">
+        <img src="/images/logo.png" alt="Nirmana Printing — When quality really matters"
+          class="h-14 w-auto object-contain nirmana-logo-adaptive">
+      </a>
+    </div>
+
+    <!-- Clean Sign-In Card -->
+    <div class="rounded-2xl bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/[0.08] p-7 flex flex-col gap-5 shadow-lg shadow-black/[0.04] dark:shadow-black/40">
+
+      <div class="flex flex-col gap-1">
+        <h1 class="font-headline text-xl font-bold text-[#111827] dark:text-[#F3F4F6] tracking-tight m-0">
+          Workspace Sign In
+        </h1>
+        <p class="font-body text-sm text-[#6B7280] dark:text-[#9CA3AF] m-0">
+          Sign in to manage counter sales, orders, and stock.
+        </p>
       </div>
 
-      <!-- Center Headline & Highlights -->
-      <div class="relative z-10 my-4 lg:my-0 flex flex-col gap-6 max-w-lg mx-auto lg:mx-0 w-full">
-        <div class="flex flex-col gap-2.5">
-          <h1 class="font-display text-2xl lg:text-4xl font-extrabold text-white text-balance leading-tight tracking-tight">
-            Precision Print Shop &amp; Studio Control
-          </h1>
-          <p class="font-body text-sm lg:text-base text-[#9CA3AF] text-pretty">
-            Instant counter POS, production Kanban queues, custom framing workflows, and live substrate control.
-          </p>
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-400 flex items-center gap-2 text-xs font-semibold" role="alert">
+          <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path stroke-linecap="round" d="M12 8v4m0 4h.01" />
+          </svg>
+          <span><%= error %></span>
+        </div>
+      <% } %>
+
+      <form action="/login" method="POST" class="flex flex-col gap-4">
+
+        <div class="flex flex-col gap-1.5">
+          <label for="usernameInput" class="font-label text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+            Username or Email
+          </label>
+          <div class="relative flex items-center">
+            <svg class="w-[18px] h-[18px] text-[#6B7280] dark:text-[#9CA3AF] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <input id="usernameInput" name="username" type="text" autocomplete="username"
+              value="<%= (typeof username !== 'undefined' && username) ? username : '' %>"
+              placeholder="Enter username or email"
+              class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-[#F6F7F9] dark:bg-[#1B1F27] border border-[#E5E7EB] dark:border-white/10 font-body text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-1 focus:ring-[#059669] dark:focus:ring-[#10B981]"
+              required autofocus>
+          </div>
         </div>
 
-        <ul class="flex flex-col gap-3.5" aria-label="Platform Highlights">
-          <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
-            <span class="w-9 h-9 rounded-xl bg-[#10B981]/15 border border-[#10B981]/25 flex items-center justify-center text-[#34D399] shrink-0">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        <div class="flex flex-col gap-1.5">
+          <label for="passwordInput" class="font-label text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
+            Password
+          </label>
+          <div class="relative flex items-center">
+            <svg class="w-[18px] h-[18px] text-[#6B7280] dark:text-[#9CA3AF] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path stroke-linecap="round" d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+            <input id="passwordInput" name="password" type="password" autocomplete="current-password"
+              value="" placeholder="••••••••••••"
+              class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#F6F7F9] dark:bg-[#1B1F27] border border-[#E5E7EB] dark:border-white/10 font-body text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-1 focus:ring-[#059669] dark:focus:ring-[#10B981]"
+              required>
+            <button type="button" id="togglePasswordBtn" aria-label="Toggle password visibility"
+              class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white">
+              <svg id="eyeIconOpen" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span class="font-title text-sm font-bold text-white">Instant Counter Quick Sell</span>
-              <span class="font-body text-xs text-[#9CA3AF]">Rapid walk-in billing, QR upload pickup, and automatic inventory depletion.</span>
-            </div>
-          </li>
-
-          <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
-            <span class="w-9 h-9 rounded-xl bg-[#10B981]/15 border border-[#10B981]/25 flex items-center justify-center text-[#34D399] shrink-0">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-              </svg>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span class="font-title text-sm font-bold text-white">Live Substrate Tracking</span>
-              <span class="font-body text-xs text-[#9CA3AF]">Real-time sheet, roll, ink, and moulding stock levels with low-stock alerts.</span>
-            </div>
-          </li>
-
-          <li class="flex items-start gap-3.5 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
-            <span class="w-9 h-9 rounded-xl bg-[#F97316]/15 border border-[#F97316]/25 flex items-center justify-center text-[#FB923C] shrink-0">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <rect x="7" y="7" width="10" height="10" rx="1" />
-              </svg>
-            </span>
-            <div class="flex flex-col gap-0.5">
-              <span class="font-title text-sm font-bold text-white">Photo Frames Studio</span>
-              <span class="font-body text-xs text-[#9CA3AF]">Custom frame sizing, matboard specifications, and visual Kanban routing.</span>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Bottom Operational Note -->
-      <div class="relative z-10 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-white/10 text-xs text-[#9CA3AF]">
-        <span>Colombo Main Counter &amp; Framing Studio</span>
-        <span class="font-mono text-[#34D399] font-medium tabular-nums">Asia/Colombo +05:30</span>
-      </div>
-    </section>
-
-    <!-- Right Side: Centered Login Card (rendered FIRST on mobile/tablet!) -->
-    <main class="order-first lg:order-last relative bg-[#F6F7F9] dark:bg-[#0C0E12] px-5 py-8 sm:px-8 flex flex-col items-center justify-center min-h-[82vh] lg:min-h-screen">
-
-      <!-- Top Bar (Mobile Logo + Radial Wipe Theme Toggle) -->
-      <div class="w-full max-w-md flex items-center justify-between lg:justify-end mb-5 lg:mb-0 lg:absolute lg:top-6 lg:right-6 lg:w-auto">
-        <a href="/" class="lg:hidden inline-flex items-center" title="Nirmana Printing — When quality really matters">
-          <img src="/images/logo.png" alt="Nirmana Printing — When quality really matters"
-            class="h-11 w-auto object-contain nirmana-logo-adaptive">
-        </a>
-
-        <button id="theme-toggle-btn" type="button" aria-label="Toggle theme"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/10 text-[#4B5563] dark:text-[#D1D5DB] hover:text-[#111827] dark:hover:text-white shadow-xs transition-colors">
-          <!-- Sun SVG (shown in dark mode) -->
-          <svg id="theme-icon-sun" class="w-[18px] h-[18px] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="12" cy="12" r="4" />
-            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-          </svg>
-          <!-- Moon SVG (shown in light mode) -->
-          <svg id="theme-icon-moon" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="w-full max-w-md flex flex-col gap-5">
-
-        <!-- Login Card -->
-        <div class="rounded-2xl bg-white dark:bg-[#14171D] border border-[#E5E7EB] dark:border-white/[0.08] p-7 flex flex-col gap-6 shadow-xl shadow-black/[0.04] dark:shadow-black/40">
-
-          <div class="flex flex-col gap-1">
-            <h2 class="font-headline text-2xl font-bold text-[#111827] dark:text-[#F3F4F6] tracking-tight">
-              Workspace Sign In
-            </h2>
-            <p class="font-body text-sm text-[#6B7280] dark:text-[#9CA3AF]">
-              Enter your credentials to access the production counter.
-            </p>
-          </div>
-
-          <% if (typeof error !== 'undefined' && error) { %>
-            <div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 text-red-700 dark:text-red-400 flex items-center gap-2 text-xs font-semibold" role="alert">
-              <svg class="w-[18px] h-[18px] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <path stroke-linecap="round" d="M12 8v4m0 4h.01" />
-              </svg>
-              <span><%= error %></span>
-            </div>
-          <% } %>
-
-          <form action="/login" method="POST" class="flex flex-col gap-4">
-
-            <div class="flex flex-col gap-1.5">
-              <label for="usernameInput" class="font-label text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                Username or Email
-              </label>
-              <div class="relative flex items-center">
-                <svg class="w-[18px] h-[18px] text-[#6B7280] dark:text-[#9CA3AF] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
-                <input id="usernameInput" name="username" type="text" autocomplete="username"
-                  value="<%= (typeof username !== 'undefined' && username) ? username : '' %>"
-                  placeholder="Enter username or email"
-                  class="w-full pl-10 pr-3 py-2.5 rounded-xl bg-[#F6F7F9] dark:bg-[#1B1F27] border border-[#E5E7EB] dark:border-white/10 font-body text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-1 focus:ring-[#059669] dark:focus:ring-[#10B981]"
-                  required autofocus>
-              </div>
-            </div>
-
-            <div class="flex flex-col gap-1.5">
-              <label for="passwordInput" class="font-label text-xs font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                Password
-              </label>
-              <div class="relative flex items-center">
-                <svg class="w-[18px] h-[18px] text-[#6B7280] dark:text-[#9CA3AF] absolute left-3 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                  <path stroke-linecap="round" d="M7 11V7a5 5 0 0110 0v4" />
-                </svg>
-                <input id="passwordInput" name="password" type="password" autocomplete="current-password"
-                  value="" placeholder="••••••••••••"
-                  class="w-full pl-10 pr-11 py-2.5 rounded-xl bg-[#F6F7F9] dark:bg-[#1B1F27] border border-[#E5E7EB] dark:border-white/10 font-body text-sm text-[#111827] dark:text-[#F3F4F6] placeholder:text-[#9CA3AF] focus:border-[#059669] dark:focus:border-[#10B981] focus:ring-1 focus:ring-[#059669] dark:focus:ring-[#10B981]"
-                  required>
-                <button type="button" id="togglePasswordBtn" aria-label="Toggle password visibility"
-                  class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#6B7280] dark:text-[#9CA3AF] hover:text-[#111827] dark:hover:text-white">
-                  <svg id="eyeIconOpen" class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                  </svg>
-                  <svg id="eyeIconClosed" class="w-[18px] h-[18px] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between pt-1">
-              <label for="rememberMe" class="inline-flex items-center gap-2 cursor-pointer">
-                <input id="rememberMe" type="checkbox" checked
-                  class="w-4 h-4 rounded border-[#E5E7EB] dark:border-white/20 bg-[#F6F7F9] dark:bg-[#1B1F27] text-[#059669] dark:text-[#10B981] focus:ring-[#10B981]">
-                <span class="font-body text-xs text-[#6B7280] dark:text-[#9CA3AF]">Remember this workstation</span>
-              </label>
-              <a href="/products" class="font-mono text-[11px] font-medium text-[#059669] dark:text-[#34D399] hover:underline">
-                View Catalog
-              </a>
-            </div>
-
-            <button type="submit"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-95 font-label text-sm font-bold shadow-md transition-opacity">
-              <span>Sign In to Workspace</span>
-              <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              <svg id="eyeIconClosed" class="w-[18px] h-[18px] hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
               </svg>
             </button>
-
-            <div class="pt-4 border-t border-[#E5E7EB] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-              <span>Are you a customer?</span>
-              <div class="flex items-center gap-3">
-                <a href="/upload" class="font-semibold text-[#059669] dark:text-[#34D399] hover:underline inline-flex items-center gap-1">
-                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-                  </svg>
-                  <span>Upload Print</span>
-                </a>
-                <a href="/register" class="font-semibold text-[#111827] dark:text-[#F3F4F6] hover:underline">
-                  Create Account
-                </a>
-              </div>
-            </div>
-
-          </form>
-
+          </div>
         </div>
 
-        <div class="text-center font-body text-xs text-[#6B7280] dark:text-[#9CA3AF]">
-          &copy; <%= new Date().getFullYear() %> Nirmana Printing (Pvt) Ltd. All rights reserved.
+        <button type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 mt-1 rounded-xl bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-95 font-label text-sm font-bold shadow-sm transition-opacity">
+          <span>Sign In</span>
+          <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+
+        <div class="pt-4 border-t border-[#E5E7EB] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+          <a href="/products" class="font-medium hover:text-[#111827] dark:hover:text-white transition-colors">
+            View Catalog
+          </a>
+          <div class="flex items-center gap-3">
+            <a href="/upload" class="font-semibold text-[#059669] dark:text-[#34D399] hover:underline inline-flex items-center gap-1">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              <span>Upload Print</span>
+            </a>
+            <a href="/register" class="font-semibold text-[#111827] dark:text-[#F3F4F6] hover:underline">
+              Create Account
+            </a>
+          </div>
         </div>
 
-      </div>
-    </main>
+      </form>
 
-  </div>
+    </div>
+
+    <div class="text-center font-body text-xs text-[#6B7280] dark:text-[#9CA3AF]">
+      &copy; <%= new Date().getFullYear() %> Nirmana Printing (Pvt) Ltd.
+    </div>
+
+  </main>
 
   <script>
     (function () {

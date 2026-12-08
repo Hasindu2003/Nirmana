@@ -3,46 +3,36 @@
 
 <main class="main-wrapper flex-1 min-w-0 flex flex-col bg-[#F6F7F9] dark:bg-[#0C0E12] min-h-screen">
 
-  <!-- Operational Top Header (Videos 1 & 3 Segmented Navigation) -->
+  <!-- Clean Minimal Header -->
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#111419]/90 backdrop-blur-md border-b border-[#E5E7EB] dark:border-white/[0.08] px-4 lg:px-6 py-2.5">
     <div class="flex flex-wrap items-center justify-between gap-3">
 
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-3">
         <button type="button" onclick="openSidebarDrawer()" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg text-[#111827] dark:text-[#F3F4F6] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27]">
           <span class="material-symbols-outlined text-[20px]">menu</span>
         </button>
 
-        <nav class="ui-pill-track hidden md:inline-flex" aria-label="Workspace Switcher">
-          <a href="/dashboard" class="ui-pill-tab">Overview</a>
-          <a href="/quick-sell" class="ui-pill-tab">Quick Sell</a>
-          <a href="/orders" class="ui-pill-tab <%= typeFilter !== 'frame' ? 'active' : '' %>">Orders</a>
-          <a href="/orders?type=frame" class="ui-pill-tab <%= typeFilter === 'frame' ? 'active' : '' %>">Frames</a>
-          <a href="/pos" class="ui-pill-tab">POS</a>
-          <a href="/stock" class="ui-pill-tab">Stock</a>
-        </nav>
-
-        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-[#ECFDF5] dark:bg-[#10B981]/10 text-[#065F46] dark:text-[#34D399] border border-[#059669]/20 dark:border-[#10B981]/25">
-          <span class="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse shrink-0"></span>
-          <span><%= typeFilter === 'frame' ? 'Photo Frames Studio' : 'Commercial Orders' %></span>
+        <span class="text-sm font-bold text-[#111827] dark:text-[#F3F4F6] font-headline">
+          <%= typeFilter === 'frame' ? 'Photo Frames Studio' : 'Printing Orders' %>
         </span>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
         <% const cancelledListCount = orders.filter(o => o.status === 'CANCELLED').length; %>
         <% if (cancelledListCount > 0) { %>
-          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-300/60 dark:border-red-800 hover:bg-red-100/60 transition-colors" onclick="openCleanCancelledModal('<%= typeFilter === 'frame' ? 'PHOTO_FRAME' : 'GENERAL_PRINT' %>')">
+          <button type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 border border-red-300/60 dark:border-red-800 hover:bg-red-100/60 transition-colors" onclick="openCleanCancelledModal('<%= typeFilter === 'frame' ? 'PHOTO_FRAME' : 'GENERAL_PRINT' %>')">
             <span class="material-symbols-outlined text-[15px]">delete_sweep</span>
             <span>Clean Cancelled (<%= cancelledListCount %>)</span>
           </button>
         <% } %>
 
         <% if (typeFilter === 'frame') { %>
-          <a href="/orders/new?type=frame" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#F97316] text-white hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
+          <a href="/orders/new?type=frame" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#F97316] text-white hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
             <span class="material-symbols-outlined text-[16px]">add</span>
             <span>New Frame Order</span>
           </a>
         <% } else { %>
-          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
+          <a href="/orders/new?type=general" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#111827] dark:bg-[#10B981] text-white dark:text-[#052E1E] hover:opacity-90 shadow-xs transition-opacity text-decoration-none">
             <span class="material-symbols-outlined text-[16px]">add</span>
             <span>New Print Order</span>
           </a>

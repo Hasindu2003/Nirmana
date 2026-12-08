@@ -63,34 +63,40 @@
         </a>
       </div>
     <% } else { %>
-      <!-- SECTION 1: CORE WORKSPACES -->
+      <!-- SECTION 1: COUNTER -->
       <div class="flex flex-col gap-1">
         <div class="sidebar-section-label px-2.5 pb-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF] dark:text-[#6B7280]">
-          Core Workspaces
+          Counter
         </div>
 
-        <a href="/dashboard" data-turbo="false" title="Dashboard" class="sidebar-nav-item flex items-center justify-between px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'dashboard') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="material-symbols-outlined text-[19px] shrink-0">grid_view</span>
-            <span class="sidebar-label truncate">Dashboard</span>
-          </span>
+        <a href="/dashboard" data-turbo="false" title="Dashboard" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'dashboard') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
+          <span class="material-symbols-outlined text-[19px] shrink-0">grid_view</span>
+          <span class="sidebar-label truncate">Dashboard</span>
         </a>
 
-        <a href="/quick-sell" data-turbo="false" title="Quick Sell Counter" class="sidebar-nav-item flex items-center justify-between px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-sell') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
+        <a href="/quick-sell" data-turbo="false" title="Quick Sell Counter" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-sell') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
+          <span class="material-symbols-outlined text-[19px] text-[#059669] dark:text-[#34D399] shrink-0">bolt</span>
+          <span class="sidebar-label truncate">Quick Sell</span>
+        </a>
+
+        <a href="/pos" data-turbo="false" title="Point of Sale (POS)" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'pos') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
+          <span class="material-symbols-outlined text-[19px] shrink-0">point_of_sale</span>
+          <span class="sidebar-label truncate">Point of Sale</span>
+        </a>
+
+        <a href="/quick-print" data-turbo="false" title="Quick Print (QR)" class="sidebar-nav-item flex items-center justify-between px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-print') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
           <span class="flex items-center gap-2.5 min-w-0">
-            <span class="material-symbols-outlined text-[19px] text-[#059669] dark:text-[#34D399] shrink-0">bolt</span>
-            <span class="sidebar-label truncate">Quick Sell</span>
+            <span class="material-symbols-outlined text-[19px] shrink-0">qr_code_2</span>
+            <span class="sidebar-label truncate">Quick Print (QR)</span>
           </span>
-          <span class="sidebar-badge inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-[#ECFDF5] dark:bg-[#064E3B]/70 text-[#065F46] dark:text-[#6EE7B7] uppercase tracking-wider shrink-0">
-            FAST
-          </span>
+          <span class="sidebar-badge badge bg-danger rounded-pill px-1.5 py-0.5 text-[10px]" id="sidebarQuickBadge" style="display: none;">NEW</span>
         </a>
       </div>
 
-      <!-- SECTION 2: PRINT PRODUCTION -->
+      <!-- SECTION 2: PRODUCTION & STOCK -->
       <div class="flex flex-col gap-1">
         <div class="sidebar-section-label px-2.5 pb-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF] dark:text-[#6B7280]">
-          Print Production
+          Production &amp; Stock
         </div>
 
         <a href="/orders" data-turbo="false" title="Printing Orders" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'orders') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
@@ -103,26 +109,6 @@
           <span class="sidebar-label truncate">Photo Frames</span>
         </a>
 
-        <a href="/quick-print" data-turbo="false" title="Quick Print (QR)" class="sidebar-nav-item flex items-center justify-between px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'quick-print') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
-          <span class="flex items-center gap-2.5 min-w-0">
-            <span class="material-symbols-outlined text-[19px] shrink-0">qr_code_2</span>
-            <span class="sidebar-label truncate">Quick Print (QR)</span>
-          </span>
-          <span class="sidebar-badge badge bg-danger rounded-pill px-1.5 py-0.5 text-[10px]" id="sidebarQuickBadge" style="display: none;">NEW</span>
-        </a>
-      </div>
-
-      <!-- SECTION 3: SALES & INVENTORY -->
-      <div class="flex flex-col gap-1">
-        <div class="sidebar-section-label px-2.5 pb-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF] dark:text-[#6B7280]">
-          Sales &amp; Inventory
-        </div>
-
-        <a href="/pos" data-turbo="false" title="Point of Sale (POS)" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'pos') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
-          <span class="material-symbols-outlined text-[19px] shrink-0">point_of_sale</span>
-          <span class="sidebar-label truncate">Point of Sale</span>
-        </a>
-
         <a href="/stock" data-turbo="false" title="Stock Management" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'stock') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
           <span class="material-symbols-outlined text-[19px] shrink-0">inventory_2</span>
           <span class="sidebar-label truncate">Stock Inventory</span>
@@ -132,26 +118,26 @@
           <span class="material-symbols-outlined text-[19px] shrink-0">sell</span>
           <span class="sidebar-label truncate">Products &amp; Rates</span>
         </a>
+      </div>
+
+      <!-- SECTION 3: MANAGEMENT -->
+      <div class="flex flex-col gap-1">
+        <div class="sidebar-section-label px-2.5 pb-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF] dark:text-[#6B7280]">
+          Management
+        </div>
 
         <a href="/customers" data-turbo="false" title="Customers &amp; Accounts" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'customers') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
           <span class="material-symbols-outlined text-[19px] shrink-0">group</span>
           <span class="sidebar-label truncate">Customers</span>
         </a>
-      </div>
 
-      <!-- SECTION 4: ADMINISTRATION -->
-      <% if (currentUser && (currentUser.role === 'ADMIN' || currentUser.role === 'OWNER')) { %>
-        <div class="flex flex-col gap-1">
-          <div class="sidebar-section-label px-2.5 pb-0.5 text-[10px] font-bold uppercase tracking-widest text-[#9CA3AF] dark:text-[#6B7280]">
-            Administration
-          </div>
-
+        <% if (currentUser && (currentUser.role === 'ADMIN' || currentUser.role === 'OWNER')) { %>
           <a href="/users" data-turbo="false" title="User Administration" class="sidebar-nav-item flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all text-decoration-none <%= (typeof activePage !== 'undefined' && activePage === 'users') ? 'bg-[#111827] text-white dark:bg-[#10B981]/15 dark:text-[#34D399] font-semibold shadow-sm dark:ring-1 dark:ring-[#10B981]/30' : 'text-[#4B5563] dark:text-[#9CA3AF] hover:bg-[#F1F3F6] dark:hover:bg-[#1B1F27] hover:text-[#111827] dark:hover:text-[#F3F4F6]' %>">
             <span class="material-symbols-outlined text-[19px] shrink-0">admin_panel_settings</span>
             <span class="sidebar-label truncate">Team &amp; Users</span>
           </a>
-        </div>
-      <% } %>
+        <% } %>
+      </div>
     <% } %>
 
   </nav>
