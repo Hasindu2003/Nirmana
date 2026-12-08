@@ -28,13 +28,13 @@ function getDefaultImageForProduct(item) {
     return 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=600&auto=format&fit=crop&q=80';
   }
   if (cat.includes('stationery') || name.includes('pen') || name.includes('pencil') || name.includes('highlight')) {
-    return 'https://images.unsplash.com/photo-1585336261026-77897233f81e?w=600&auto=format&fit=crop&q=80';
+    return 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80';
   }
   if (name.includes('spiral') || name.includes('binding') || name.includes('document')) {
     return 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80';
   }
   if (cat.includes('paper') || cat.includes('substrate') || name.includes('board') || name.includes('paper')) {
-    return 'https://images.unsplash.com/photo-1607344645866-009c320b5ab8?w=600&auto=format&fit=crop&q=80';
+    return 'https://images.unsplash.com/photo-1586075010923-2dd4570fb338?w=600&auto=format&fit=crop&q=80';
   }
   return 'https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1?w=600&auto=format&fit=crop&q=80';
 }
